@@ -41,7 +41,6 @@ label.l{display:block;font-size:12px;font-weight:600;color:var(--mute);margin-bo
 .chip.warn{background:color-mix(in srgb,var(--warn) 14%,transparent);color:var(--warn);border-color:color-mix(in srgb,var(--warn) 30%,transparent)}
 .chip.bad{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad);border-color:color-mix(in srgb,var(--bad) 30%,transparent)}
 .badge{min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--bad);color:#fff;font-size:10px;font-weight:800;display:inline-grid;place-items:center}
-
 header{position:sticky;top:0;z-index:40;background:var(--glass);backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid var(--line)}
 .bar{max-width:1240px;margin:auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;cursor:pointer}
@@ -71,7 +70,6 @@ main{flex:1;max-width:1240px;width:100%;margin:auto;padding:28px 20px}
 .sec-h{margin:34px 0 14px;display:flex;align-items:center;gap:10px}
 .about{margin-top:34px;padding:24px;display:grid;gap:10px}
 .about .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;font-size:12px;color:var(--mute);border-top:1px solid var(--line);padding-top:12px}
-
 /* chat */
 .chat{display:flex;flex-direction:column;overflow:hidden;margin-bottom:18px}
 .chat-head{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;align-items:center}
@@ -95,7 +93,6 @@ main{flex:1;max-width:1240px;width:100%;margin:auto;padding:28px 20px}
 .fwin{position:fixed;pointer-events:auto;width:390px;height:480px;min-width:300px;min-height:230px;max-width:calc(100vw - 16px);max-height:calc(100vh - 16px);resize:both;overflow:hidden;margin:0;box-shadow:0 24px 60px rgba(0,0,0,.5);border-color:color-mix(in srgb,var(--accent) 35%,var(--line))}
 .fwin .msgs{flex:1;height:auto;min-height:0}.fwin .chat-head{cursor:grab;touch-action:none;user-select:none}.fwin.dragging{transition:none;opacity:.94}.fwin.dragging .chat-head{cursor:grabbing}
 .fwin .tc{display:none}.fwin.min{height:auto!important;min-height:0;resize:none}.fwin.min .msgs,.fwin.min .composer{display:none}.fwin.min .chat-head{border:0}
-
 /* cashflow */
 .layout{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:18px;align-items:start}
 .toolbar{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;margin-bottom:12px}
@@ -117,15 +114,13 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--accent);padding:0
 .est{margin-top:10px;padding:12px;border-radius:12px;background:color-mix(in srgb,var(--warn) 10%,transparent);border:1px dashed color-mix(in srgb,var(--warn) 45%,transparent)}
 .ed{padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);font-size:12px}
 .empty{padding:40px;text-align:center;color:var(--mute);font-size:13px}
-
 /* modal, palette, toast */
 .modal{position:fixed;inset:0;z-index:9800;background:rgba(5,8,12,.62);backdrop-filter:blur(7px);display:flex;align-items:center;justify-content:center;padding:16px;animation:fade .2s}
 .sheet{width:100%;max-width:440px;padding:24px;display:grid;gap:14px;max-height:92vh;overflow-y:auto;animation:pop .32s cubic-bezier(.2,.9,.25,1)}
 .sheet h3{font-size:19px}.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .checks{max-height:140px;overflow-y:auto;display:grid;gap:8px;padding:12px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;font-size:13px}
 .checks label{display:flex;gap:10px;align-items:center;cursor:pointer}
-.pw{position:relative}.pw input{padding-right:44px}
-.pw .ib{position:absolute;right:4px;top:4px;width:32px;height:32px;border:0;background:none}
+.pw{position:relative}.pw input{padding-right:44px}.pw .ib{position:absolute;right:4px;top:4px;width:32px;height:32px;border:0;background:none}
 .err{font-size:12px;color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,transparent);padding:10px;border-radius:12px}
 #cp{z-index:9900;align-items:flex-start;padding-top:14vh}.cp-box{width:100%;max-width:560px;overflow:hidden;animation:pop .28s cubic-bezier(.2,.9,.25,1)}
 .cp-box input{border:0;border-bottom:1px solid var(--line);border-radius:0;padding:16px 18px;font-size:15px;background:transparent}.cp-box input:focus{box-shadow:none}
@@ -143,7 +138,6 @@ footer div{max-width:1240px;margin:auto;display:flex;justify-content:space-betwe
 </style>
 </head>
 <body>
-
 <!-- icon sprite -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
@@ -177,174 +171,173 @@ footer div{max-width:1240px;margin:auto;display:flex;justify-content:space-betwe
 </defs></svg>
 
 <header><div class="bar">
-  <div class="brand" onclick="switchView('home')"><img src="thelogo.png" alt="Tosrec Studios"><span>Tosrec Studios</span></div>
-  <nav class="tabs" aria-label="Main"><div id="ind"></div>
-    <button class="tab on" data-view="home" onclick="switchView('home')"><svg class="i"><use href="#i-clock"/></svg><span class="t">Live timers</span></button>
-    <button class="tab hidden" data-view="work" onclick="switchView('work')"><svg class="i"><use href="#i-chat"/></svg><span class="t">Work details</span><span class="badge hidden" id="badge-work">0</span></button>
-    <button class="tab hidden" data-view="cash" onclick="switchView('cash')"><svg class="i"><use href="#i-wallet"/></svg><span class="t">Cashflow</span></button>
-  </nav>
-  <div class="row" style="gap:8px">
-    <button class="ib" onclick="openCp()" title="Command menu (Ctrl K)" aria-label="Command menu"><svg class="i"><use href="#i-search"/></svg></button>
-    <button class="ib theme" onclick="toggleTheme()" title="Switch light / dark" aria-label="Switch light or dark theme"><svg class="i i-sun"><use href="#i-sun"/></svg><svg class="i i-moon"><use href="#i-moon"/></svg></button>
-    <button class="btn primary" id="login-btn" onclick="openModal('login-modal')"><svg class="i"><use href="#i-login"/></svg>Login</button>
-    <div id="user-badge" class="row hidden" style="gap:8px"><span class="chip" id="user-name"></span><button class="ib bad" onclick="logout()" title="Logout" aria-label="Logout"><svg class="i"><use href="#i-logout"/></svg></button></div>
-  </div>
+<div class="brand" onclick="switchView('home')"><img src="thelogo.png" alt="Tosrec Studios"><span>Tosrec Studios</span></div>
+<nav class="tabs" aria-label="Main"><div id="ind"></div>
+<button class="tab on" data-view="home" onclick="switchView('home')"><svg class="i"><use href="#i-clock"/></svg><span class="t">Live timers</span></button>
+<button class="tab hidden" data-view="work" onclick="switchView('work')"><svg class="i"><use href="#i-chat"/></svg><span class="t">Work details</span><span class="badge hidden" id="badge-work">0</span></button>
+<button class="tab hidden" data-view="cash" onclick="switchView('cash')"><svg class="i"><use href="#i-wallet"/></svg><span class="t">Cashflow</span></button>
+</nav>
+<div class="row" style="gap:8px">
+<button class="ib" onclick="openCp()" title="Command menu (Ctrl K)" aria-label="Command menu"><svg class="i"><use href="#i-search"/></svg></button>
+<button class="ib theme" onclick="toggleTheme()" title="Switch light / dark" aria-label="Switch light or dark theme"><svg class="i i-sun"><use href="#i-sun"/></svg><svg class="i i-moon"><use href="#i-moon"/></svg></button>
+<button class="btn primary" id="login-btn" onclick="openModal('login-modal')"><svg class="i"><use href="#i-login"/></svg>Login</button>
+<div id="user-badge" class="row hidden" style="gap:8px"><span class="chip" id="user-name"></span><button class="ib bad" onclick="logout()" title="Logout" aria-label="Logout"><svg class="i"><use href="#i-logout"/></svg></button></div>
+</div>
 </div></header>
 
 <main>
 <section id="view-home">
-  <div class="page-head">
-    <div><h1>Active projects</h1><p class="mute" style="margin-top:4px;font-size:14px">Every running delivery and the time left on it.</p></div>
-    <div class="row wrap"><input id="timer-search" placeholder="Search project or editor" oninput="renderTimers()" style="width:220px"><button class="btn primary hidden" id="add-timer-btn" onclick="openTimerModal()"><svg class="i"><use href="#i-plus"/></svg>Add project</button></div>
-  </div>
-  <div class="stats">
-    <div class="stat"><div class="ic"><svg class="i" style="color:var(--teal)"><use href="#i-film"/></svg></div><div><b id="st-total">0</b><span>Running projects</span></div></div>
-    <div class="stat"><div class="ic"><svg class="i" style="color:var(--warn)"><use href="#i-clock"/></svg></div><div><b id="st-soon" style="color:var(--warn)">0</b><span>Due in 24 hours</span></div></div>
-    <div class="stat"><div class="ic"><svg class="i" style="color:var(--bad)"><use href="#i-alert"/></svg></div><div><b id="st-over" style="color:var(--bad)">0</b><span>Overdue</span></div></div>
-  </div>
-  <div class="seg-tabs" id="home-filter" style="width:max-content;margin-bottom:16px">
-    <button data-f="all" class="on" onclick="setHF('all')">All</button><button data-f="soon" onclick="setHF('soon')">Due soon</button><button data-f="over" onclick="setHF('over')">Overdue</button>
-  </div>
-  <div id="timers-grid" class="grid3"></div>
-  <div id="timers-empty" class="card empty hidden">No projects match this view.</div>
-  <div id="rev-sec" class="hidden"><div class="sec-h"><h2 style="font-size:22px">Revision</h2><span class="chip" id="rev-count">0</span></div><div id="rev-grid" class="grid3"></div></div>
-  <div class="card about">
-    <div class="row"><img src="thelogo.png" alt="" style="width:44px;height:44px;border-radius:12px;object-fit:cover"><div><h3 style="font-size:17px">Tosrec Studios</h3><p class="small mute">Video post-production and media</p></div></div>
-    <p style="font-size:13px;color:var(--mute);max-width:75ch">Travel vlogs, real estate showcases, commercial promos, talking-head videos and cinematic edits, finished in DaVinci Resolve, Premiere Pro and After Effects for creators and brands worldwide.</p>
-    <div class="meta"><div><b>Focus:</b> S-Log grading, commercials, vlogs</div><div><b>Team:</b> Remote, dashboard workflow</div><div><b>Support:</b> support@tosrec.com</div></div>
-  </div>
+<div class="page-head">
+<div><h1>Active projects</h1><p class="mute" style="margin-top:4px;font-size:14px">Every running delivery and the time left on it.</p></div>
+<div class="row wrap"><input id="timer-search" placeholder="Search project or editor" oninput="renderTimers()" style="width:220px"><button class="btn primary hidden" id="add-timer-btn" onclick="openTimerModal()"><svg class="i"><use href="#i-plus"/></svg>Add project</button></div>
+</div>
+<div class="stats">
+<div class="stat"><div class="ic"><svg class="i" style="color:var(--teal)"><use href="#i-film"/></svg></div><div><b id="st-total">0</b><span>Running projects</span></div></div>
+<div class="stat"><div class="ic"><svg class="i" style="color:var(--warn)"><use href="#i-clock"/></svg></div><div><b id="st-soon" style="color:var(--warn)">0</b><span>Due in 24 hours</span></div></div>
+<div class="stat"><div class="ic"><svg class="i" style="color:var(--bad)"><use href="#i-alert"/></svg></div><div><b id="st-over" style="color:var(--bad)">0</b><span>Overdue</span></div></div>
+</div>
+<div class="seg-tabs" id="home-filter" style="width:max-content;margin-bottom:16px">
+<button data-f="all" class="on" onclick="setHF('all')">All</button><button data-f="soon" onclick="setHF('soon')">Due soon</button><button data-f="over" onclick="setHF('over')">Overdue</button>
+</div>
+<div id="timers-grid" class="grid3"></div>
+<div id="timers-empty" class="card empty hidden">No projects match this view.</div>
+<div id="rev-sec" class="hidden"><div class="sec-h"><h2 style="font-size:22px">Revision</h2><span class="chip" id="rev-count">0</span></div><div id="rev-grid" class="grid3"></div></div>
+<div class="card about">
+<div class="row"><img src="thelogo.png" alt="" style="width:44px;height:44px;border-radius:12px;object-fit:cover"><div><h3 style="font-size:17px">Tosrec Studios</h3><p class="small mute">Video post-production and media</p></div></div>
+<p style="font-size:13px;color:var(--mute);max-width:75ch">Travel vlogs, real estate showcases, commercial promos, talking-head videos and cinematic edits, finished in DaVinci Resolve, Premiere Pro and After Effects for creators and brands worldwide.</p>
+<div class="meta"><div><b>Focus:</b> S-Log grading, commercials, vlogs</div><div><b>Team:</b> Remote, dashboard workflow</div><div><b>Support:</b> support@tosrec.com</div></div>
+</div>
 </section>
 
 <section id="view-work" class="hidden">
-  <div class="page-head">
-    <div><h2>Work details</h2><p class="mute" style="margin-top:4px;font-size:14px">One chat per project. Pop a chat out and it follows you on every page.</p></div>
-    <input id="work-search" placeholder="Search project" oninput="renderWork()" style="width:220px">
-  </div>
-  <div id="work-list"></div>
-  <div id="work-empty" class="card empty hidden">No projects yet. Add a project timer to open its chat.</div>
+<div class="page-head">
+<div><h2>Work details</h2><p class="mute" style="margin-top:4px;font-size:14px">One chat per project. Pop a chat out and it follows you on every page.</p></div>
+<input id="work-search" placeholder="Search project" oninput="renderWork()" style="width:220px">
+</div>
+<div id="work-list"></div>
+<div id="work-empty" class="card empty hidden">No projects yet. Add a project timer to open its chat.</div>
 </section>
 
 <section id="view-cash" class="hidden">
-  <div class="page-head">
-    <div><h2 id="cash-title">Cashflow</h2><p class="mute" style="margin-top:4px;font-size:14px">Entered in USD, summarized in BDT (৳).</p></div>
-    <div class="row wrap">
-      <div class="card row" style="padding:5px 12px;box-shadow:none;border-radius:12px"><span class="small mute">1 USD =</span><input type="number" id="rate" value="120" style="width:70px;text-align:right" class="mono" onchange="updateRate()"><span class="small mute">BDT</span></div>
-      <button class="ib" onclick="exportCsv()" title="Export CSV" aria-label="Export CSV"><svg class="i"><use href="#i-download"/></svg></button>
-      <button class="ib hidden" id="manage-btn" onclick="openEditors()" title="Editors and passwords" aria-label="Editors"><svg class="i"><use href="#i-users"/></svg></button>
-      <button class="btn primary hidden" id="add-task-btn" onclick="openTaskModal()"><svg class="i"><use href="#i-plus"/></svg>New entry</button>
-    </div>
-  </div>
-  <div class="layout">
-    <div>
-      <div class="toolbar">
-        <div class="seg-tabs" id="task-tabs">
-          <button data-t="uncomplete" class="on" onclick="setTab('uncomplete')">Uncomplete <span class="mono" id="c-uncomplete">0</span></button>
-          <button data-t="completed" onclick="setTab('completed')">Completed <span class="mono" id="c-completed">0</span></button>
-          <button data-t="all" onclick="setTab('all')">All <span class="mono" id="c-all">0</span></button>
-        </div>
-        <div class="row wrap">
-          <select id="ed-filter" class="hidden" onchange="renderDashboard()" style="width:150px"></select>
-          <select id="st-filter" onchange="renderDashboard()" style="width:120px"><option value="ALL">Any status</option><option>Due</option><option>Partial</option><option>Paid</option></select>
-          <input id="task-search" placeholder="Search task, editor or date" oninput="renderDashboard()" style="width:200px">
-          <div class="dr"><input type="date" id="d-from" onchange="renderDashboard()" title="From date"><span class="mute small">to</span><input type="date" id="d-to" onchange="renderDashboard()" title="To date"><button class="ib" onclick="clearDates()" title="Clear dates" aria-label="Clear dates"><svg class="i"><use href="#i-x"/></svg></button></div>
-        </div>
-      </div>
-      <div class="card"><div class="tw"><table>
-        <thead><tr><th>Done</th><th>Task</th><th>Editor</th><th>Date</th><th>Status</th><th>Amount</th><th>Paid by</th><th id="th-act" class="hidden"></th></tr></thead>
-        <tbody id="tbody"></tbody></table></div>
-        <div id="tasks-empty" class="empty hidden">No entries in this view.</div></div>
-    </div>
-    <div class="side">
-      <div class="card">
-        <div class="row between"><span class="small mute" id="sum-title" style="font-weight:700">Summary</span><span class="chip ok">Live</span></div>
-        <div class="bigsum mono" id="s-grand" style="margin:8px 0 2px">৳ 0</div>
-        <div class="pbar"><i id="s-bar" style="width:0"></i></div><p class="small mute" id="s-pct" style="margin-bottom:8px">0% paid</p>
-        <div class="kv"><span class="mute">16% share</span><b id="s-16" style="color:var(--accent)">$ 0</b></div>
-        <div class="kv"><span class="mute">Tips</span><b id="s-tips" style="color:var(--warn)">$ 0</b></div>
-        <div class="kv"><span style="color:var(--bad)">Due</span><b id="s-due">৳ 0</b></div>
-        <div class="kv"><span style="color:var(--ok)">Paid</span><b id="s-paid">৳ 0</b></div>
-        <div class="est hidden" id="est">
-          <div class="row between"><b class="small">Estimate income</b><span class="chip warn">Admin only</span></div>
-          <div class="kv"><span class="mute">Input dollars</span><b id="e-usd">$ 0.00</b></div>
-          <div class="kv"><span>Estimate (BDT)</span><b id="e-bdt" style="color:var(--accent)">৳ 0.00</b></div>
-        </div>
-      </div>
-      <div class="card"><h3 style="font-size:14px;margin-bottom:12px">By editor (BDT)</h3><div id="breakdown" style="display:grid;gap:10px"></div></div>
-    </div>
-  </div>
+<div class="page-head">
+<div><h2 id="cash-title">Cashflow</h2><p class="mute" style="margin-top:4px;font-size:14px">Entered in USD, summarized in BDT (৳).</p></div>
+<div class="row wrap">
+<div class="card row" style="padding:5px 12px;box-shadow:none;border-radius:12px"><span class="small mute">1 USD =</span><input type="number" id="rate" value="120" style="width:70px;text-align:right" class="mono" onchange="updateRate()"><span class="small mute">BDT</span></div>
+<button class="ib" onclick="exportCsv()" title="Export CSV" aria-label="Export CSV"><svg class="i"><use href="#i-download"/></svg></button>
+<button class="ib hidden" id="manage-btn" onclick="openEditors()" title="Editors and passwords" aria-label="Editors"><svg class="i"><use href="#i-users"/></svg></button>
+<button class="btn primary hidden" id="add-task-btn" onclick="openTaskModal()"><svg class="i"><use href="#i-plus"/></svg>New entry</button>
+</div>
+</div>
+<div class="layout">
+<div>
+<div class="toolbar">
+<div class="seg-tabs" id="task-tabs">
+<button data-t="uncomplete" class="on" onclick="setTab('uncomplete')">Uncomplete <span class="mono" id="c-uncomplete">0</span></button>
+<button data-t="completed" onclick="setTab('completed')">Completed <span class="mono" id="c-completed">0</span></button>
+<button data-t="all" onclick="setTab('all')">All <span class="mono" id="c-all">0</span></button>
+</div>
+<div class="row wrap">
+<select id="ed-filter" class="hidden" onchange="renderDashboard()" style="width:150px"></select>
+<select id="st-filter" onchange="renderDashboard()" style="width:120px"><option value="ALL">Any status</option><option>Due</option><option>Partial</option><option>Paid</option></select>
+<input id="task-search" placeholder="Search task, editor or date" oninput="renderDashboard()" style="width:200px">
+<div class="dr"><input type="date" id="d-from" onchange="renderDashboard()" title="From date"><span class="mute small">to</span><input type="date" id="d-to" onchange="renderDashboard()" title="To date"><button class="ib" onclick="clearDates()" title="Clear dates" aria-label="Clear dates"><svg class="i"><use href="#i-x"/></svg></button></div>
+</div>
+</div>
+<div class="card"><div class="tw"><table>
+<thead><tr><th>Done</th><th>Task</th><th>Editor</th><th>Date</th><th>Status</th><th>Amount</th><th>Paid by</th><th id="th-act" class="hidden"></th></tr></thead>
+<tbody id="tbody"></tbody></table></div>
+<div id="tasks-empty" class="empty hidden">No entries in this view.</div></div>
+</div>
+<div class="side">
+<div class="card">
+<div class="row between"><span class="small mute" id="sum-title" style="font-weight:700">Summary</span><span class="chip ok">Live</span></div>
+<div class="bigsum mono" id="s-grand" style="margin:8px 0 2px">৳ 0</div>
+<div class="pbar"><i id="s-bar" style="width:0"></i></div><p class="small mute" id="s-pct" style="margin-bottom:8px">0% paid</p>
+<div class="kv"><span class="mute">16% share</span><b id="s-16" style="color:var(--accent)">$ 0</b></div>
+<div class="kv"><span class="mute">Tips</span><b id="s-tips" style="color:var(--warn)">$ 0</b></div>
+<div class="kv"><span style="color:var(--bad)">Due</span><b id="s-due">৳ 0</b></div>
+<div class="kv"><span style="color:var(--ok)">Paid</span><b id="s-paid">৳ 0</b></div>
+<div class="est hidden" id="est">
+<div class="row between"><b class="small">Estimate income</b><span class="chip warn">Admin only</span></div>
+<div class="kv"><span class="mute">Input dollars</span><b id="e-usd">$ 0.00</b></div>
+<div class="kv"><span>Estimate (BDT)</span><b id="e-bdt" style="color:var(--accent)">৳ 0.00</b></div>
+</div>
+</div>
+<div class="card"><h3 style="font-size:14px;margin-bottom:12px">By editor (BDT)</h3><div id="breakdown" style="display:grid;gap:10px"></div></div>
+</div>
+</div>
 </section>
 </main>
 
 <footer><div><span>Tosrec Studios Workspace</span><span class="mono">v6.1 · <kbd>Ctrl</kbd> <kbd>K</kbd> command menu</span></div></footer>
-
 <div id="float-layer"></div>
 <div id="toasts"></div>
 
 <div class="modal hidden" id="login-modal"><div class="card sheet">
-  <div class="row between"><h3>Login</h3><button class="ib flat" onclick="closeModal('login-modal')" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
-  <form onsubmit="handleLogin(event)" style="display:grid;gap:14px">
-    <div><label class="l">Name</label><input id="login-user" required autocomplete="username" placeholder="admin or editor name"></div>
-    <div><label class="l">Password</label><div class="pw"><input id="login-pass" type="password" required autocomplete="current-password"><button type="button" class="ib" id="pw-btn" onclick="togglePw()" title="Show or hide password" aria-label="Show or hide password"><svg class="i"><use href="#i-eye"/></svg></button></div></div>
-    <p class="err hidden" id="login-err">Name or password is wrong. Check both and try again.</p>
-    <button class="btn primary" style="justify-content:center"><svg class="i"><use href="#i-login"/></svg>Login</button>
-  </form></div></div>
+<div class="row between"><h3>Login</h3><button class="ib flat" onclick="closeModal('login-modal')" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
+<form onsubmit="handleLogin(event)" style="display:grid;gap:14px">
+<div><label class="l">Name</label><input id="login-user" required autocomplete="username" placeholder="admin or editor name"></div>
+<div><label class="l">Password</label><div class="pw"><input id="login-pass" type="password" required autocomplete="current-password"><button type="button" class="ib" id="pw-btn" onclick="togglePw()" title="Show or hide password" aria-label="Show or hide password"><svg class="i"><use href="#i-eye"/></svg></button></div></div>
+<p class="err hidden" id="login-err">Name or password is wrong. Check both and try again.</p>
+<button class="btn primary" style="justify-content:center"><svg class="i"><use href="#i-login"/></svg>Login</button>
+</form></div></div>
 
 <div class="modal hidden" id="timer-modal"><div class="card sheet">
-  <div class="row between"><h3 id="timer-title">Add project</h3><button class="ib flat" onclick="closeModal('timer-modal')" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
-  <form onsubmit="saveTimer(event)" style="display:grid;gap:14px">
-    <input type="hidden" id="timer-id">
-    <div><label class="l">Project name</label><input id="timer-name" required placeholder="Travel Vlog Ep 04"></div>
-    <div><label class="l">Assign editors</label><div class="checks" id="timer-checks"></div></div>
-    <div><label class="l">Submission deadline</label><input type="datetime-local" id="timer-deadline" required></div>
-    <button class="btn primary" style="justify-content:center"><svg class="i"><use href="#i-check"/></svg>Save project</button>
-  </form></div></div>
+<div class="row between"><h3 id="timer-title">Add project</h3><button class="ib flat" onclick="closeModal('timer-modal')" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
+<form onsubmit="saveTimer(event)" style="display:grid;gap:14px">
+<input type="hidden" id="timer-id">
+<div><label class="l">Project name</label><input id="timer-name" required placeholder="Travel Vlog Ep 04"></div>
+<div><label class="l">Assign editors</label><div class="checks" id="timer-checks"></div></div>
+<div><label class="l">Submission deadline</label><input type="datetime-local" id="timer-deadline" required></div>
+<button class="btn primary" style="justify-content:center"><svg class="i"><use href="#i-check"/></svg>Save project</button>
+</form></div></div>
 
 <div class="modal hidden" id="task-modal"><div class="card sheet">
-  <div class="row between"><h3 id="task-title">New entry</h3><button class="ib flat" onclick="closeModal('task-modal')" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
-  <form onsubmit="saveTask(event)" style="display:grid;gap:14px">
-    <input type="hidden" id="task-id">
-    <div><label class="l">Task or client name</label><input id="task-name" required></div>
-    <div><label class="l">Date</label><input type="date" id="task-date" required></div>
-    <div class="g2">
-      <div><label class="l">Editor</label><input id="task-assignee" list="ed-list" required></div>
-      <div><label class="l">Status</label><select id="task-status" onchange="payToggle()"><option>Due</option><option>Partial</option><option>Paid</option></select></div>
-    </div>
-    <div class="g2">
-      <div><label class="l">Project amount ($)</label><input type="number" step="any" id="task-amt" value="0" class="mono"></div>
-      <div><label class="l">Tips ($)</label><input type="number" step="any" id="task-tips" value="0" class="mono"></div>
-    </div>
-    <p class="small mute">The editor's 16% share is calculated from the project amount.</p>
-    <div id="pay-wrap" class="hidden"><label class="l">Paid by</label><select id="task-pay"><option>Bkash</option><option>Bank</option></select></div>
-    <button class="btn primary" style="justify-content:center"><svg class="i"><use href="#i-check"/></svg>Save entry</button>
-  </form></div></div>
+<div class="row between"><h3 id="task-title">New entry</h3><button class="ib flat" onclick="closeModal('task-modal')" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
+<form onsubmit="saveTask(event)" style="display:grid;gap:14px">
+<input type="hidden" id="task-id">
+<div><label class="l">Task or client name</label><input id="task-name" required></div>
+<div><label class="l">Date</label><input type="date" id="task-date" required></div>
+<div class="g2">
+<div><label class="l">Editor</label><input id="task-assignee" list="ed-list" required></div>
+<div><label class="l">Status</label><select id="task-status" onchange="payToggle()"><option>Due</option><option>Partial</option><option>Paid</option></select></div>
+</div>
+<div class="g2">
+<div><label class="l">Project amount ($)</label><input type="number" step="any" id="task-amt" value="0" class="mono"></div>
+<div><label class="l">Tips ($)</label><input type="number" step="any" id="task-tips" value="0" class="mono"></div>
+</div>
+<p class="small mute">The editor's 16% share is calculated from the project amount.</p>
+<div id="pay-wrap" class="hidden"><label class="l">Paid by</label><select id="task-pay"><option>Bkash</option><option>Bank</option></select></div>
+<button class="btn primary" style="justify-content:center"><svg class="i"><use href="#i-check"/></svg>Save entry</button>
+</form></div></div>
 
 <div class="modal hidden" id="editors-modal"><div class="card sheet">
-  <div class="row between"><h3>Editors and passwords</h3><button class="ib flat" onclick="closeModal('editors-modal')" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
-  <form onsubmit="addEditor(event)" class="row"><input id="ne-name" required placeholder="Name"><input id="ne-pass" required placeholder="Password" style="width:130px"><button class="ib" style="background:var(--accent);color:#fff;border-color:var(--accent)" aria-label="Add editor"><svg class="i"><use href="#i-plus"/></svg></button></form>
-  <div id="editors-list" style="border:1px solid var(--line);border-radius:12px;max-height:260px;overflow-y:auto"></div>
+<div class="row between"><h3>Editors and passwords</h3><button class="ib flat" onclick="closeModal('editors-modal')" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
+<form onsubmit="addEditor(event)" class="row"><input id="ne-name" required placeholder="Name"><input id="ne-pass" required placeholder="Password" style="width:130px"><button class="ib" style="background:var(--accent);color:#fff;border-color:var(--accent)" aria-label="Add editor"><svg class="i"><use href="#i-plus"/></svg></button></form>
+<div id="editors-list" style="border:1px solid var(--line);border-radius:12px;max-height:260px;overflow-y:auto"></div>
 </div></div>
 
 <div class="modal hidden" id="cp" onclick="if(event.target===this)closeModal('cp')"><div class="card cp-box">
-  <input id="cp-in" placeholder="Type a command or project name" autocomplete="off" oninput="cpRender()" onkeydown="cpKey(event)">
-  <div id="cp-list"></div></div></div>
+<input id="cp-in" placeholder="Type a command or project name" autocomplete="off" oninput="cpRender()" onkeydown="cpKey(event)">
+<div id="cp-list"></div></div></div>
 
 <div class="modal hidden" id="lightbox" onclick="closeModal('lightbox')"><img id="lightbox-img" alt="" style="max-width:96vw;max-height:92vh;border-radius:14px"></div>
 <datalist id="ed-list"></datalist>
 
 <script>
 const db=window.supabase.createClient('https://rozznqtbgddvmhyntpcx.supabase.co','sb_publishable_cRkoqnJZ1XupMLgGHlp1Gg_hrhGcE0U');
-const DEFAULTS=[
- {id:'def-admin',name:'admin',password:'Admin@654',role:'admin'},
- {id:'def-manager',name:'manager',password:'Manager@654',role:'manager'},
- {id:'def-ed1',name:'Mr Toolkit',password:'toolkit123',role:'editor'},
- {id:'def-ed2',name:'MD Muntasir Rahman',password:'muntasir123',role:'editor'},
- {id:'def-ed3',name:'md biplob',password:'biplob123',role:'editor'}];
+const DEFAULTS=[{id:'def-admin',name:'admin',password:'Admin@654',role:'admin'},
+  {id:'def-manager',name:'manager',password:'Manager@654',role:'manager'},
+  {id:'def-ed1',name:'Mr Toolkit',password:'toolkit123',role:'editor'},
+  {id:'def-ed2',name:'MD Muntasir Rahman',password:'muntasir123',role:'editor'},
+  {id:'def-ed3',name:'md biplob',password:'biplob123',role:'editor'}];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=n=>Number(n).toLocaleString(undefined,{maximumFractionDigits:2});
 const parse=s=>{try{return JSON.parse(s)||[]}catch{return[]}};
 const ic=n=>`<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 const ib=(i,t,fn,c='')=>`<button class="ib sm ${c}" title="${t}" aria-label="${t}" onclick="${fn}">${ic(i)}</button>`;
+
 let user=null;try{user=JSON.parse(localStorage.getItem('tosrec_user'))}catch{}
 let editors=[...DEFAULTS],timers=[],tasks=[],comments=[],tab='uncomplete',hf='all',rate=120,view='home',sig='',fullId=null,z=9000;
 const drafts={};let floats={};
@@ -355,8 +348,7 @@ function toast(m,t=''){const e=document.createElement('div');e.className='toast 
 function openModal(id){if(id==='login-modal'){$('login-err').classList.add('hidden');$('login-user').value='';$('login-pass').value='';$('login-pass').type='password';$('pw-btn').innerHTML=ic('eye')}$(id).classList.remove('hidden')}
 function closeModal(id){$(id).classList.add('hidden')}
 function togglePw(){const i=$('login-pass'),s=i.type==='password';i.type=s?'text':'password';$('pw-btn').innerHTML=ic(s?'eye-off':'eye')}
-document.addEventListener('keydown',e=>{
-  if(e.key==='Escape')document.querySelectorAll('.modal').forEach(m=>m.classList.add('hidden'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.modal').forEach(m=>m.classList.add('hidden'));
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openCp()}
 });
 
@@ -366,11 +358,8 @@ function toggleTheme(){setTheme($('root').classList.contains('dark')?'light':'da
 setTheme(localStorage.getItem('tosrec_theme')||'dark');
 
 /* data */
-async function fetchAll(silent){
-  let changed=true;
-  try{
-    const [e,t,k,c,s]=await Promise.all([
-      db.from('editors').select('*').order('created_at',{ascending:true}),
+async function fetchAll(silent){let changed=true;
+  try{const [e,t,k,c,s]=await Promise.all([db.from('editors').select('*').order('created_at',{ascending:true}),
       db.from('active_timers').select('*').order('deadline',{ascending:true}),
       db.from('cashflow_tasks').select('*').order('created_at',{ascending:false}),
       db.from('work_comments').select('*').order('created_at',{ascending:true}),
@@ -380,8 +369,7 @@ async function fetchAll(silent){
     if(e.data?.length)editors=e.data;if(t.data)timers=t.data;if(k.data)tasks=k.data;if(c.data)comments=c.data;
     if(s.data){rate=Number(s.data.usd_rate)||120;$('rate').value=rate}
   }catch(err){console.warn(err);if(!silent)toast('Could not load data. Showing defaults.','bad')}
-  if(silent){
-    if(!changed)return;
+  if(silent){if(!changed)return;
     refreshChats();updateBadges();
     if(!['INPUT','SELECT'].includes(document.activeElement?.tagName))renderAll();
     return;
@@ -389,8 +377,7 @@ async function fetchAll(silent){
   renderAll();
 }
 function renderAll(){suggestions();renderTimers();renderWork();renderDashboard();renderFloats();updateBadges()}
-function suggestions(){
-  const names=[...new Set(editors.filter(e=>e.role==='editor').map(e=>e.name))];
+function suggestions(){const names=[...new Set(editors.filter(e=>e.role==='editor').map(e=>e.name))];
   $('ed-list').innerHTML=names.map(n=>`<option value="${esc(n)}">`).join('');
   const f=$('ed-filter'),cur=f.value||'ALL';
   f.innerHTML='<option value="ALL">All editors</option>'+names.map(n=>`<option ${n===cur?'selected':''} value="${esc(n)}">${esc(n)}</option>`).join('');
@@ -400,18 +387,17 @@ function suggestions(){
 
 /* auth */
 const canManage=()=>user&&(user.role==='admin'||user.role==='manager');
-function handleLogin(e){
-  e.preventDefault();
+function handleLogin(e){e.preventDefault();
   const n=$('login-user').value.trim().toLowerCase(),p=$('login-pass').value;
   const m=[...editors,...DEFAULTS].find(a=>a.name.trim().toLowerCase()===n&&a.password===p);
   if(!m){$('login-err').classList.remove('hidden');return}
   user={name:m.name,role:m.role};localStorage.setItem('tosrec_user',JSON.stringify(user));
   try{floats=JSON.parse(localStorage.getItem('tosrec_floats'))||{}}catch{floats={}}
   closeModal('login-modal');authUI();switchView('home',true);toast('Welcome, '+m.name);
+  resetIdleTimer();
 }
-function logout(){user=null;floats={};localStorage.removeItem('tosrec_user');localStorage.removeItem('tosrec_floats');authUI();switchView('home',true)}
-function authUI(){
-  const li=!!user,adm=user?.role==='admin',mg=canManage();
+function logout(){clearTimeout(idleTimer);user=null;floats={};localStorage.removeItem('tosrec_user');localStorage.removeItem('tosrec_floats');authUI();switchView('home',true)}
+function authUI(){const li=!!user,adm=user?.role==='admin',mg=canManage();
   $('login-btn').classList.toggle('hidden',li);$('user-badge').classList.toggle('hidden',!li);
   document.querySelector('[data-view=work]').classList.toggle('hidden',!li);
   document.querySelector('[data-view=cash]').classList.toggle('hidden',!li);
@@ -425,8 +411,7 @@ function authUI(){
 const IDX={home:0,work:1,cash:2};let swTok=0;
 function moveInd(){const b=document.querySelector('.tab.on'),i=$('ind');if(!b||b.classList.contains('hidden'))return;i.style.width=b.offsetWidth+'px';i.style.transform=`translateX(${b.offsetLeft}px)`}
 addEventListener('resize',moveInd);document.fonts?.ready.then(moveInd);
-function switchView(v,instant){
-  if((v==='work'||v==='cash')&&!user)v='home';
+function switchView(v,instant){if((v==='work'||v==='cash')&&!user)v='home';
   const prev=view;view=v;
   document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.view===v));moveInd();
   renderAll();
@@ -436,8 +421,7 @@ function switchView(v,instant){
   if(instant||reduce||prev===v){show();return}
   const dir=IDX[v]>IDX[prev]?1:-1;
   const out=old.animate([{opacity:1,transform:'none',filter:'blur(0)'},{opacity:0,transform:`translateX(${-40*dir}px) scale(.985)`,filter:'blur(8px)'}],{duration:220,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'});
-  out.finished.then(()=>{
-    if(tok!==swTok)return;
+  out.finished.then(()=>{if(tok!==swTok)return;
     show();out.cancel();
     next.animate([{opacity:0,transform:`translateX(${48*dir}px) scale(.985)`,filter:'blur(10px)'},{opacity:1,transform:'none',filter:'blur(0)'}],{duration:520,easing:'cubic-bezier(.2,.9,.25,1)'});
     const kids=[...next.querySelectorAll('.page-head,.stats,#home-filter,.timer,.chat,.chat-ph,.toolbar,.layout .card,.about')];
@@ -448,8 +432,7 @@ function switchView(v,instant){
 /* timers */
 function stateOf(d){const diff=new Date(d)-Date.now();return diff<=0?'over':diff<864e5?'soon':'ok'}
 function setHF(f){hf=f;document.querySelectorAll('#home-filter button').forEach(b=>b.classList.toggle('on',b.dataset.f===f));renderTimers()}
-function card(t,rev){
-  const st=rev?'rev':stateOf(t.deadline);
+function card(t,rev){const st=rev?'rev':stateOf(t.deadline);
   const acts=(user?ib('popout','Open chat in a floating window',`popOut('${t.id}')`):'')
     +(canManage()?ib('edit','Edit project',`editTimer('${t.id}')`)
       +(rev?ib('clock','Back to running',`setRev('${t.id}',false)`):ib('rev','Move to revision',`setRev('${t.id}',true)`))
@@ -463,10 +446,9 @@ function card(t,rev){
     </div>
     <div><h3>${esc(t.project_name)}</h3><p class="small mute">${sub}</p></div>
     <div class="tc" ${rev?`data-since="${t.revision_at}"`:`data-deadline="${t.deadline}"`}></div>
-   </article>`;
+  </article>`;
 }
-function renderTimers(){
-  const q=$('timer-search').value.toLowerCase();
+function renderTimers(){const q=$('timer-search').value.toLowerCase();
   const m=t=>!q||t.project_name.toLowerCase().includes(q)||t.editor_name.toLowerCase().includes(q);
   const run=timers.filter(t=>!t.revision_at),revs=timers.filter(t=>t.revision_at);
   const list=run.filter(t=>m(t)&&(hf==='all'||stateOf(t.deadline)===hf)),rl=revs.filter(m);
@@ -479,14 +461,11 @@ function renderTimers(){
   $('rev-sec').classList.toggle('hidden',!rl.length);$('rev-count').textContent=rl.length;
   tick();
 }
-async function setRev(id,on){
-  const r=await db.from('active_timers').update({revision_at:on?new Date().toISOString():null}).eq('id',id);
+async function setRev(id,on){const r=await db.from('active_timers').update({revision_at:on?new Date().toISOString():null}).eq('id',id);
   if(r.error)return toast(r.error.message,'bad');
   toast(on?'Moved to revision':'Back to running');fetchAll();
 }
-function tick(){
-  document.querySelectorAll('.tc').forEach(el=>{
-    const since=el.dataset.since;let a,st;
+function tick(){document.querySelectorAll('.tc').forEach(el=>{const since=el.dataset.since;let a,st;
     if(since){a=Math.max(0,Date.now()-new Date(since));st='rev'}
     else{a=Math.max(0,new Date(el.dataset.deadline)-Date.now());st=stateOf(el.dataset.deadline)}
     const p=n=>String(n).padStart(2,'0');
@@ -495,26 +474,22 @@ function tick(){
     el.innerHTML=v.map((x,i)=>`<div class="seg"><b>${p(x)}</b><i>${u[i]}</i></div>`).join('')+(st==='over'?'<span class="tcnote">overdue</span>':'');
   });
 }
-function openTimerModal(){
-  $('timer-title').textContent='Add project';$('timer-id').value='';$('timer-name').value='';$('timer-deadline').value='';
+function openTimerModal(){$('timer-title').textContent='Add project';$('timer-id').value='';$('timer-name').value='';$('timer-deadline').value='';
   document.querySelectorAll('[name=tchk]').forEach(c=>c.checked=false);openModal('timer-modal');
 }
-function editTimer(id){
-  const t=timers.find(x=>x.id===id);if(!t)return;openTimerModal();
+function editTimer(id){const t=timers.find(x=>x.id===id);if(!t)return;openTimerModal();
   $('timer-title').textContent='Edit project';$('timer-id').value=t.id;$('timer-name').value=t.project_name;
   const d=new Date(t.deadline);$('timer-deadline').value=new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,16);
   const a=t.editor_name.split(',').map(s=>s.trim());document.querySelectorAll('[name=tchk]').forEach(c=>c.checked=a.includes(c.value));
 }
-async function saveTimer(e){
-  e.preventDefault();
+async function saveTimer(e){e.preventDefault();
   const id=$('timer-id').value,sel=[...document.querySelectorAll('[name=tchk]:checked')].map(c=>c.value);
   const row={project_name:$('timer-name').value.trim(),editor_name:sel.join(', ')||'Common Team',deadline:new Date($('timer-deadline').value).toISOString()};
   const r=id?await db.from('active_timers').update(row).eq('id',id):await db.from('active_timers').insert([row]);
   if(r.error)return toast(r.error.message,'bad');
   closeModal('timer-modal');toast('Project saved');fetchAll();
 }
-async function completeTimer(id){
-  if(!confirm('Mark this project done? Matching cashflow entries will be marked completed too.'))return;
+async function completeTimer(id){if(!confirm('Mark this project done? Matching cashflow entries will be marked completed too.'))return;
   const t=timers.find(x=>x.id===id);
   if(t)for(const k of tasks.filter(k=>k.task_name.toLowerCase()===t.project_name.toLowerCase()))await db.from('cashflow_tasks').update({is_completed:true}).eq('id',k.id);
   await db.from('active_timers').delete().eq('id',id);delete floats[id];saveFloats();toast('Project marked done');fetchAll();
@@ -524,10 +499,8 @@ async function completeTimer(id){
 const me=()=>user.name.trim().toLowerCase();
 const unread=id=>comments.filter(c=>c.timer_id===id&&c.author_name.trim().toLowerCase()!==me()&&!parse(c.read_by).includes(user.name)).length;
 const meta=t=>`${comments.filter(c=>c.timer_id===t.id).length} messages · ${t.revision_at?'in revision':'due '+new Date(t.deadline).toLocaleString([],{dateStyle:'medium',timeStyle:'short'})}`;
-function msgsHTML(t){
-  const cs=comments.filter(c=>c.timer_id===t.id);
-  return cs.map(c=>{
-    const rd=parse(c.read_by),self=c.author_name.trim().toLowerCase()===me();
+function msgsHTML(t){const cs=comments.filter(c=>c.timer_id===t.id);
+  return cs.map(c=>{const rd=parse(c.read_by),self=c.author_name.trim().toLowerCase()===me();
     const txt=esc(c.message).replace(/(https?:\/\/[^\s]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>');
     return `<div class="m ${self?'me':''}"><div class="bubble">
       <div class="who"><span>${esc(c.author_name)}</span><span class="row" style="gap:8px">${new Date(c.created_at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}${(self||canManage())?`<button onclick="deleteComment('${c.id}')" title="Delete message" aria-label="Delete message">${ic('x')}</button>`:''}</span></div>
@@ -536,24 +509,22 @@ function msgsHTML(t){
       <div class="seen">${rd.length?'Seen by '+esc(rd.join(', ')):'Sent'}</div></div>`}).join('')
     ||'<div class="empty" style="margin:auto">No messages yet. Start the conversation below.</div>';
 }
-function chatInner(t,fl){
-  const id=t.id,u=unread(id),f=floats[id];
+function chatInner(t,fl){const id=t.id,u=unread(id),f=floats[id];
   return `<div class="chat-head"><div class="ch-main"><div class="row" style="gap:8px"><span class="dot"></span><h3 class="ch-title">${esc(t.project_name)}</h3><span class="badge ${u?'':'hidden'}" id="ub-${id}">${u}</span></div>
     <p class="small mute" id="meta-${id}">${meta(t)}</p></div>
-   <div class="row" style="gap:6px"><div class="tc sm" ${t.revision_at?`data-since="${t.revision_at}"`:`data-deadline="${t.deadline}"`}></div>
+    <div class="row" style="gap:6px"><div class="tc sm" ${t.revision_at?`data-since="${t.revision_at}"`:`data-deadline="${t.deadline}"`}></div>
     ${ib('checks','Mark all as read',`markAll('${id}')`)}
     ${fl?`<button class="ib sm minbtn" title="${f?.min?'Restore':'Minimize'}" aria-label="Minimize" onclick="toggleMin('${id}')">${ic(f?.min?'expand':'minus')}</button>`+ib('dock','Dock back into page',`dock('${id}')`):ib('popout','Pop out (move anywhere)',`popOut('${id}')`)+ib(fullId===id?'shrink':'expand',fullId===id?'Exit full screen':'Full screen',`toggleFull('${id}')`)}
-   </div></div>
-   <div class="msgs" id="msgs-${id}">${msgsHTML(t)}</div>
-   <form class="composer" onsubmit="postComment(event,'${id}')">
-     <input type="file" id="file-${id}" accept="image/*" class="hidden" onchange="fileChosen('${id}',this)">
-     <label class="ib" for="file-${id}" title="Attach photo" style="cursor:pointer">${ic('image')}</label>
-     <input id="in-${id}" value="${esc(drafts[id]||'')}" oninput="drafts['${id}']=this.value" placeholder="Write a message or paste a link" autocomplete="off">
-     <span class="chip filechip hidden" id="fl-${id}"></span>
-     <button class="ib" style="background:var(--accent);color:#fff;border-color:var(--accent)" title="Send" aria-label="Send">${ic('send')}</button></form>`;
+    </div></div>
+    <div class="msgs" id="msgs-${id}">${msgsHTML(t)}</div>
+    <form class="composer" onsubmit="postComment(event,'${id}')">
+    <input type="file" id="file-${id}" accept="image/*" class="hidden" onchange="fileChosen('${id}',this)">
+    <label class="ib" for="file-${id}" title="Attach photo" style="cursor:pointer">${ic('image')}</label>
+    <input id="in-${id}" value="${esc(drafts[id]||'')}" oninput="drafts['${id}']=this.value" placeholder="Write a message or paste a link" autocomplete="off">
+    <span class="chip filechip hidden" id="fl-${id}"></span>
+    <button class="ib" style="background:var(--accent);color:#fff;border-color:var(--accent)" title="Send" aria-label="Send">${ic('send')}</button></form>`;
 }
-function renderWork(){
-  if(!user){$('work-list').innerHTML='';return}
+function renderWork(){if(!user){$('work-list').innerHTML='';return}
   const q=$('work-search').value.toLowerCase();
   const list=timers.filter(t=>!q||t.project_name.toLowerCase().includes(q)||t.editor_name.toLowerCase().includes(q));
   $('work-empty').classList.toggle('hidden',list.length>0);
@@ -562,27 +533,22 @@ function renderWork(){
     :`<section class="card chat ${fullId===t.id?'full':''}" id="chat-${t.id}">${chatInner(t,false)}</section>`).join('');
   document.querySelectorAll('#work-list .msgs').forEach(m=>{m.style.scrollBehavior='auto';m.scrollTop=m.scrollHeight;m.style.scrollBehavior=''});tick();
 }
-function updateChat(id){
-  const t=timers.find(x=>x.id===id),box=$('msgs-'+id);if(!t||!box||!user)return;
+function updateChat(id){const t=timers.find(x=>x.id===id),box=$('msgs-'+id);if(!t||!box||!user)return;
   const near=box.scrollHeight-box.scrollTop-box.clientHeight<80;
   box.innerHTML=msgsHTML(t);if(near)box.scrollTop=box.scrollHeight;
   $('meta-'+id).textContent=meta(t);const u=unread(id),b=$('ub-'+id);b.textContent=u;b.classList.toggle('hidden',!u);
 }
 function refreshChats(){if(user)timers.forEach(t=>updateChat(t.id))}
-function updateBadges(){
-  if(!user){document.title='Tosrec Studios — Workspace';return}
+function updateBadges(){if(!user){document.title='Tosrec Studios — Workspace';return}
   const n=timers.reduce((a,t)=>a+unread(t.id),0),b=$('badge-work');
   b.textContent=n;b.classList.toggle('hidden',!n);document.title=(n?`(${n}) `:'')+'Tosrec Studios — Workspace';
 }
 function toggleFull(id){fullId=fullId===id?null:id;renderWork();if(fullId)delete floats[id]}
 function fileChosen(id,i){const l=$('fl-'+id);if(i.files[0]){l.textContent=i.files[0].name;l.classList.remove('hidden')}}
 function showImg(src){$('lightbox-img').src=src;openModal('lightbox')}
-function compress(file){return new Promise(res=>{
-  const r=new FileReader();r.onload=ev=>{const im=new Image();im.onload=()=>{
-    const s=Math.min(1,1000/Math.max(im.width,im.height)),c=document.createElement('canvas');
-    c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.75))};im.src=ev.target.result};r.readAsDataURL(file)})}
-async function postComment(e,id){
-  e.preventDefault();if(!user)return;
+function compress(file){return new Promise(res=>{const r=new FileReader();r.onload=ev=>{const im=new Image();im.onload=()=>{const s=Math.min(1,1000/Math.max(im.width,im.height)),c=document.createElement('canvas');
+  c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.75))};im.src=ev.target.result};r.readAsDataURL(file)})}
+async function postComment(e,id){e.preventDefault();if(!user)return;
   const msg=$('in-'+id).value.trim(),f=$('file-'+id).files[0];
   const img=f?await compress(f):'';
   if(!msg&&!img)return toast('Write a message or attach a photo first.','bad');
@@ -592,36 +558,30 @@ async function postComment(e,id){
   await fetchAll();$('in-'+id)?.focus();
 }
 async function deleteComment(id){if(!confirm('Delete this message?'))return;const {error}=await db.from('work_comments').delete().eq('id',id);if(error)return toast(error.message,'bad');fetchAll()}
-async function markAll(id){
-  const mine=comments.filter(c=>c.timer_id===id&&!parse(c.read_by).includes(user.name));
+async function markAll(id){const mine=comments.filter(c=>c.timer_id===id&&!parse(c.read_by).includes(user.name));
   if(!mine.length)return toast('Everything is already read.');
   await Promise.all(mine.map(c=>{const r=parse(c.read_by);r.push(user.name);return db.from('work_comments').update({read_by:JSON.stringify(r)}).eq('id',c.id)}));
   toast('Marked as read');fetchAll(true).then(()=>fetchAll());
 }
 
 /* floating windows: global, draggable, resizable */
-function popOut(id){
-  if(!user)return;if(fullId===id)fullId=null;
+function popOut(id){if(!user)return;if(fullId===id)fullId=null;
   if(!floats[id]){const n=Object.keys(floats).length;floats[id]={x:Math.max(12,innerWidth-410-n*26),y:Math.max(76,innerHeight-500-n*26),min:false}}
   renderWork();renderFloats();const el=document.querySelector(`.fwin[data-id="${id}"]`);if(el)front(el);
 }
 function dock(id){delete floats[id];saveFloats();renderFloats();renderWork()}
-function toggleMin(id){
-  const f=floats[id],el=document.querySelector(`.fwin[data-id="${id}"]`);if(!f||!el)return;
+function toggleMin(id){const f=floats[id],el=document.querySelector(`.fwin[data-id="${id}"]`);if(!f||!el)return;
   f.min=!f.min;el.classList.toggle('min',f.min);
   const b=el.querySelector('.minbtn');b.innerHTML=ic(f.min?'expand':'minus');b.title=f.min?'Restore':'Minimize';saveFloats();
 }
 function front(el){el.style.zIndex=Math.min(++z,9700)}
-function clampPos(el){
-  const r=el.getBoundingClientRect();
+function clampPos(el){const r=el.getBoundingClientRect();
   el.style.left=Math.max(8,Math.min(innerWidth-r.width-8,r.left))+'px';el.style.top=Math.max(8,Math.min(innerHeight-Math.min(r.height,80)-8,r.top))+'px';
 }
-function renderFloats(){
-  const layer=$('float-layer');
+function renderFloats(){const layer=$('float-layer');
   [...layer.children].forEach(el=>{if(!user||!floats[el.dataset.id]||!timers.find(t=>t.id===el.dataset.id))el.remove()});
   if(!user)return;
-  for(const id of Object.keys(floats)){
-    const t=timers.find(x=>x.id===id);if(!t){delete floats[id];continue}
+  for(const id of Object.keys(floats)){const t=timers.find(x=>x.id===id);if(!t){delete floats[id];continue}
     if(layer.querySelector(`[data-id="${id}"]`))continue;
     const f=floats[id],el=document.createElement('section');
     el.className='card chat fwin'+(f.min?' min':'');el.dataset.id=id;el.innerHTML=chatInner(t,true);
@@ -632,15 +592,12 @@ function renderFloats(){
   }
   saveFloats();tick();
 }
-function dragInit(el,id){
-  const h=el.querySelector('.chat-head');let sx,sy,ox,oy,on=false;
+function dragInit(el,id){const h=el.querySelector('.chat-head');let sx,sy,ox,oy,on=false;
   el.addEventListener('pointerdown',()=>front(el));
-  h.addEventListener('pointerdown',e=>{
-    if(e.target.closest('button,input,label'))return;
+  h.addEventListener('pointerdown',e=>{if(e.target.closest('button,input,label'))return;
     on=true;sx=e.clientX;sy=e.clientY;const r=el.getBoundingClientRect();ox=r.left;oy=r.top;h.setPointerCapture(e.pointerId);el.classList.add('dragging');
   });
-  h.addEventListener('pointermove',e=>{
-    if(!on)return;
+  h.addEventListener('pointermove',e=>{if(!on)return;
     const w=el.offsetWidth,hh=el.offsetHeight;
     el.style.left=Math.max(8,Math.min(innerWidth-w-8,ox+e.clientX-sx))+'px';
     el.style.top=Math.max(8,Math.min(innerHeight-Math.min(hh,64)-8,oy+e.clientY-sy))+'px';
@@ -657,8 +614,7 @@ const tdate=t=>t.task_date||(t.created_at?isoD(new Date(t.created_at)):'');
 const fmtD=s=>s?new Date(s+'T00:00:00').toLocaleDateString([],{day:'numeric',month:'short',year:'numeric'}):'—';
 function clearDates(){$('d-from').value='';$('d-to').value='';renderDashboard()}
 function setTab(t){tab=t;document.querySelectorAll('#task-tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));renderDashboard()}
-function renderDashboard(){
-  if(!user)return;
+function renderDashboard(){if(!user)return;
   const mg=canManage(),q=$('task-search').value.toLowerCase().trim(),ef=$('ed-filter').value,sf=$('st-filter').value;
   let acc=mg?tasks:tasks.filter(t=>t.assignee.toLowerCase().includes(user.name.toLowerCase()));
   if(mg&&ef&&ef!=='ALL')acc=acc.filter(t=>t.assignee.toLowerCase().includes(ef.toLowerCase()));
@@ -672,23 +628,20 @@ function renderDashboard(){
   const vis=byTab.filter(t=>!q||(t.task_name+' '+t.assignee+' '+tdate(t)+' '+fmtD(tdate(t))).toLowerCase().includes(q));
   window._vis=vis;
   $('tasks-empty').classList.toggle('hidden',vis.length>0);
-  $('tbody').innerHTML=vis.map(t=>{
-    const cls=t.tk_status==='Paid'?'ok':t.tk_status==='Partial'?'warn':'bad';
+  $('tbody').innerHTML=vis.map(t=>{const cls=t.tk_status==='Paid'?'ok':t.tk_status==='Partial'?'warn':'bad';
     const s16=(Number(t.amount_bdt)||0)*.16,tip=Number(t.amount_usd)||0;
     return `<tr><td><input type="checkbox" ${t.is_completed?'checked':''} onchange="toggleDone('${t.id}',this.checked)" aria-label="Completed"></td>
-     <td class="wr ${t.is_completed?'done':''}" style="font-weight:700">${esc(t.task_name)}</td>
-     <td class="wr"><div class="edc"><span class="av">${esc(t.assignee.charAt(0).toUpperCase())}</span><span>${esc(t.assignee)}</span></div></td>
-     <td class="mono">${fmtD(tdate(t))}</td>
-     <td><span class="chip ${cls}">${esc(t.tk_status)}</span></td>
-     <td class="mono"><span style="color:var(--accent)">$${s16.toFixed(2)}</span>${tip>0?` <span class="mute">+</span> <span style="color:var(--warn)">$${tip.toFixed(2)}</span>`:''}</td>
-     <td>${t.tk_status==='Paid'&&t.delivery_tag?`<span class="chip">${esc(t.delivery_tag)}</span>`:'<span class="mute">—</span>'}</td>
-     ${mg?`<td><div class="row" style="gap:6px;justify-content:flex-end">${t.tk_status!=='Paid'?ib('check','Mark as paid',`markPaid('${t.id}')`,'ok'):''}${ib('edit','Edit entry',`editTask('${t.id}')`)}${ib('trash','Delete entry',`deleteTask('${t.id}')`,'bad')}</div></td>`:''}</tr>`}).join('');
+      <td class="wr ${t.is_completed?'done':''}" style="font-weight:700">${esc(t.task_name)}</td>
+      <td class="wr"><div class="edc"><span class="av">${esc(t.assignee.charAt(0).toUpperCase())}</span><span>${esc(t.assignee)}</span></div></td>
+      <td class="mono">${fmtD(tdate(t))}</td>
+      <td><span class="chip ${cls}">${esc(t.tk_status)}</span></td>
+      <td class="mono"><span style="color:var(--accent)">$${s16.toFixed(2)}</span>${tip>0?` <span class="mute">+</span> <span style="color:var(--warn)">$${tip.toFixed(2)}</span>`:''}</td>
+      <td>${t.tk_status==='Paid'&&t.delivery_tag?`<span class="chip">${esc(t.delivery_tag)}</span>`:'<span class="mute">—</span>'}</td>
+      ${mg?`<td><div class="row" style="gap:6px;justify-content:flex-end">${t.tk_status!=='Paid'?ib('check','Mark as paid',`markPaid('${t.id}')`,'ok'):''}${ib('edit','Edit entry',`editTask('${t.id}')`)}${ib('trash','Delete entry',`deleteTask('${t.id}')`,'bad')}</div></td>`:''}</tr>`}).join('');
   summary(byTab);
 }
-function summary(list){
-  let u16=0,tips=0,due=0,paid=0,raw=0;const per={};
-  list.forEach(t=>{
-    const a=Number(t.amount_bdt)||0,s=a*.16,tp=Number(t.amount_usd)||0,bdt=(s+tp)*rate;
+function summary(list){let u16=0,tips=0,due=0,paid=0,raw=0;const per={};
+  list.forEach(t=>{const a=Number(t.amount_bdt)||0,s=a*.16,tp=Number(t.amount_usd)||0,bdt=(s+tp)*rate;
     raw+=a+tp;u16+=s;tips+=tp;t.tk_status==='Paid'?paid+=bdt:due+=bdt;
     const p=per[t.assignee]??={s:0,t:0,d:0,tot:0};p.s+=s;p.t+=tp;p.tot+=bdt;if(t.tk_status!=='Paid')p.d+=bdt;
   });
@@ -704,19 +657,16 @@ function summary(list){
 }
 async function toggleDone(id,v){await db.from('cashflow_tasks').update({is_completed:v}).eq('id',id);fetchAll()}
 function payToggle(){$('pay-wrap').classList.toggle('hidden',$('task-status').value!=='Paid')}
-function openTaskModal(){
-  $('task-title').textContent='New entry';['task-id','task-name','task-assignee'].forEach(i=>$(i).value='');
+function openTaskModal(){$('task-title').textContent='New entry';['task-id','task-name','task-assignee'].forEach(i=>$(i).value='');
   $('task-date').value=isoD(new Date());
   $('task-amt').value=0;$('task-tips').value=0;$('task-status').value='Due';$('task-pay').value='Bkash';payToggle();openModal('task-modal');
 }
-function editTask(id){
-  const t=tasks.find(x=>x.id===id);if(!t)return;openTaskModal();
+function editTask(id){const t=tasks.find(x=>x.id===id);if(!t)return;openTaskModal();
   $('task-title').textContent='Edit entry';$('task-id').value=t.id;$('task-name').value=t.task_name;$('task-date').value=tdate(t);$('task-assignee').value=t.assignee;
   $('task-status').value=t.tk_status;$('task-amt').value=t.amount_bdt;$('task-tips').value=t.amount_usd;$('task-pay').value=t.delivery_tag||'Bkash';payToggle();
 }
 function markPaid(id){editTask(id);$('task-status').value='Paid';payToggle()}
-async function saveTask(e){
-  e.preventDefault();const id=$('task-id').value,st=$('task-status').value;
+async function saveTask(e){e.preventDefault();const id=$('task-id').value,st=$('task-status').value;
   const row={task_name:$('task-name').value.trim(),task_date:$('task-date').value||null,assignee:$('task-assignee').value.trim(),tk_status:st,
     amount_bdt:Number($('task-amt').value)||0,amount_usd:Number($('task-tips').value)||0,delivery_tag:st==='Paid'?$('task-pay').value:''};
   const r=id?await db.from('cashflow_tasks').update(row).eq('id',id):await db.from('cashflow_tasks').insert([row]);
@@ -724,12 +674,10 @@ async function saveTask(e){
   closeModal('task-modal');toast('Entry saved');fetchAll();
 }
 async function deleteTask(id){if(!confirm('Delete this entry?'))return;await db.from('cashflow_tasks').delete().eq('id',id);toast('Entry deleted');fetchAll()}
-async function updateRate(){
-  if(user?.role!=='admin')return toast('Only admin can change the rate.','bad');
+async function updateRate(){if(user?.role!=='admin')return toast('Only admin can change the rate.','bad');
   rate=Number($('rate').value)||120;await db.from('app_settings').update({usd_rate:rate}).eq('id',1);renderDashboard();toast('Rate updated');
 }
-function exportCsv(){
-  const rows=[['Task','Editor','Date','Status','Project $','16% $','Tips $','Paid by']];
+function exportCsv(){const rows=[['Task','Editor','Date','Status','Project $','16% $','Tips $','Paid by']];
   (window._vis||[]).forEach(t=>rows.push([t.task_name,t.assignee,tdate(t),t.tk_status,t.amount_bdt,((Number(t.amount_bdt)||0)*.16).toFixed(2),t.amount_usd,t.delivery_tag||'']));
   if(rows.length===1)return toast('Nothing to export in this view.','bad');
   const csv=rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n');
@@ -738,30 +686,24 @@ function exportCsv(){
 
 /* editors */
 function openEditors(){if(!canManage())return;renderEditors();openModal('editors-modal')}
-function renderEditors(){
-  const adm=user.role==='admin';
-  $('editors-list').innerHTML=editors.map(ed=>{
-    const self=ed.name.trim().toLowerCase()===user.name.trim().toLowerCase();
+function renderEditors(){const adm=user.role==='admin';
+  $('editors-list').innerHTML=editors.map(ed=>{const self=ed.name.trim().toLowerCase()===user.name.trim().toLowerCase();
     const del=(adm||(user.role==='manager'&&ed.role==='editor'))&&!self&&!String(ed.id).startsWith('def-');
     return `<div class="row between" style="padding:12px;border-bottom:1px solid var(--line);font-size:13px"><div><b>${esc(ed.name)}</b> <span class="mono mute" style="margin-left:8px">${adm||ed.role!=='admin'?esc(ed.password):'••••••••'}</span></div>
-     ${del?ib('trash','Remove editor',`removeEditor('${ed.id}')`,'bad'):`<span class="chip">${esc(ed.role)}${self?' (you)':''}</span>`}</div>`}).join('');
+      ${del?ib('trash','Remove editor',`removeEditor('${ed.id}')`,'bad'):`<span class="chip">${esc(ed.role)}${self?' (you)':''}</span>`}</div>`}).join('');
 }
-async function addEditor(e){
-  e.preventDefault();const name=$('ne-name').value.trim(),password=$('ne-pass').value.trim();if(!name||!password)return;
+async function addEditor(e){e.preventDefault();const name=$('ne-name').value.trim(),password=$('ne-pass').value.trim();if(!name||!password)return;
   const {error}=await db.from('editors').insert([{name,password,role:'editor'}]);if(error)return toast(error.message,'bad');
   $('ne-name').value='';$('ne-pass').value='';await fetchAll();renderEditors();toast('Editor added');
 }
-async function removeEditor(id){
-  if(!confirm('Remove this editor?'))return;
+async function removeEditor(id){if(!confirm('Remove this editor?'))return;
   await db.from('editors').delete().eq('id',id);await fetchAll();renderEditors();toast('Editor removed');
 }
 
 /* command menu (Ctrl K) */
 let cpSel=0,cpItems=[];
-function cpAll(){
-  const a=[{t:'Go to Live timers',i:'clock',f:()=>switchView('home')}];
-  if(user){
-    a.push({t:'Go to Work details',i:'chat',f:()=>switchView('work')},{t:'Go to Cashflow',i:'wallet',f:()=>switchView('cash')});
+function cpAll(){const a=[{t:'Go to Live timers',i:'clock',f:()=>switchView('home')}];
+  if(user){a.push({t:'Go to Work details',i:'chat',f:()=>switchView('work')},{t:'Go to Cashflow',i:'wallet',f:()=>switchView('cash')});
     timers.forEach(t=>a.push({t:'Pop out chat: '+t.project_name,i:'popout',f:()=>popOut(t.id)}));
     if(canManage())a.push({t:'Add project',i:'plus',f:openTimerModal},{t:'New cashflow entry',i:'plus',f:()=>{switchView('cash');openTaskModal()}});
     a.push({t:'Export cashflow CSV',i:'download',f:()=>{switchView('cash');setTimeout(exportCsv,300)}},{t:'Logout',i:'logout',f:logout});
@@ -769,20 +711,33 @@ function cpAll(){
   a.push({t:'Switch light / dark theme',i:'sun',f:toggleTheme});return a;
 }
 function openCp(){$('cp-in').value='';cpSel=0;openModal('cp');cpRender();setTimeout(()=>$('cp-in').focus(),30)}
-function cpRender(){
-  const q=$('cp-in').value.toLowerCase();cpItems=cpAll().filter(x=>x.t.toLowerCase().includes(q));cpSel=Math.min(cpSel,Math.max(0,cpItems.length-1));
+function cpRender(){const q=$('cp-in').value.toLowerCase();cpItems=cpAll().filter(x=>x.t.toLowerCase().includes(q));cpSel=Math.min(cpSel,Math.max(0,cpItems.length-1));
   $('cp-list').innerHTML=cpItems.map((x,i)=>`<button class="cp-it ${i===cpSel?'on':''}" onmousemove="cpSel=${i};cpMark()" onclick="cpRun(${i})">${ic(x.i)}<span>${esc(x.t)}</span></button>`).join('')||'<div class="empty">No matching command.</div>';
 }
 function cpMark(){document.querySelectorAll('.cp-it').forEach((b,i)=>b.classList.toggle('on',i===cpSel))}
 function cpRun(i){const x=cpItems[i];if(!x)return;closeModal('cp');x.f()}
-function cpKey(e){
-  if(e.key==='ArrowDown'){e.preventDefault();cpSel=Math.min(cpItems.length-1,cpSel+1);cpMark()}
+function cpKey(e){if(e.key==='ArrowDown'){e.preventDefault();cpSel=Math.min(cpItems.length-1,cpSel+1);cpMark()}
   else if(e.key==='ArrowUp'){e.preventDefault();cpSel=Math.max(0,cpSel-1);cpMark()}
   else if(e.key==='Enter'){e.preventDefault();cpRun(cpSel)}
 }
 
+/* auto logout after 10 mins of inactivity */
+let idleTimer;
+function resetIdleTimer(){
+  clearTimeout(idleTimer);
+  if(user){
+    idleTimer=setTimeout(()=>{
+      logout();
+      toast('Logged out due to 10 minutes of inactivity.','bad');
+    },10*60*1000);
+  }
+}
+['mousemove','mousedown','keypress','scroll','touchstart'].forEach(evt=>{
+  document.addEventListener(evt,resetIdleTimer,{passive:true,capture:true});
+});
+
 /* start */
-(async()=>{authUI();await fetchAll();switchView('home',true);setInterval(tick,1000);setInterval(()=>fetchAll(true),15000)})();
+(async()=>{authUI();await fetchAll();switchView('home',true);resetIdleTimer();setInterval(tick,1000);setInterval(()=>fetchAll(true),15000)})();
 </script>
 </body>
 </html>
