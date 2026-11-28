@@ -338,11 +338,11 @@ const parse=s=>{try{return JSON.parse(s)||[]}catch{return[]}};
 const ic=n=>`<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 const ib=(i,t,fn,c='')=>`<button class="ib sm ${c}" title="${t}" aria-label="${t}" onclick="${fn}">${ic(i)}</button>`;
 
-let user=null;try{user=JSON.parse(localStorage.getItem('tosrec_user'))}catch{}
+let user=null;try{user=JSON.parse(sessionStorage.getItem('tosrec_user'))}catch{}
 let editors=[...DEFAULTS],timers=[],tasks=[],comments=[],tab='uncomplete',hf='all',rate=120,view='home',sig='',fullId=null,z=9000;
 const drafts={};let floats={};
-try{if(user)floats=JSON.parse(localStorage.getItem('tosrec_floats'))||{}}catch{}
-const saveFloats=()=>localStorage.setItem('tosrec_floats',JSON.stringify(floats));
+try{if(user)floats=JSON.parse(sessionStorage.getItem('tosrec_floats'))||{}}catch{}
+const saveFloats=()=>sessionStorage.setItem('tosrec_floats',JSON.stringify(floats));
 
 function toast(m,t=''){const e=document.createElement('div');e.className='toast '+t;e.innerHTML=ic(t==='bad'?'alert':'check')+`<span>${esc(m)}</span>`;$('toasts').appendChild(e);setTimeout(()=>e.remove(),3200)}
 function openModal(id){if(id==='login-modal'){$('login-err').classList.add('hidden');$('login-user').value='';$('login-pass').value='';$('login-pass').type='password';$('pw-btn').innerHTML=ic('eye')}$(id).classList.remove('hidden')}
@@ -391,12 +391,12 @@ function handleLogin(e){e.preventDefault();
   const n=$('login-user').value.trim().toLowerCase(),p=$('login-pass').value;
   const m=[...editors,...DEFAULTS].find(a=>a.name.trim().toLowerCase()===n&&a.password===p);
   if(!m){$('login-err').classList.remove('hidden');return}
-  user={name:m.name,role:m.role};localStorage.setItem('tosrec_user',JSON.stringify(user));
-  try{floats=JSON.parse(localStorage.getItem('tosrec_floats'))||{}}catch{floats={}}
+  user={name:m.name,role:m.role};sessionStorage.setItem('tosrec_user',JSON.stringify(user));
+  try{floats=JSON.parse(sessionStorage.getItem('tosrec_floats'))||{}}catch{floats={}}
   closeModal('login-modal');authUI();switchView('home',true);toast('Welcome, '+m.name);
   resetIdleTimer();
 }
-function logout(){clearTimeout(idleTimer);user=null;floats={};localStorage.removeItem('tosrec_user');localStorage.removeItem('tosrec_floats');authUI();switchView('home',true)}
+function logout(){clearTimeout(idleTimer);user=null;floats={};sessionStorage.removeItem('tosrec_user');sessionStorage.removeItem('tosrec_floats');authUI();switchView('home',true)}
 function authUI(){const li=!!user,adm=user?.role==='admin',mg=canManage();
   $('login-btn').classList.toggle('hidden',li);$('user-badge').classList.toggle('hidden',!li);
   document.querySelector('[data-view=work]').classList.toggle('hidden',!li);
