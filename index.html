@@ -160,9 +160,6 @@ main{flex:1;width:100%;max-width:1440px;padding:28px 32px}
   background:var(--panel2)
 }
 .sec-h{margin:28px 0 14px;display:flex;align-items:baseline;gap:8px}.sec-h h2{font-size:16px}
-.about{margin-top:32px;padding:18px;display:grid;gap:12px}
-.about h3{font-size:14px}.about img{width:38px;height:38px;border-radius:8px;object-fit:cover;border:1px solid var(--line)}
-.about .meta{display:flex;gap:24px;flex-wrap:wrap;font-size:12px;color:var(--mute);border-top:1px solid var(--line);padding-top:12px}.about b{font-weight:500;color:var(--text2)}
 /* chat */
 .chat{display:flex;flex-direction:column;overflow:hidden;margin-bottom:14px}
 .chat-head{padding:11px 14px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:center}
@@ -326,11 +323,6 @@ footer.site-footer{padding:24px 16px 20px}.footer-grid{grid-template-columns:1fr
 <div id="timers-grid" class="grid3"></div>
 <div id="timers-empty" class="card empty hidden">No projects match this view</div>
 <div id="rev-sec" class="hidden"><div class="sec-h"><h2>Revision</h2><span class="mono mute" id="rev-count">0</span></div><div id="rev-grid" class="grid3"></div></div>
-<div class="card about">
-<div class="row" style="gap:12px"><img src="thelogo.png" alt=""><div><div class="row"><span class="chip">STUDIO</span><h3>Tosrec Studios</h3></div><p class="small mute">Video post-production and media</p></div></div>
-<p style="font-size:13px;color:var(--text2);max-width:75ch">Travel vlogs, real estate showcases, commercial promos, talking-head videos and cinematic edits, finished in DaVinci Resolve, Premiere Pro and After Effects for creators and brands worldwide.</p>
-<div class="meta"><div><b>Focus</b> S-Log grading, commercials, vlogs</div><div><b>Team</b> Remote, dashboard workflow</div><div><b>Support</b> support@tosrec.com</div></div>
-</div>
 </section>
 
 <section id="view-work" class="hidden">
@@ -637,7 +629,7 @@ function switchView(v,instant){if((v==='work'||v==='cash')&&!user)v='home';
   out.finished.then(()=>{if(tok!==swTok)return;
     show();out.cancel();
     next.animate([{opacity:0,transform:`translateX(${48*dir}px) scale(.985)`,filter:'blur(10px)'},{opacity:1,transform:'none',filter:'blur(0)'}],{duration:520,easing:'cubic-bezier(.2,.9,.25,1)'});
-    const kids=[...next.querySelectorAll('.page-head,.stats,#home-filter,.timer,.chat,.chat-ph,.toolbar,.layout .card,.about')];
+    const kids=[...next.querySelectorAll('.page-head,.stats,#home-filter,.timer,.chat,.chat-ph,.toolbar,.layout .card')];
     kids.forEach((k,i)=>k.animate([{opacity:0,transform:'translateY(22px)'},{opacity:1,transform:'none'}],{duration:560,delay:Math.min(i*45,380),easing:'cubic-bezier(.2,.9,.25,1)',fill:'backwards'}));
   }).catch(()=>{show()});
 }
