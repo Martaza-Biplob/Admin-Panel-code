@@ -61,7 +61,7 @@ button{font:inherit;cursor:pointer;color:inherit;border:0;background:none}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none;pointer-events:none}
 
-/* 1-Second YouTube-Style Splash Intro */
+/* Splash Intro (Initial Load & 2-Second Login Welcome) */
 #intro-splash{
   position:fixed;
   inset:0;
@@ -69,7 +69,7 @@ button{font:inherit;cursor:pointer;color:inherit;border:0;background:none}
   background:var(--bg);
   display:grid;
   place-items:center;
-  transition:opacity .32s cubic-bezier(.4,0,.2,1),transform .32s cubic-bezier(.4,0,.2,1),visibility .32s;
+  transition:opacity .35s cubic-bezier(.4,0,.2,1),transform .35s cubic-bezier(.4,0,.2,1),visibility .35s;
 }
 #intro-splash.out{
   opacity:0;
@@ -82,16 +82,29 @@ button{font:inherit;cursor:pointer;color:inherit;border:0;background:none}
   flex-direction:column;
   align-items:center;
   gap:18px;
+  text-align:center;
+  padding:0 20px;
 }
 .intro-logo{
   width:76px;
   height:76px;
-  object-fit:contain;
+  display:block;
   animation:ytPop .55s cubic-bezier(.16,1,.3,1) both;
-  filter:drop-shadow(0 8px 24px rgba(16,185,129,.22));
+  filter:drop-shadow(0 8px 24px rgba(21,183,108,.24));
+}
+.intro-welcome{
+  font-size:22px;
+  font-weight:500;
+  letter-spacing:-.02em;
+  color:var(--text);
+  animation:welcomeSlide .55s cubic-bezier(.16,1,.3,1) .12s both;
+}
+.intro-welcome span{
+  color:var(--accent);
+  font-weight:600;
 }
 .intro-bar{
-  width:96px;
+  width:110px;
   height:3px;
   border-radius:99px;
   background:var(--panel2);
@@ -103,12 +116,15 @@ button{font:inherit;cursor:pointer;color:inherit;border:0;background:none}
   width:0;
   border-radius:99px;
   background:#15B76C;
-  animation:ytLoad .85s cubic-bezier(.22,1,.36,1) .08s forwards;
 }
 @keyframes ytPop{
   0%{opacity:0;transform:scale(.72)}
   65%{opacity:1;transform:scale(1.04)}
   100%{opacity:1;transform:scale(1)}
+}
+@keyframes welcomeSlide{
+  0%{opacity:0;transform:translateY(10px)}
+  100%{opacity:1;transform:translateY(0)}
 }
 @keyframes ytLoad{
   0%{width:0%}
@@ -145,7 +161,7 @@ html:not(.dark) .chip{background:var(--accent-soft);color:var(--accent-deep);bor
 /* sidebar + sliding active indicator */
 .side-nav{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:20px;padding:14px 10px;border-right:1px solid var(--line);background:var(--bg);transition:background .3s,border-color .3s}
 .brand{display:flex;align-items:center;gap:9px;padding:4px 8px;font-weight:500;font-size:14px;cursor:pointer}
-.brand img{width:26px;height:26px;border-radius:6px;object-fit:cover;border:1px solid var(--line)}
+.brand img,.brand-svg{width:26px;height:26px;border-radius:6px;object-fit:cover;border:1px solid var(--line);flex:none}
 .nav-sec{font-size:10.5px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);padding:0 8px 6px}
 .tabs{display:grid;gap:2px;position:relative}
 #ind{position:absolute;top:0;left:0;width:100%;height:32px;border-radius:6px;background:var(--panel2);border:1px solid var(--line);transition:transform .45s var(--spring),opacity .25s;pointer-events:none;z-index:0}
@@ -320,11 +336,15 @@ footer.site-footer{padding:24px 16px 20px}.footer-grid{grid-template-columns:1fr
 </head>
 <body>
 
-<!-- 1-Second YouTube-Style Splash Intro -->
+<!-- Splash Intro Overlay (Initial Page Load + 2-Second Login Welcome) -->
 <div id="intro-splash" aria-hidden="true">
-  <div class="intro-inner">
-    <img class="intro-logo" src="icon_green_transparent.png" alt="Tosrec Studios">
-    <div class="intro-bar"><i></i></div>
+  <div class="intro-inner" id="intro-inner">
+    <svg class="intro-logo" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tosrec Studios Logo">
+      <path d="M 14 14 H 90 A 95 95 0 0 0 14 100 Z" fill="#15B76C"/>
+      <path d="M 114 14 H 186 V 142 A 76 76 0 0 0 114 186 Z" fill="#15B76C"/>
+    </svg>
+    <div class="intro-welcome hidden" id="intro-welcome"></div>
+    <div class="intro-bar"><i id="intro-progress" style="animation:ytLoad .85s cubic-bezier(.22,1,.36,1) .08s forwards"></i></div>
   </div>
 </div>
 
@@ -367,7 +387,7 @@ footer.site-footer{padding:24px 16px 20px}.footer-grid{grid-template-columns:1fr
 </defs></svg>
 
 <aside class="side-nav">
-<div class="brand" onclick="switchView('home')"><img src="thelogo.png" alt=""><span>Tosrec Studios</span><span class="chip" style="margin-left:auto;font-size:10px;padding:1px 6px">PROD</span></div>
+<div class="brand" onclick="switchView('home')"><img src="thelogo.png" onerror="this.style.display='none';this.nextElementSibling.style.display='block'" alt=""><svg class="brand-svg" style="display:none;padding:4px;background:var(--panel)" viewBox="0 0 200 200"><path d="M 14 14 H 90 A 95 95 0 0 0 14 100 Z" fill="#15B76C"/><path d="M 114 14 H 186 V 142 A 76 76 0 0 0 114 186 Z" fill="#15B76C"/></svg><span>Tosrec Studios</span><span class="chip" style="margin-left:auto;font-size:10px;padding:1px 6px">PROD</span></div>
 <div>
 <div class="nav-sec">Workspace</div>
 <nav class="tabs" aria-label="Main"><div id="ind"></div>
@@ -487,7 +507,7 @@ footer.site-footer{padding:24px 16px 20px}.footer-grid{grid-template-columns:1fr
 <div class="footer-wrap">
   <div class="footer-grid">
     <div class="footer-brand">
-      <div class="logo-row"><img src="thelogo.png" alt=""><span>Tosrec Studios</span><span class="chip" style="font-size:10px;padding:1px 6px">WORKSPACE</span></div>
+      <div class="logo-row"><img src="thelogo.png" onerror="this.style.display='none';this.nextElementSibling.style.display='block'" alt=""><svg class="brand-svg" style="display:none;padding:4px;background:var(--bg)" viewBox="0 0 200 200"><path d="M 14 14 H 90 A 95 95 0 0 0 14 100 Z" fill="#15B76C"/><path d="M 114 14 H 186 V 142 A 76 76 0 0 0 114 186 Z" fill="#15B76C"/></svg><span>Tosrec Studios</span><span class="chip" style="font-size:10px;padding:1px 6px">WORKSPACE</span></div>
       <p>Internal production tracking, live project countdowns, team collaboration, and editor payout management.</p>
       <div class="status-dot">All workspace systems operational</div>
     </div>
@@ -513,7 +533,7 @@ footer.site-footer{padding:24px 16px 20px}.footer-grid{grid-template-columns:1fr
   </div>
   <div class="footer-bottom">
     <span>© <span id="yr">2026</span> Tosrec Studios. All rights reserved.</span>
-    <span class="mono">v6.5 · <kbd>Ctrl</kbd> <kbd>K</kbd> quick actions</span>
+    <span class="mono">v6.7 · <kbd>Ctrl</kbd> <kbd>K</kbd> quick actions</span>
   </div>
 </div>
 </footer>
@@ -627,15 +647,39 @@ footer.site-footer{padding:24px 16px 20px}.footer-grid{grid-template-columns:1fr
 <datalist id="ed-list"></datalist>
 
 <script>
-/* 1-second YouTube-style splash intro controller */
-(function(){
-  const sp=document.getElementById('intro-splash');
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* Reusable Splash Intro Controller (Initial Load + 2-Second Login Welcome) */
+let splashTimer=null,splashHideTimer=null;
+function playSplash(welcomeName='',duration=950){
+  const sp=$('intro-splash'),inner=$('intro-inner'),wel=$('intro-welcome'),bar=$('intro-progress');
   if(!sp)return;
-  setTimeout(()=>{
+  clearTimeout(splashTimer);clearTimeout(splashHideTimer);
+  sp.classList.remove('hidden','out');
+  /* Restart SVG & bar animations cleanly */
+  const logo=inner.querySelector('.intro-logo');
+  if(logo){logo.style.animation='none';void logo.offsetWidth;logo.style.animation=''}
+  if(welcomeName){
+    wel.innerHTML=`Welcome <span>${esc(welcomeName)}</span>`;
+    wel.classList.remove('hidden');
+    wel.style.animation='none';void wel.offsetWidth;wel.style.animation='';
+  }else{
+    wel.classList.add('hidden');
+    wel.innerHTML='';
+  }
+  if(bar){
+    const barSec=Math.max(.5,(duration-120)/1000);
+    bar.style.animation='none';void bar.offsetWidth;
+    bar.style.animation=`ytLoad ${barSec}s cubic-bezier(.22,1,.36,1) .08s forwards`;
+  }
+  splashTimer=setTimeout(()=>{
     sp.classList.add('out');
-    setTimeout(()=>sp.remove(),360);
-  },950);
-})();
+    splashHideTimer=setTimeout(()=>sp.classList.add('hidden'),360);
+  },duration);
+}
+/* Run 1-second initial intro on page load */
+playSplash('',950);
 
 const db=window.supabase.createClient('https://rozznqtbgddvmhyntpcx.supabase.co','sb_publishable_cRkoqnJZ1XupMLgGHlp1Gg_hrhGcE0U');
 const DEFAULTS=[
@@ -645,8 +689,6 @@ const DEFAULTS=[
   {id:'def-ed2',name:'MD Muntasir Rahman',password:'muntasir123',role:'editor',phone:'+880 1800-222222',email:'muntasir@tosrec.com',address:'Chattogram, Bangladesh',description:'Senior Editor · Motion Graphics & Sound Design'},
   {id:'def-ed3',name:'md biplob',password:'biplob123',role:'editor',phone:'+880 1800-333333',email:'biplob@tosrec.com',address:'Sylhet, Bangladesh',description:'Video Editor · Color Grading & Short-Form Cuts'}
 ];
-const $=id=>document.getElementById(id);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=n=>Number(n).toLocaleString(undefined,{maximumFractionDigits:2});
 const parse=s=>{try{return JSON.parse(s)||[]}catch{return[]}};
 const ic=n=>`<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
@@ -736,7 +778,9 @@ function handleLogin(e){e.preventDefault();
   if(!m){$('login-err').classList.remove('hidden');return}
   user={name:m.name,role:m.role};sessionStorage.setItem('tosrec_user',JSON.stringify(user));
   try{floats=JSON.parse(sessionStorage.getItem('tosrec_floats'))||{}}catch{floats={}}
-  closeModal('login-modal');authUI();switchView('home',true);toast('Logged in as '+m.name);
+  closeModal('login-modal');
+  playSplash(m.name,2000);
+  authUI();switchView('home',true);
   resetIdleTimer();
 }
 function logout(){clearTimeout(idleTimer);user=null;floats={};revealedPasses={};sessionStorage.removeItem('tosrec_user');sessionStorage.removeItem('tosrec_floats');authUI();switchView('home',true)}
