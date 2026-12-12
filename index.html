@@ -81,10 +81,11 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);
 label.l{display:block;font-size:12px;font-weight:500;color:var(--text2);margin-bottom:5px}
 .chip{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:500;padding:2px 8px;border-radius:999px;background:var(--accent-deep);color:var(--accent-soft);border:1px solid var(--accent-mid)}
 html:not(.dark) .chip{background:var(--accent-soft);color:var(--accent-deep);border-color:var(--accent)}
-.chip.ok::before,.chip.warn::before,.chip.bad::before{content:"";width:6px;height:6px;border-radius:50%}
-.chip.ok::before{background:var(--ok)}.chip.warn::before{background:var(--warn)}.chip.bad::before{background:var(--bad)}
+.chip.ok::before,.chip.warn::before,.chip.bad::before,.chip.mute::before{content:"";width:6px;height:6px;border-radius:50%}
+.chip.ok::before{background:var(--ok)}.chip.warn::before{background:var(--warn)}.chip.bad::before{background:var(--bad)}.chip.mute::before{background:var(--mute)}
 .chip.warn{background:color-mix(in srgb,var(--warn) 14%,transparent);color:var(--warn);border-color:color-mix(in srgb,var(--warn) 35%,transparent)}
 .chip.bad{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad);border-color:color-mix(in srgb,var(--bad) 35%,transparent)}
+.chip.mute{background:color-mix(in srgb,var(--mute) 14%,transparent);color:var(--text2);border-color:var(--line2)}
 .badge{min-width:18px;height:18px;padding:0 6px;border-radius:9px;background:var(--accent-deep);color:var(--accent-soft);border:1px solid var(--accent-mid);font:500 10.5px/16px 'JetBrains Mono',monospace;text-align:center}
 /* sidebar + sliding active indicator */
 .side-nav{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:20px;padding:14px 10px;border-right:1px solid var(--line);background:var(--bg);transition:background .3s,border-color .3s}
@@ -160,6 +161,18 @@ main{flex:1;width:100%;max-width:1440px;padding:28px 32px}
   background:var(--panel2)
 }
 .sec-h{margin:28px 0 14px;display:flex;align-items:baseline;gap:8px}.sec-h h2{font-size:16px}
+/* editors directory page */
+.ed-card{padding:18px;display:flex;flex-direction:column;gap:12px}
+.ed-card:hover{border-color:var(--line2)}
+.ed-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.ed-av-lg{width:38px;height:38px;border-radius:9px;background:var(--accent-deep);border:1px solid var(--accent-mid);color:var(--accent-soft);display:grid;place-items:center;font-weight:600;font-size:15px;flex:none}
+html:not(.dark) .ed-av-lg{background:var(--accent-soft);color:var(--accent-deep)}
+.ed-desc{font-size:12.5px;color:var(--text2);line-height:1.5;background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:9px 11px}
+.ed-meta{display:grid;gap:6px;padding-top:4px}
+.ed-meta-row{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--text2);min-width:0}
+.ed-meta-row .i{width:14px;height:14px;color:var(--mute)}
+.ed-meta-row span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ed-pass-box{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px}
 /* chat */
 .chat{display:flex;flex-direction:column;overflow:hidden;margin-bottom:14px}
 .chat-head{padding:11px 14px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:center}
@@ -214,8 +227,6 @@ input[type=checkbox]{width:15px;height:15px;accent-color:var(--accent);padding:0
 .checks label{display:flex;gap:8px;align-items:center;cursor:pointer}
 .pw{position:relative}.pw input{padding-right:38px}.pw .ib{position:absolute;right:1px;top:1px}
 .err{font-size:12px;color:var(--bad)}
-.elist{border:1px solid var(--line);border-radius:6px;max-height:260px;overflow-y:auto}
-.elist>div{padding:8px 12px;min-height:46px;border-bottom:1px solid var(--line);font-size:13px}.elist>div:last-child{border:0}
 .doc-body{display:grid;gap:12px;font-size:13px;color:var(--text2);line-height:1.6}
 .doc-body h4{font-size:13.5px;font-weight:500;color:var(--text);margin-bottom:2px}
 .doc-body ul{padding-left:18px;display:grid;gap:6px}
@@ -248,7 +259,7 @@ footer.site-footer{border-top:1px solid var(--line);background:var(--panel);padd
 .nav-foot{margin:0 0 0 auto;display:flex;align-items:center;border:0;padding:0}.nav-foot .btn{margin:0}#user-name{display:none}
 main{padding:16px}.layout{grid-template-columns:1fr}.stat{padding:12px}.stat b{font-size:20px}.tcv{font-size:22px}.m{max-width:92%}
 footer.site-footer{padding:24px 16px 20px}.footer-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:520px){.footer-grid{grid-template-columns:1fr}}
+@media(max-width:520px){.footer-grid{grid-template-columns:1fr}.g2{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -285,6 +296,10 @@ footer.site-footer{padding:24px 16px 20px}.footer-grid{grid-template-columns:1fr
 <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
 <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></symbol>
 <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></symbol>
 </defs></svg>
 
 <aside class="side-nav">
@@ -295,6 +310,7 @@ footer.site-footer{padding:24px 16px 20px}.footer-grid{grid-template-columns:1fr
 <button class="tab on" data-view="home" onclick="switchView('home')"><svg class="i"><use href="#i-clock"/></svg><span class="t">Live timers</span></button>
 <button class="tab hidden" data-view="work" onclick="switchView('work')"><svg class="i"><use href="#i-chat"/></svg><span class="t">Work details</span><span class="badge hidden" id="badge-work">0</span></button>
 <button class="tab hidden" data-view="cash" onclick="switchView('cash')"><svg class="i"><use href="#i-wallet"/></svg><span class="t">Cashflow</span></button>
+<button class="tab hidden" data-view="editors" onclick="switchView('editors')"><svg class="i"><use href="#i-users"/></svg><span class="t">Editors</span></button>
 </nav>
 </div>
 <div class="nav-foot">
@@ -340,7 +356,6 @@ footer.site-footer{padding:24px 16px 20px}.footer-grid{grid-template-columns:1fr
 <div class="row wrap">
 <div class="rate"><span class="small mute">1 USD =</span><input type="number" id="rate" value="120" class="mono" onchange="updateRate()"><span class="small mute">BDT</span></div>
 <button class="ib" onclick="exportCsv()" title="Export CSV" aria-label="Export CSV"><svg class="i"><use href="#i-download"/></svg></button>
-<button class="ib hidden" id="manage-btn" onclick="openEditors()" title="Editors and passwords" aria-label="Editors"><svg class="i"><use href="#i-users"/></svg></button>
 <button class="btn primary hidden" id="add-task-btn" onclick="openTaskModal()"><svg class="i"><use href="#i-plus"/></svg>New entry</button>
 </div>
 </div>
@@ -354,7 +369,7 @@ footer.site-footer{padding:24px 16px 20px}.footer-grid{grid-template-columns:1fr
 </div>
 <div class="row wrap">
 <select id="ed-filter" class="hidden" onchange="renderDashboard()" style="width:152px"></select>
-<select id="st-filter" onchange="renderDashboard()" style="width:120px"><option value="ALL">Any status</option><option>Due</option><option>Partial</option><option>Paid</option></select>
+<select id="st-filter" onchange="renderDashboard()" style="width:120px"><option value="ALL">Any status</option><option>Due</option><option>Partial</option><option>Paid</option><option>Cancel</option></select>
 <input id="task-search" placeholder="Search task, editor or date" oninput="renderDashboard()" style="width:200px">
 <div class="dr"><input type="date" id="d-from" onchange="renderDashboard()" title="From date"><span class="mute small">to</span><input type="date" id="d-to" onchange="renderDashboard()" title="To date"><button class="ib" onclick="clearDates()" title="Clear dates" aria-label="Clear dates"><svg class="i"><use href="#i-x"/></svg></button></div>
 </div>
@@ -383,6 +398,24 @@ footer.site-footer{padding:24px 16px 20px}.footer-grid{grid-template-columns:1fr
 </div>
 </div>
 </section>
+
+<!-- Editors Directory & Access Page (Admin & Manager Only) -->
+<section id="view-editors" class="hidden">
+<div class="page-head">
+<div><h2>Editors &amp; Team</h2><p class="mute">Manage editor accounts, login passwords, contact details, and profile descriptions</p></div>
+<div class="row wrap">
+<input id="ed-page-search" placeholder="Search name, phone, email..." oninput="renderEditorsPage()" style="width:240px">
+<button class="btn primary" onclick="openEditorModal()"><svg class="i"><use href="#i-plus"/></svg>Add editor</button>
+</div>
+</div>
+<div class="stats">
+<div class="stat"><span>Total team accounts</span><b id="ed-st-total">0</b></div>
+<div class="stat"><span>Active editors</span><b id="ed-st-editors">0</b></div>
+<div class="stat"><span>Admins &amp; managers</span><b id="ed-st-staff">0</b></div>
+</div>
+<div id="editors-grid" class="grid3"></div>
+<div id="editors-empty" class="card empty hidden">No editors match this search</div>
+</section>
 </main>
 
 <!-- Proper Multi-Column Footer -->
@@ -399,6 +432,7 @@ footer.site-footer{padding:24px 16px 20px}.footer-grid{grid-template-columns:1fr
       <button onclick="switchView('home')">Live timers</button>
       <button onclick="user?switchView('work'):openModal('login-modal')">Work details</button>
       <button onclick="user?switchView('cash'):openModal('login-modal')">Cashflow &amp; payouts</button>
+      <button class="hidden" id="foot-editors-btn" onclick="switchView('editors')">Editors &amp; passwords</button>
       <button onclick="openCp()">Command menu (<kbd>Ctrl K</kbd>)</button>
     </div>
     <div class="footer-col">
@@ -415,7 +449,7 @@ footer.site-footer{padding:24px 16px 20px}.footer-grid{grid-template-columns:1fr
   </div>
   <div class="footer-bottom">
     <span>© <span id="yr">2026</span> Tosrec Studios. All rights reserved.</span>
-    <span class="mono">v6.3 · <kbd>Ctrl</kbd> <kbd>K</kbd> quick actions</span>
+    <span class="mono">v6.4 · <kbd>Ctrl</kbd> <kbd>K</kbd> quick actions</span>
   </div>
 </div>
 </footer>
@@ -452,7 +486,7 @@ footer.site-footer{padding:24px 16px 20px}.footer-grid{grid-template-columns:1fr
 <div><label class="l">Date</label><input type="date" id="task-date" required></div>
 <div class="g2">
 <div><label class="l">Editor</label><input id="task-assignee" list="ed-list" required></div>
-<div><label class="l">Status</label><select id="task-status" onchange="payToggle()"><option>Due</option><option>Partial</option><option>Paid</option></select></div>
+<div><label class="l">Status</label><select id="task-status" onchange="payToggle()"><option>Due</option><option>Partial</option><option>Paid</option><option>Cancel</option></select></div>
 </div>
 <div class="g2">
 <div><label class="l">Project amount ($)</label><input type="number" step="any" id="task-amt" value="0" class="mono"></div>
@@ -463,10 +497,23 @@ footer.site-footer{padding:24px 16px 20px}.footer-grid{grid-template-columns:1fr
 <button class="btn primary"><svg class="i"><use href="#i-check"/></svg>Save entry</button>
 </form></div></div>
 
-<div class="modal hidden" id="editors-modal"><div class="card sheet">
-<div class="row between"><h3>Editors and passwords</h3><button class="ib" onclick="closeModal('editors-modal')" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
-<form onsubmit="addEditor(event)" class="row" style="display:flex"><input id="ne-name" required placeholder="Name"><input id="ne-pass" required placeholder="Password" style="width:132px"><button class="ib send" aria-label="Add editor"><svg class="i"><use href="#i-plus"/></svg></button></form>
-<div id="editors-list" class="elist"></div>
+<!-- Add / Edit Editor Modal -->
+<div class="modal hidden" id="editor-modal" onclick="if(event.target===this)closeModal('editor-modal')"><div class="card sheet wide">
+<div class="row between"><h3 id="ed-modal-title">Add editor</h3><button class="ib" onclick="closeModal('editor-modal')" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
+<form onsubmit="saveEditor(event)">
+<input type="hidden" id="ed-id">
+<div class="g2">
+  <div><label class="l">Full name</label><input id="ed-name" required placeholder="e.g., Tanvir Ahmed"></div>
+  <div><label class="l">Login password</label><input id="ed-pass" required placeholder="Set login password"></div>
+</div>
+<div class="g2">
+  <div><label class="l">Phone number</label><input id="ed-phone" type="tel" placeholder="+880 1XXX-XXXXXX"></div>
+  <div><label class="l">Email address</label><input id="ed-email" type="email" placeholder="editor@tosrec.com"></div>
+</div>
+<div><label class="l">Address</label><input id="ed-address" placeholder="City, Area or Full Address"></div>
+<div><label class="l">Basic description / Specialty</label><textarea id="ed-desc" rows="3" placeholder="e.g., Senior Premiere Pro & After Effects editor, Documentary & Travel vlogs..."></textarea></div>
+<button class="btn primary"><svg class="i"><use href="#i-check"/></svg>Save editor profile</button>
+</form>
 </div></div>
 
 <!-- Company Policy Modal -->
@@ -517,11 +564,13 @@ footer.site-footer{padding:24px 16px 20px}.footer-grid{grid-template-columns:1fr
 
 <script>
 const db=window.supabase.createClient('https://rozznqtbgddvmhyntpcx.supabase.co','sb_publishable_cRkoqnJZ1XupMLgGHlp1Gg_hrhGcE0U');
-const DEFAULTS=[{id:'def-admin',name:'admin',password:'Admin@654',role:'admin'},
-  {id:'def-manager',name:'manager',password:'Manager@@@',role:'manager'},
-  {id:'def-ed1',name:'Mr Toolkit',password:'toolkit123',role:'editor'},
-  {id:'def-ed2',name:'MD Muntasir Rahman',password:'muntasir123',role:'editor'},
-  {id:'def-ed3',name:'md biplob',password:'biplob123',role:'editor'}];
+const DEFAULTS=[
+  {id:'def-admin',name:'admin',password:'Admin@654',role:'admin',phone:'+880 1700-000001',email:'admin@tosrec.com',address:'Dhaka, Bangladesh',description:'Studio Administrator & Operations Lead'},
+  {id:'def-manager',name:'manager',password:'Manager@@@',role:'manager',phone:'+880 1700-000002',email:'manager@tosrec.com',address:'Dhaka, Bangladesh',description:'Production Manager & Quality Control'},
+  {id:'def-ed1',name:'Mr Toolkit',password:'toolkit123',role:'editor',phone:'+880 1800-111111',email:'toolkit@tosrec.com',address:'Dhaka, Bangladesh',description:'Lead Video Editor · Retention & Story Pacing'},
+  {id:'def-ed2',name:'MD Muntasir Rahman',password:'muntasir123',role:'editor',phone:'+880 1800-222222',email:'muntasir@tosrec.com',address:'Chattogram, Bangladesh',description:'Senior Editor · Motion Graphics & Sound Design'},
+  {id:'def-ed3',name:'md biplob',password:'biplob123',role:'editor',phone:'+880 1800-333333',email:'biplob@tosrec.com',address:'Sylhet, Bangladesh',description:'Video Editor · Color Grading & Short-Form Cuts'}
+];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=n=>Number(n).toLocaleString(undefined,{maximumFractionDigits:2});
@@ -533,9 +582,26 @@ $('yr').textContent=new Date().getFullYear();
 
 let user=null;try{user=JSON.parse(sessionStorage.getItem('tosrec_user'))}catch{}
 let editors=[...DEFAULTS],timers=[],tasks=[],comments=[],tab='uncomplete',hf='all',rate=120,view='home',sig='',fullId=null,z=9000;
-const drafts={};let floats={};
+const drafts={};let floats={},revealedPasses={};
 try{if(user)floats=JSON.parse(sessionStorage.getItem('tosrec_floats'))||{}}catch{}
 const saveFloats=()=>sessionStorage.setItem('tosrec_floats',JSON.stringify(floats));
+
+/* local profile metadata cache so phone/email/address/description persist even if DB lacks extra columns */
+let edMetaCache={};
+try{edMetaCache=JSON.parse(localStorage.getItem('tosrec_ed_meta'))||{}}catch{}
+const saveEdMetaCache=()=>localStorage.setItem('tosrec_ed_meta',JSON.stringify(edMetaCache));
+function enrichEditor(ed){
+  const key=String(ed.id||ed.name).toLowerCase();
+  const cached=edMetaCache[key]||edMetaCache[String(ed.name).toLowerCase()]||{};
+  const def=DEFAULTS.find(d=>d.name.toLowerCase()===String(ed.name).toLowerCase())||{};
+  return {
+    ...ed,
+    phone:ed.phone??cached.phone??def.phone??'',
+    email:ed.email??cached.email??def.email??'',
+    address:ed.address??cached.address??def.address??'',
+    description:ed.description??cached.description??def.description??''
+  };
+}
 
 function toast(m,t=''){const e=document.createElement('div');e.className='toast '+t;e.innerHTML=ic(t==='bad'?'alert':'check')+`<span>${esc(m)}</span>`;$('toasts').appendChild(e);setTimeout(()=>e.remove(),3200)}
 function openModal(id){if(id==='login-modal'){$('login-err').classList.add('hidden');$('login-user').value='';$('login-pass').value='';$('login-pass').type='password';$('pw-btn').innerHTML=ic('eye')}$(id).classList.remove('hidden')}
@@ -567,7 +633,9 @@ async function fetchAll(silent){let changed=true;
       db.from('app_settings').select('*').eq('id',1).single()]);
     const ns=JSON.stringify([e.data,t.data,k.data,c.data,s.data?.usd_rate]);
     changed=ns!==sig;sig=ns;
-    if(e.data?.length)editors=e.data;if(t.data)timers=t.data;if(k.data)tasks=k.data;if(c.data)comments=c.data;
+    if(e.data?.length)editors=e.data.map(enrichEditor);
+    else editors=DEFAULTS.map(enrichEditor);
+    if(t.data)timers=t.data;if(k.data)tasks=k.data;if(c.data)comments=c.data;
     if(s.data){rate=Number(s.data.usd_rate)||120;$('rate').value=rate}
   }catch(err){console.warn(err);if(!silent)toast('Could not load data. Showing defaults.','bad')}
   if(silent){if(!changed)return;
@@ -577,7 +645,7 @@ async function fetchAll(silent){let changed=true;
   }
   renderAll();
 }
-function renderAll(){suggestions();renderTimers();renderWork();renderDashboard();renderFloats();updateBadges()}
+function renderAll(){suggestions();renderTimers();renderWork();renderDashboard();renderEditorsPage();renderFloats();updateBadges()}
 function suggestions(){const names=[...new Set(editors.filter(e=>e.role==='editor').map(e=>e.name))];
   $('ed-list').innerHTML=names.map(n=>`<option value="${esc(n)}">`).join('');
   const f=$('ed-filter'),cur=f.value||'ALL';
@@ -597,30 +665,34 @@ function handleLogin(e){e.preventDefault();
   closeModal('login-modal');authUI();switchView('home',true);toast('Logged in as '+m.name);
   resetIdleTimer();
 }
-function logout(){clearTimeout(idleTimer);user=null;floats={};sessionStorage.removeItem('tosrec_user');sessionStorage.removeItem('tosrec_floats');authUI();switchView('home',true)}
+function logout(){clearTimeout(idleTimer);user=null;floats={};revealedPasses={};sessionStorage.removeItem('tosrec_user');sessionStorage.removeItem('tosrec_floats');authUI();switchView('home',true)}
 function authUI(){const li=!!user,adm=user?.role==='admin',mg=canManage();
   $('login-btn').classList.toggle('hidden',li);$('user-badge').classList.toggle('hidden',!li);
   document.querySelector('[data-view=work]').classList.toggle('hidden',!li);
   document.querySelector('[data-view=cash]').classList.toggle('hidden',!li);
-  ['add-timer-btn','manage-btn','add-task-btn','ed-filter','th-act'].forEach(i=>$(i).classList.toggle('hidden',!mg));
+  document.querySelector('[data-view=editors]').classList.toggle('hidden',!mg);
+  $('foot-editors-btn').classList.toggle('hidden',!mg);
+  ['add-timer-btn','add-task-btn','ed-filter','th-act'].forEach(i=>$(i).classList.toggle('hidden',!mg));
   $('rate').disabled=!adm;$('est').classList.toggle('hidden',!adm);
   if(li){$('user-name').textContent=`${user.name} · ${user.role}`;$('cash-title').textContent=adm?'Master cashflow':`${user.name} cashflow`}
   renderAll();moveInd();
 }
 
 /* page switching — sliding indicator + blur-slide + staggered card entrance */
-const IDX={home:0,work:1,cash:2};let swTok=0;
+const IDX={home:0,work:1,cash:2,editors:3};let swTok=0;
 function moveInd(){const b=document.querySelector('.tab.on[data-view]'),i=$('ind');
   if(!b||b.classList.contains('hidden'))return;
   if(innerWidth<=900){i.style.width=b.offsetWidth+'px';i.style.height='calc(100% - 4px)';i.style.transform=`translate(${b.offsetLeft}px,0)`}
   else{i.style.width='100%';i.style.height=b.offsetHeight+'px';i.style.transform=`translate(0,${b.offsetTop}px)`}
 }
 addEventListener('resize',moveInd);document.fonts?.ready.then(moveInd);
-function switchView(v,instant){if((v==='work'||v==='cash')&&!user)v='home';
+function switchView(v,instant){
+  if((v==='work'||v==='cash')&&!user)v='home';
+  if(v==='editors'&&!canManage())v='home';
   const prev=view;view=v;
   document.querySelectorAll('.tab[data-view]').forEach(b=>b.classList.toggle('on',b.dataset.view===v));moveInd();
   renderAll();
-  const secs=['home','work','cash'].map(x=>$('view-'+x)),next=$('view-'+v),old=$('view-'+prev),tok=++swTok;
+  const secs=['home','work','cash','editors'].map(x=>$('view-'+x)),next=$('view-'+v),old=$('view-'+prev),tok=++swTok;
   const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
   const show=()=>{secs.forEach(s=>s.classList.toggle('hidden',s!==next));window.scrollTo({top:0})};
   if(instant||reduce||prev===v){show();return}
@@ -629,7 +701,7 @@ function switchView(v,instant){if((v==='work'||v==='cash')&&!user)v='home';
   out.finished.then(()=>{if(tok!==swTok)return;
     show();out.cancel();
     next.animate([{opacity:0,transform:`translateX(${48*dir}px) scale(.985)`,filter:'blur(10px)'},{opacity:1,transform:'none',filter:'blur(0)'}],{duration:520,easing:'cubic-bezier(.2,.9,.25,1)'});
-    const kids=[...next.querySelectorAll('.page-head,.stats,#home-filter,.timer,.chat,.chat-ph,.toolbar,.layout .card')];
+    const kids=[...next.querySelectorAll('.page-head,.stats,#home-filter,.timer,.ed-card,.chat,.chat-ph,.toolbar,.layout .card')];
     kids.forEach((k,i)=>k.animate([{opacity:0,transform:'translateY(22px)'},{opacity:1,transform:'none'}],{duration:560,delay:Math.min(i*45,380),easing:'cubic-bezier(.2,.9,.25,1)',fill:'backwards'}));
   }).catch(()=>{show()});
 }
@@ -840,20 +912,22 @@ function renderDashboard(){if(!user)return;
   const vis=byTab.filter(t=>!q||(t.task_name+' '+t.assignee+' '+tdate(t)+' '+fmtD(tdate(t))).toLowerCase().includes(q));
   window._vis=vis;
   $('tasks-empty').classList.toggle('hidden',vis.length>0);
-  $('tbody').innerHTML=vis.map(t=>{const cls=t.tk_status==='Paid'?'ok':t.tk_status==='Partial'?'warn':'bad';
+  $('tbody').innerHTML=vis.map(t=>{const cls=t.tk_status==='Paid'?'ok':t.tk_status==='Partial'?'warn':t.tk_status==='Cancel'?'mute':'bad';
     const s16=(Number(t.amount_bdt)||0)*.16,tip=Number(t.amount_usd)||0;
+    const isCancel=t.tk_status==='Cancel';
     return `<tr><td><input type="checkbox" ${t.is_completed?'checked':''} onchange="toggleDone('${t.id}',this.checked)" aria-label="Completed"></td>
-      <td class="wr ${t.is_completed?'done':''}" style="font-weight:500">${esc(t.task_name)}</td>
+      <td class="wr ${t.is_completed||isCancel?'done':''}" style="font-weight:500">${esc(t.task_name)}</td>
       <td class="wr"><div class="edc"><span class="av">${esc(t.assignee.charAt(0).toUpperCase())}</span><span>${esc(t.assignee)}</span></div></td>
       <td class="mono">${fmtD(tdate(t))}</td>
       <td><span class="chip ${cls}">${esc(t.tk_status)}</span></td>
-      <td class="mono">${usd(s16)}${tip>0?` <span class="mute">+ ${usd(tip)} tips</span>`:''}</td>
+      <td class="mono ${isCancel?'mute':''}">${usd(s16)}${tip>0?` <span class="mute">+ ${usd(tip)} tips</span>`:''}</td>
       <td>${t.tk_status==='Paid'&&t.delivery_tag?`<span class="chip">${esc(t.delivery_tag)}</span>`:'<span class="mute">—</span>'}</td>
-      ${mg?`<td><div class="row" style="gap:4px;justify-content:flex-end">${t.tk_status!=='Paid'?ib('check','Mark as paid',`markPaid('${t.id}')`,'ok'):''}${ib('edit','Edit entry',`editTask('${t.id}')`)}${ib('trash','Delete entry',`deleteTask('${t.id}')`,'bad')}</div></td>`:''}</tr>`}).join('');
+      ${mg?`<td><div class="row" style="gap:4px;justify-content:flex-end">${t.tk_status!=='Paid'&&!isCancel?ib('check','Mark as paid',`markPaid('${t.id}')`,'ok'):''}${ib('edit','Edit entry',`editTask('${t.id}')`)}${ib('trash','Delete entry',`deleteTask('${t.id}')`,'bad')}</div></td>`:''}</tr>`}).join('');
   summary(byTab);
 }
 function summary(list){let u16=0,tips=0,due=0,paid=0,raw=0;const per={};
-  list.forEach(t=>{const a=Number(t.amount_bdt)||0,s=a*.16,tp=Number(t.amount_usd)||0,b=(s+tp)*rate;
+  list.forEach(t=>{if(t.tk_status==='Cancel')return;
+    const a=Number(t.amount_bdt)||0,s=a*.16,tp=Number(t.amount_usd)||0,b=(s+tp)*rate;
     raw+=a+tp;u16+=s;tips+=tp;t.tk_status==='Paid'?paid+=b:due+=b;
     const p=per[t.assignee]??={s:0,t:0,d:0,tot:0};p.s+=s;p.t+=tp;p.tot+=b;if(t.tk_status!=='Paid')p.d+=b;
   });
@@ -898,26 +972,122 @@ function exportCsv(){const rows=[['Task','Editor','Date','Status','Project $','1
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download=`tosrec-cashflow-${tab}.csv`;a.click();
 }
 
-/* editors */
-function openEditors(){if(!canManage())return;renderEditors();openModal('editors-modal')}
-function renderEditors(){const adm=user.role==='admin';
-  $('editors-list').innerHTML=editors.map(ed=>{const self=ed.name.trim().toLowerCase()===user.name.trim().toLowerCase();
-    const del=(adm||(user.role==='manager'&&ed.role==='editor'))&&!self&&!String(ed.id).startsWith('def-');
-    return `<div class="row between"><div><span style="font-weight:500">${esc(ed.name)}</span> <span class="mono mute" style="margin-left:8px">${adm||ed.role!=='admin'?esc(ed.password):'••••••••'}</span></div>
-      ${del?ib('trash','Remove editor',`removeEditor('${ed.id}')`,'bad'):`<span class="chip">${esc(ed.role)}${self?' (you)':''}</span>`}</div>`}).join('');
+/* editors directory page (Admin & Manager only) */
+function togglePassReveal(id){revealedPasses[id]=!revealedPasses[id];renderEditorsPage()}
+function renderEditorsPage(){if(!canManage())return;
+  const adm=user.role==='admin';
+  const q=($('ed-page-search')?.value||'').toLowerCase().trim();
+  const list=editors.filter(ed=>!q||[ed.name,ed.role,ed.phone,ed.email,ed.address,ed.description].some(v=>String(v||'').toLowerCase().includes(q)));
+  $('ed-st-total').textContent=editors.length;
+  $('ed-st-editors').textContent=editors.filter(e=>e.role==='editor').length;
+  $('ed-st-staff').textContent=editors.filter(e=>e.role!=='editor').length;
+  $('editors-empty').classList.toggle('hidden',list.length>0);
+  $('editors-grid').innerHTML=list.map(ed=>{
+    const self=ed.name.trim().toLowerCase()===user.name.trim().toLowerCase();
+    const isDef=String(ed.id).startsWith('def-');
+    const canEdit=(adm||(user.role==='manager'&&ed.role==='editor')||self)&&!isDef;
+    const canDel=(adm||(user.role==='manager'&&ed.role==='editor'))&&!self&&!isDef;
+    const canSeePass=adm||ed.role!=='admin';
+    const shown=revealedPasses[ed.id];
+    const passText=!canSeePass?'••••••••':(shown?esc(ed.password):'•'.repeat(Math.min(10,Math.max(6,String(ed.password||'').length))));
+    return `<article class="card ed-card">
+      <div class="ed-head">
+        <div class="row" style="gap:10px;min-width:0">
+          <div class="ed-av-lg">${esc(ed.name.charAt(0).toUpperCase())}</div>
+          <div style="min-width:0">
+            <h3 style="font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(ed.name)}</h3>
+            <div class="row" style="gap:6px;margin-top:3px">
+              <span class="chip ${ed.role==='admin'?'ok':ed.role==='manager'?'warn':''}">${esc(ed.role)}${self?' · you':''}</span>
+            </div>
+          </div>
+        </div>
+        <div class="row" style="gap:4px">
+          ${canEdit?ib('edit','Edit profile & password',`editEditorModal('${ed.id}')`):''}
+          ${canDel?ib('trash','Remove editor',`removeEditor('${ed.id}')`,'bad'):''}
+        </div>
+      </div>
+      ${ed.description?`<p class="ed-desc">${esc(ed.description)}</p>`:`<p class="ed-desc mute" style="font-style:italic">No description added yet.</p>`}
+      <div class="ed-meta">
+        <div class="ed-meta-row">${ic('phone')}<span>${ed.phone?esc(ed.phone):'<span class="mute">No phone number</span>'}</span></div>
+        <div class="ed-meta-row">${ic('mail')}<span>${ed.email?esc(ed.email):'<span class="mute">No email address</span>'}</span></div>
+        <div class="ed-meta-row">${ic('pin')}<span>${ed.address?esc(ed.address):'<span class="mute">No address provided</span>'}</span></div>
+      </div>
+      <div class="ed-pass-box">
+        <div class="row" style="gap:6px;min-width:0">
+          ${ic('key')}
+          <span class="small mute">Password:</span>
+          <span class="mono small" style="font-weight:500">${passText}</span>
+        </div>
+        ${canSeePass?ib(shown?'eye-off':'eye',shown?'Hide password':'Show password',`togglePassReveal('${ed.id}')`):''}
+      </div>
+    </article>`;
+  }).join('');
 }
-async function addEditor(e){e.preventDefault();const name=$('ne-name').value.trim(),password=$('ne-pass').value.trim();if(!name||!password)return;
-  const {error}=await db.from('editors').insert([{name,password,role:'editor'}]);if(error)return toast(error.message,'bad');
-  $('ne-name').value='';$('ne-pass').value='';await fetchAll();renderEditors();toast('Editor added');
+function openEditorModal(){if(!canManage())return;
+  $('ed-modal-title').textContent='Add new editor';
+  ['ed-id','ed-name','ed-pass','ed-phone','ed-email','ed-address','ed-desc'].forEach(i=>$(i).value='');
+  openModal('editor-modal');
 }
-async function removeEditor(id){if(!confirm('Remove this editor?'))return;
-  await db.from('editors').delete().eq('id',id);await fetchAll();renderEditors();toast('Editor removed');
+function editEditorModal(id){if(!canManage())return;
+  const ed=editors.find(x=>String(x.id)===String(id));if(!ed)return;
+  openEditorModal();
+  $('ed-modal-title').textContent='Edit editor profile';
+  $('ed-id').value=ed.id;
+  $('ed-name').value=ed.name||'';
+  $('ed-pass').value=ed.password||'';
+  $('ed-phone').value=ed.phone||'';
+  $('ed-email').value=ed.email||'';
+  $('ed-address').value=ed.address||'';
+  $('ed-desc').value=ed.description||'';
+}
+async function saveEditor(e){e.preventDefault();if(!canManage())return;
+  const id=$('ed-id').value;
+  const name=$('ed-name').value.trim();
+  const password=$('ed-pass').value.trim();
+  const phone=$('ed-phone').value.trim();
+  const email=$('ed-email').value.trim();
+  const address=$('ed-address').value.trim();
+  const description=$('ed-desc').value.trim();
+  if(!name||!password)return;
+
+  const fullPayload={name,password,phone,email,address,description};
+  if(!id)fullPayload.role='editor';
+
+  /* Try saving with all profile columns first; if DB schema only has name/password/role, fallback gracefully & cache metadata */
+  let res=id
+    ?await db.from('editors').update(fullPayload).eq('id',id)
+    :await db.from('editors').insert([fullPayload]);
+
+  if(res.error){
+    const corePayload={name,password};
+    if(!id)corePayload.role='editor';
+    res=id
+      ?await db.from('editors').update(corePayload).eq('id',id)
+      :await db.from('editors').insert([corePayload]);
+    if(res.error)return toast(res.error.message,'bad');
+  }
+
+  edMetaCache[name.toLowerCase()]={phone,email,address,description};
+  if(id)edMetaCache[String(id).toLowerCase()]={phone,email,address,description};
+  saveEdMetaCache();
+
+  closeModal('editor-modal');
+  await fetchAll();
+  toast(id?'Editor profile updated':'Editor added');
+}
+async function removeEditor(id){if(!canManage())return;
+  if(!confirm('Remove this editor from the workspace?'))return;
+  const {error}=await db.from('editors').delete().eq('id',id);
+  if(error)return toast(error.message,'bad');
+  await fetchAll();
+  toast('Editor removed');
 }
 
 /* command menu (Ctrl K) */
 let cpSel=0,cpItems=[];
 function cpAll(){const a=[{t:'Go to Live timers',i:'clock',f:()=>switchView('home')}];
   if(user){a.push({t:'Go to Work details',i:'chat',f:()=>switchView('work')},{t:'Go to Cashflow',i:'wallet',f:()=>switchView('cash')});
+    if(canManage())a.push({t:'Go to Editors & passwords',i:'users',f:()=>switchView('editors')},{t:'Add new editor',i:'plus',f:()=>{switchView('editors');openEditorModal()}});
     timers.forEach(t=>a.push({t:'Pop out chat: '+t.project_name,i:'popout',f:()=>popOut(t.id)}));
     if(canManage())a.push({t:'Add project',i:'plus',f:openTimerModal},{t:'New cashflow entry',i:'plus',f:()=>{switchView('cash');openTaskModal()}});
     a.push({t:'Export cashflow CSV',i:'download',f:()=>{switchView('cash');setTimeout(exportCsv,300)}},{t:'Log out',i:'logout',f:logout});
