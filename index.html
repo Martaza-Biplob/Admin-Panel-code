@@ -53,8 +53,7 @@ html:not(.dark){
 }
 *{box-sizing:border-box;margin:0;padding:0}
 
-/* Hide ONLY vertical (up-down) scrollbar on page & inner vertical lists, keep horizontal (left-right) scrollbar normal */
-html,body{scrollbar-width:none;-ms-overflow-style:none}
+/* Hide ONLY vertical (up-down) scrollbar on page, keep horizontal (left-right) scrollbar intact */
 html::-webkit-scrollbar:vertical,body::-webkit-scrollbar:vertical{width:0!important;display:none}
 html::-webkit-scrollbar:horizontal,body::-webkit-scrollbar:horizontal{height:8px}
 html::-webkit-scrollbar-track:horizontal,body::-webkit-scrollbar-track:horizontal{background:var(--bg)}
@@ -63,9 +62,9 @@ html::-webkit-scrollbar-thumb:horizontal,body::-webkit-scrollbar-thumb:horizonta
 .wa-list,.msgs,.checks,.sheet,#cp-list,.composer textarea{scrollbar-width:none;-ms-overflow-style:none}
 .wa-list::-webkit-scrollbar,.msgs::-webkit-scrollbar,.checks::-webkit-scrollbar,.sheet::-webkit-scrollbar,#cp-list::-webkit-scrollbar,.composer textarea::-webkit-scrollbar{width:0!important;display:none}
 
-html{color-scheme:dark;overflow-y:scroll;overflow-x:hidden}
+html{color-scheme:dark;overflow-y:scroll;overflow-x:auto}
 html:not(.dark){color-scheme:light}
-body{font:13.5px/1.5 'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding-left:236px;-webkit-font-smoothing:antialiased;transition:background .3s,color .3s;letter-spacing:-.006em}
+body{font:13.5px/1.5 'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;-webkit-font-smoothing:antialiased;transition:background .3s,color .3s;letter-spacing:-.006em}
 h1,h2,h3{font-weight:500;letter-spacing:-.02em}
 .mono,kbd{font-family:'JetBrains Mono',monospace;font-variant-numeric:tabular-nums}
 .hidden{display:none!important}.mute{color:var(--mute)}.small{font-size:12px}.row{display:flex;align-items:center;gap:8px}.between{justify-content:space-between}.wrap{flex-wrap:wrap}
@@ -170,8 +169,8 @@ html:not(.dark) .chip{background:var(--accent-soft);color:var(--accent-deep);bor
 .chip.mute{background:color-mix(in srgb,var(--mute) 14%,transparent);color:var(--text2);border-color:var(--line2)}
 .badge{min-width:18px;height:18px;padding:0 6px;border-radius:9px;background:var(--accent-deep);color:var(--accent-soft);border:1px solid var(--accent-mid);font:500 10.5px/16px 'JetBrains Mono',monospace;text-align:center}
 
-/* sidebar - strictly fixed on left, never moves or rises when scrolling page */
-.side-nav{position:fixed;top:0;left:0;bottom:0;width:236px;height:100vh;display:flex;flex-direction:column;gap:20px;padding:14px 10px;border-right:1px solid var(--line);background:var(--bg);transition:background .3s,border-color .3s;z-index:40;overflow-y:auto;scrollbar-width:none;-ms-overflow-style:none}
+/* sidebar - strictly fixed on viewport left, immune to horizontal/vertical page scrolling */
+.side-nav{position:fixed;top:0;left:0;width:236px;height:100vh;height:100dvh;display:flex;flex-direction:column;gap:20px;padding:14px 10px;border-right:1px solid var(--line);background:var(--bg);transition:background .3s,border-color .3s;z-index:50;overflow-y:auto;scrollbar-width:none;-ms-overflow-style:none}
 .side-nav::-webkit-scrollbar{width:0!important;display:none}
 .brand{display:flex;align-items:center;gap:9px;padding:4px 8px;font-weight:500;font-size:14px;cursor:pointer}
 .brand img,.brand-svg{width:26px;height:26px;border-radius:6px;object-fit:cover;border:1px solid var(--line);flex:none}
@@ -184,7 +183,7 @@ html:not(.dark) .chip{background:var(--accent-soft);color:var(--accent-deep);bor
 .tab .badge,.tab kbd{margin-left:auto}
 .nav-foot{margin-top:auto;display:grid;gap:2px;padding-top:12px;border-top:1px solid var(--line)}
 .nav-foot .btn{margin-top:8px}
-.app{display:flex;flex-direction:column;min-width:0;min-height:100vh;width:100%}
+.app{margin-left:236px;display:flex;flex-direction:column;min-width:0;min-height:100vh}
 main{flex:1;width:100%;max-width:1440px;padding:28px 32px}
 .page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
 .page-head h1,.page-head h2{font-size:22px;font-weight:500;letter-spacing:-.02em}
@@ -380,8 +379,9 @@ footer.site-footer{border-top:1px solid var(--line);background:var(--panel);padd
 .status-dot{display:inline-flex;align-items:center;gap:6px;color:var(--text2);font-size:12px}
 .status-dot::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 20%,transparent)}
 
-@media(max-width:900px){body{padding-left:0}
-.side-nav{position:sticky;top:0;left:auto;right:auto;bottom:auto;width:100%;height:auto;z-index:40;flex-direction:row;align-items:center;gap:8px;padding:8px 16px;border-right:0;border-bottom:1px solid var(--line);background:var(--bg)}
+@media(max-width:900px){
+.app{margin-left:0}
+.side-nav{position:sticky;top:0;left:auto;width:100%;height:auto;z-index:50;flex-direction:row;align-items:center;gap:8px;padding:8px 16px;border-right:0;border-bottom:1px solid var(--line);background:var(--bg)}
 .brand span,.tab span.t,.tab kbd,.nav-sec{display:none}.tabs{grid-auto-flow:column}
 .nav-foot{margin:0 0 0 auto;display:flex;align-items:center;border:0;padding:0}.nav-foot .btn{margin:0}#user-name{display:none}
 main{padding:16px}.layout{grid-template-columns:1fr}.stat{padding:12px}.stat b{font-size:20px}.tcv{font-size:22px}.m{max-width:92%}
@@ -601,7 +601,7 @@ footer.site-footer{padding:24px 16px 20px}.footer-grid{grid-template-columns:1fr
   </div>
   <div class="footer-bottom">
     <span>© <span id="yr">2026</span> Tosrec Studios. All rights reserved.</span>
-    <span class="mono">v7.7 · <kbd>Ctrl</kbd> <kbd>K</kbd> quick actions</span>
+    <span class="mono">v7.8 · <kbd>Ctrl</kbd> <kbd>K</kbd> quick actions</span>
   </div>
 </div>
 </footer>
@@ -973,12 +973,12 @@ function switchView(v,instant){
   const show=()=>{secs.forEach(s=>s.classList.toggle('hidden',s!==next));window.scrollTo({top:0})};
   if(instant||reduce||prev===v){show();return}
   const dir=IDX[v]>IDX[prev]?1:-1;
-  const out=old.animate([{opacity:1,transform:'none',filter:'blur(0)'},{opacity:0,transform:`translateX(${-40*dir}px) scale(.985)`,filter:'blur(8px)'}],{duration:220,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'});
+  const out=old.animate([{opacity:1,transform:'none'},{opacity:0,transform:`translateX(${-28*dir}px)`}],{duration:180,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'});
   out.finished.then(()=>{if(tok!==swTok)return;
     show();out.cancel();
-    next.animate([{opacity:0,transform:`translateX(${48*dir}px) scale(.985)`,filter:'blur(10px)'},{opacity:1,transform:'none',filter:'blur(0)'}],{duration:520,easing:'cubic-bezier(.2,.9,.25,1)'});
+    next.animate([{opacity:0,transform:`translateX(${32*dir}px)`},{opacity:1,transform:'none'}],{duration:360,easing:'cubic-bezier(.2,.9,.25,1)'});
     const kids=[...next.querySelectorAll('.page-head,.stats,#home-filter,.timer,.ed-card,.wa-shell,.toolbar,.layout .card')];
-    kids.forEach((k,i)=>k.animate([{opacity:0,transform:'translateY(22px)'},{opacity:1,transform:'none'}],{duration:560,delay:Math.min(i*45,380),easing:'cubic-bezier(.2,.9,.25,1)',fill:'backwards'}));
+    kids.forEach((k,i)=>k.animate([{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],{duration:420,delay:Math.min(i*35,280),easing:'cubic-bezier(.2,.9,.25,1)',fill:'backwards'}));
   }).catch(()=>{show()});
 }
 
