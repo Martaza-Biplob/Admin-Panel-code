@@ -52,18 +52,20 @@ html:not(.dark){
   --shadow:0 10px 28px rgba(13,13,13,.08)
 }
 *{box-sizing:border-box;margin:0;padding:0}
-/* Hide vertical scrollbars everywhere while keeping horizontal scrollbars visible */
-html,body,.wa-list,.msgs,.checks,.sheet,#cp-list,.composer textarea{scrollbar-width:none;-ms-overflow-style:none}
-html::-webkit-scrollbar,body::-webkit-scrollbar,.wa-list::-webkit-scrollbar,.msgs::-webkit-scrollbar,.checks::-webkit-scrollbar,.sheet::-webkit-scrollbar,#cp-list::-webkit-scrollbar,.composer textarea::-webkit-scrollbar{width:0!important;display:none}
-.tw{scrollbar-width:thin;scrollbar-color:var(--line2) var(--panel)}
-.tw::-webkit-scrollbar{height:6px;width:0!important}
-.tw::-webkit-scrollbar:vertical{width:0!important;display:none}
-.tw::-webkit-scrollbar-track{background:var(--panel);border-radius:3px}
-.tw::-webkit-scrollbar-thumb{background:var(--line2);border-radius:3px}
-.tw::-webkit-scrollbar-thumb:hover{background:var(--accent-mid)}
-html{color-scheme:dark;overflow-y:scroll}
+
+/* Hide ONLY vertical (up-down) scrollbar on page & inner vertical lists, keep horizontal (left-right) scrollbar normal */
+html,body{scrollbar-width:none;-ms-overflow-style:none}
+html::-webkit-scrollbar:vertical,body::-webkit-scrollbar:vertical{width:0!important;display:none}
+html::-webkit-scrollbar:horizontal,body::-webkit-scrollbar:horizontal{height:8px}
+html::-webkit-scrollbar-track:horizontal,body::-webkit-scrollbar-track:horizontal{background:var(--bg)}
+html::-webkit-scrollbar-thumb:horizontal,body::-webkit-scrollbar-thumb:horizontal{background:var(--line2);border-radius:4px}
+
+.wa-list,.msgs,.checks,.sheet,#cp-list,.composer textarea{scrollbar-width:none;-ms-overflow-style:none}
+.wa-list::-webkit-scrollbar,.msgs::-webkit-scrollbar,.checks::-webkit-scrollbar,.sheet::-webkit-scrollbar,#cp-list::-webkit-scrollbar,.composer textarea::-webkit-scrollbar{width:0!important;display:none}
+
+html{color-scheme:dark;overflow-y:scroll;overflow-x:auto}
 html:not(.dark){color-scheme:light}
-body{font:13.5px/1.5 'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:grid;grid-template-columns:236px minmax(0,1fr);-webkit-font-smoothing:antialiased;transition:background .3s,color .3s;overflow-x:hidden;letter-spacing:-.006em}
+body{font:13.5px/1.5 'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:grid;grid-template-columns:236px minmax(0,1fr);align-items:start;-webkit-font-smoothing:antialiased;transition:background .3s,color .3s;letter-spacing:-.006em}
 h1,h2,h3{font-weight:500;letter-spacing:-.02em}
 .mono,kbd{font-family:'JetBrains Mono',monospace;font-variant-numeric:tabular-nums}
 .hidden{display:none!important}.mute{color:var(--mute)}.small{font-size:12px}.row{display:flex;align-items:center;gap:8px}.between{justify-content:space-between}.wrap{flex-wrap:wrap}
@@ -168,8 +170,8 @@ html:not(.dark) .chip{background:var(--accent-soft);color:var(--accent-deep);bor
 .chip.mute{background:color-mix(in srgb,var(--mute) 14%,transparent);color:var(--text2);border-color:var(--line2)}
 .badge{min-width:18px;height:18px;padding:0 6px;border-radius:9px;background:var(--accent-deep);color:var(--accent-soft);border:1px solid var(--accent-mid);font:500 10.5px/16px 'JetBrains Mono',monospace;text-align:center}
 
-/* sidebar */
-.side-nav{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:20px;padding:14px 10px;border-right:1px solid var(--line);background:var(--bg);transition:background .3s,border-color .3s}
+/* sidebar - fixed/sticky on left, never scrolls up with page */
+.side-nav{position:sticky;top:0;height:100vh;align-self:start;display:flex;flex-direction:column;gap:20px;padding:14px 10px;border-right:1px solid var(--line);background:var(--bg);transition:background .3s,border-color .3s;z-index:30}
 .brand{display:flex;align-items:center;gap:9px;padding:4px 8px;font-weight:500;font-size:14px;cursor:pointer}
 .brand img,.brand-svg{width:26px;height:26px;border-radius:6px;object-fit:cover;border:1px solid var(--line);flex:none}
 .nav-sec{font-size:10.5px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);padding:0 8px 6px}
@@ -315,7 +317,7 @@ html:not(.dark) .m.me .bubble{background:var(--accent-soft);border-color:var(--a
 .fwin .msgs{flex:1;height:auto;min-height:0}.fwin .chat-head{cursor:grab;touch-action:none;user-select:none}.fwin.dragging{transition:none;opacity:.94}.fwin.dragging .chat-head{cursor:grabbing}
 .fwin .tc{display:none}.fwin.min{height:auto!important;min-height:0;resize:none}.fwin.min .msgs,.fwin.min .composer-wrap{display:none}.fwin.min .chat-head{border:0}
 
-/* cashflow */
+/* cashflow - horizontal slider preserved */
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;align-items:start}
 .toolbar{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;margin-bottom:12px}
 .seg-tabs{display:flex;gap:2px;padding:2px;background:var(--panel);border:1px solid var(--line);border-radius:8px;flex-wrap:wrap}
@@ -598,7 +600,7 @@ footer.site-footer{padding:24px 16px 20px}.footer-grid{grid-template-columns:1fr
   </div>
   <div class="footer-bottom">
     <span>© <span id="yr">2026</span> Tosrec Studios. All rights reserved.</span>
-    <span class="mono">v7.5 · <kbd>Ctrl</kbd> <kbd>K</kbd> quick actions</span>
+    <span class="mono">v7.6 · <kbd>Ctrl</kbd> <kbd>K</kbd> quick actions</span>
   </div>
 </div>
 </footer>
@@ -891,7 +893,10 @@ async function fetchAll(silent){let changed=true;
   if(silent){if(!changed)return;
     if(view==='work'&&activeWorkId&&user)autoMarkSeen(activeWorkId);
     refreshChats();updateBadges();
-    if(!['INPUT','SELECT','TEXTAREA'].includes(document.activeElement?.tagName))renderAll();
+    if(!['INPUT','SELECT','TEXTAREA'].includes(document.activeElement?.tagName)){
+      suggestions();renderTimers();renderDashboard();renderEditorsPage();renderFloats();updateUserBadge();
+      if(view==='work')renderWorkList();
+    }
     return;
   }
   renderAll();
@@ -1211,20 +1216,30 @@ function closeMobileChat(){
   $('wa-shell')?.classList.remove('chat-open');
 }
 
-/* Returns sorted projects by latest message timestamp (newest activity first) */
+/* Returns projects sorted strictly by latest message timestamp (newest activity first) */
 function getSortedWorkProjects(){
   const q=($('work-search')?.value||'').toLowerCase().trim();
   return timers
     .filter(t=>!q||t.project_name.toLowerCase().includes(q)||t.editor_name.toLowerCase().includes(q))
-    .map(t=>{
+    .map((t,idx)=>{
       const tComments=comments.filter(c=>String(c.timer_id)===String(t.id));
-      const last=tComments[tComments.length-1];
-      const lastActivityTs=last?.created_at
-        ?new Date(last.created_at).getTime()
-        :(t.created_at?new Date(t.created_at).getTime():0);
-      return {t,last,lastActivityTs};
+      let latestMsgTs=0;
+      let last=null;
+      for(const c of tComments){
+        const ts=c.created_at?Date.parse(c.created_at):0;
+        if(ts>=latestMsgTs){
+          latestMsgTs=ts;
+          last=c;
+        }
+      }
+      const fallbackTs=t.created_at?Date.parse(t.created_at):0;
+      return {t,last,latestMsgTs,fallbackTs,idx};
     })
-    .sort((a,b)=>b.lastActivityTs-a.lastActivityTs);
+    .sort((a,b)=>{
+      if(b.latestMsgTs!==a.latestMsgTs)return b.latestMsgTs-a.latestMsgTs;
+      if(b.fallbackTs!==a.fallbackTs)return b.fallbackTs-a.fallbackTs;
+      return a.idx-b.idx;
+    });
 }
 
 function renderWorkList(){if(!user)return;
@@ -1386,13 +1401,27 @@ async function postComment(e,id){e.preventDefault();if(!user)return;
   const img=pendingImgs[id]||(f?await compress(f):'');
   if(!msg&&!img)return toast('Write a message or paste/attach a photo first','bad');
   const nowIso=new Date().toISOString();
-  const {error}=await db.from('work_comments').insert([{timer_id:id,author_name:user.name,message:msg,image_url:img,read_by:JSON.stringify([`${user.name}@${nowIso}`])}]);
-  if(error)return toast(error.message,'bad');
+  const payload={timer_id:id,author_name:user.name,message:msg,image_url:img,read_by:JSON.stringify([`${user.name}@${nowIso}`])};
+  
+  /* Optimistically update local list immediately so project moves to top right away */
+  const tempMsg={...payload,id:'tmp-'+Date.now(),created_at:nowIso};
+  comments.push(tempMsg);
   drafts[id]='';
   if(ta){ta.value='';autoSizeTa(ta)}
   clearPendingImg(id);
   activeWorkId=id;
-  await fetchAll();$('in-'+id)?.focus();
+  renderWorkList();
+  updateChat(id);
+
+  const {error}=await db.from('work_comments').insert([payload]);
+  if(error){
+    comments=comments.filter(c=>c.id!==tempMsg.id);
+    renderWorkList();
+    updateChat(id);
+    return toast(error.message,'bad');
+  }
+  await fetchAll();
+  $('in-'+id)?.focus();
 }
 async function deleteComment(id){if(!confirm('Delete this message?'))return;const {error}=await db.from('work_comments').delete().eq('id',id);if(error)return toast(error.message,'bad');fetchAll()}
 
