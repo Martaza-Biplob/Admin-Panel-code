@@ -51,8 +51,16 @@ html:not(.dark){
   --bad:#DC2626;
   --shadow:0 10px 28px rgba(13,13,13,.08)
 }
-*{box-sizing:border-box;margin:0;padding:0;scrollbar-width:none;-ms-overflow-style:none}
-*::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+*{box-sizing:border-box;margin:0;padding:0}
+/* Hide vertical scrollbars everywhere while keeping horizontal scrollbars visible */
+html,body,.wa-list,.msgs,.checks,.sheet,#cp-list,.composer textarea{scrollbar-width:none;-ms-overflow-style:none}
+html::-webkit-scrollbar,body::-webkit-scrollbar,.wa-list::-webkit-scrollbar,.msgs::-webkit-scrollbar,.checks::-webkit-scrollbar,.sheet::-webkit-scrollbar,#cp-list::-webkit-scrollbar,.composer textarea::-webkit-scrollbar{width:0!important;display:none}
+.tw{scrollbar-width:thin;scrollbar-color:var(--line2) var(--panel)}
+.tw::-webkit-scrollbar{height:6px;width:0!important}
+.tw::-webkit-scrollbar:vertical{width:0!important;display:none}
+.tw::-webkit-scrollbar-track{background:var(--panel);border-radius:3px}
+.tw::-webkit-scrollbar-thumb{background:var(--line2);border-radius:3px}
+.tw::-webkit-scrollbar-thumb:hover{background:var(--accent-mid)}
 html{color-scheme:dark;overflow-y:scroll}
 html:not(.dark){color-scheme:light}
 body{font:13.5px/1.5 'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:grid;grid-template-columns:236px minmax(0,1fr);-webkit-font-smoothing:antialiased;transition:background .3s,color .3s;overflow-x:hidden;letter-spacing:-.006em}
@@ -315,7 +323,7 @@ html:not(.dark) .m.me .bubble{background:var(--accent-soft);border-color:var(--a
 .seg-tabs button.on{background:var(--panel2);color:var(--text);border:1px solid var(--line)}.seg-tabs .mono{color:var(--mute);margin-left:4px}
 .rate{display:flex;align-items:center;gap:8px;height:32px;padding:0 4px 0 10px;border:1px solid var(--line);border-radius:6px;background:var(--panel)}
 .rate input{width:64px;height:24px;padding:0 6px;text-align:right}
-.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:13px}
+.tw{overflow-x:auto;overflow-y:hidden}table{width:100%;border-collapse:collapse;font-size:13px}
 th{text-align:left;height:38px;padding:0 14px;font-size:11.5px;font-weight:500;color:var(--mute);border-bottom:1px solid var(--line);white-space:nowrap}
 td{height:46px;padding:0 14px;border-bottom:1px solid var(--line);white-space:nowrap}tr:last-child td{border:0}tbody tr{transition:background-color .15s}tbody tr:hover{background:color-mix(in srgb,var(--panel2) 65%,transparent)}
 td.wr{white-space:normal;word-break:break-word;min-width:152px;max-width:260px;padding:8px 14px}
@@ -590,7 +598,7 @@ footer.site-footer{padding:24px 16px 20px}.footer-grid{grid-template-columns:1fr
   </div>
   <div class="footer-bottom">
     <span>© <span id="yr">2026</span> Tosrec Studios. All rights reserved.</span>
-    <span class="mono">v7.3 · <kbd>Ctrl</kbd> <kbd>K</kbd> quick actions</span>
+    <span class="mono">v7.5 · <kbd>Ctrl</kbd> <kbd>K</kbd> quick actions</span>
   </div>
 </div>
 </footer>
@@ -1039,7 +1047,7 @@ async function completeTimer(id){if(!confirm('Mark this project done? Matching c
   await db.from('active_timers').delete().eq('id',id);delete floats[id];saveFloats();toast('Project marked done');fetchAll();
 }
 
-/* chat — auto-seen on project click + accurate assigned editor last seen time */
+/* chat — auto-seen on project click + accurate assigned editor last seen time + sorted by latest activity */
 const me=()=>user.name.trim().toLowerCase();
 const unread=id=>comments.filter(c=>String(c.timer_id)===String(id)&&c.author_name.trim().toLowerCase()!==me()&&!parseReadEntries(c.read_by).some(r=>r.name.toLowerCase()===me())).length;
 
@@ -1067,7 +1075,6 @@ function getAssignedLastSeenHTML(t){
     let latestIso=null;
     let hasSeenWithoutTime=false;
 
-    /* Only use explicit seen timestamps (@ISO) or messages authored by the assigned editor */
     for(const c of tComments){
       if(String(c.author_name||'').trim().toLowerCase()===low){
         if(c.created_at&&(!latestIso||new Date(c.created_at)>new Date(latestIso)))latestIso=c.created_at;
@@ -1161,7 +1168,6 @@ async function autoMarkSeen(id){
     const hasMeWithTime=myEntry&&myEntry.hasExplicitTime;
     const isLastMsg=idx===tComments.length-1;
 
-    /* Update if user hasn't seen this message, OR if it lacked an explicit timestamp, OR on the latest message to refresh Last Seen */
     if(!hasMeWithTime||isLastMsg){
       const filtered=rawArr.filter(item=>{
         const str=String(item||'').trim();
@@ -1205,23 +1211,36 @@ function closeMobileChat(){
   $('wa-shell')?.classList.remove('chat-open');
 }
 
-function renderWorkList(){if(!user)return;
+/* Returns sorted projects by latest message timestamp (newest activity first) */
+function getSortedWorkProjects(){
   const q=($('work-search')?.value||'').toLowerCase().trim();
-  const list=timers.filter(t=>!q||t.project_name.toLowerCase().includes(q)||t.editor_name.toLowerCase().includes(q));
-  $('wa-proj-count').textContent=list.length;
-  if(!list.length){
+  return timers
+    .filter(t=>!q||t.project_name.toLowerCase().includes(q)||t.editor_name.toLowerCase().includes(q))
+    .map(t=>{
+      const tComments=comments.filter(c=>String(c.timer_id)===String(t.id));
+      const last=tComments[tComments.length-1];
+      const lastActivityTs=last?.created_at
+        ?new Date(last.created_at).getTime()
+        :(t.created_at?new Date(t.created_at).getTime():0);
+      return {t,last,lastActivityTs};
+    })
+    .sort((a,b)=>b.lastActivityTs-a.lastActivityTs);
+}
+
+function renderWorkList(){if(!user)return;
+  const items=getSortedWorkProjects();
+  $('wa-proj-count').textContent=items.length;
+  if(!items.length){
     $('wa-list').innerHTML='<div class="empty" style="padding:24px">No matching project</div>';
     return;
   }
   if(!activeWorkId||!timers.some(t=>String(t.id)===String(activeWorkId))){
-    activeWorkId=list[0].id;
+    activeWorkId=items[0].t.id;
   }
-  $('wa-list').innerHTML=list.map(t=>{
+  $('wa-list').innerHTML=items.map(({t,last})=>{
     const isOn=String(t.id)===String(activeWorkId);
     const u=unread(t.id);
     const st=t.revision_at?'rev':stateOf(t.deadline);
-    const tComments=comments.filter(c=>String(c.timer_id)===String(t.id));
-    const last=tComments[tComments.length-1];
     const lastTime=last?new Date(last.created_at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):'';
     const preview=last
       ?(last.message?`${last.author_name}: ${last.message.replace(/\s+/g,' ')}`:`${last.author_name}: 📷 Photo`)
@@ -1247,7 +1266,8 @@ function renderWorkMain(){if(!user)return;
   const shell=$('wa-shell'),main=$('wa-main');
   if(!timers.length){main.innerHTML='';return}
   shell.classList.toggle('chat-open',waMobileOpen);
-  const t=timers.find(x=>String(x.id)===String(activeWorkId))||timers[0];
+  const sorted=getSortedWorkProjects();
+  const t=timers.find(x=>String(x.id)===String(activeWorkId))||sorted[0]?.t||timers[0];
   if(!t){
     main.innerHTML='<div class="wa-empty-pane">Select a project from the left list to view details &amp; messages</div>';
     return;
@@ -1371,6 +1391,7 @@ async function postComment(e,id){e.preventDefault();if(!user)return;
   drafts[id]='';
   if(ta){ta.value='';autoSizeTa(ta)}
   clearPendingImg(id);
+  activeWorkId=id;
   await fetchAll();$('in-'+id)?.focus();
 }
 async function deleteComment(id){if(!confirm('Delete this message?'))return;const {error}=await db.from('work_comments').delete().eq('id',id);if(error)return toast(error.message,'bad');fetchAll()}
