@@ -257,27 +257,62 @@ html:not(.dark) .avatar-preview-lg{background:var(--accent-soft);color:var(--acc
 .yn-btn.on[data-val="Y"]{background:var(--accent-deep);border-color:var(--accent-mid);color:var(--accent-soft)}
 html:not(.dark) .yn-btn.on[data-val="Y"]{background:var(--accent-mid);border-color:var(--accent-deep);color:#FFFFFF}
 .yn-btn.on[data-val="N"]{background:var(--panel);border-color:var(--line2);color:var(--text)}
-/* chat */
+
+/* WhatsApp PC Style Split Layout for Work Details */
+.wa-shell{display:grid;grid-template-columns:320px minmax(0,1fr);height:calc(100vh - 150px);min-height:540px;max-height:820px;overflow:hidden;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.wa-side{display:flex;flex-direction:column;border-right:1px solid var(--line);background:var(--panel);min-width:0;overflow:hidden}
+.wa-side-head{padding:12px;border-bottom:1px solid var(--line);display:grid;gap:8px;background:var(--panel)}
+.wa-list{flex:1;overflow-y:auto;display:flex;flex-direction:column}
+.wa-item{display:flex;align-items:center;gap:11px;padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;width:100%;transition:background-color .15s;position:relative}
+.wa-item:last-child{border-bottom:0}
+.wa-item:hover{background:color-mix(in srgb,var(--panel2) 70%,transparent)}
+.wa-item.on{background:var(--panel2)}
+.wa-item.on::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent)}
+.wa-proj-av{width:40px;height:40px;border-radius:50%;background:var(--accent-deep);border:1px solid var(--accent-mid);color:var(--accent-soft);display:grid;place-items:center;font-weight:600;font-size:14px;flex:none;position:relative}
+html:not(.dark) .wa-proj-av{background:var(--accent-soft);color:var(--accent-deep)}
+.wa-proj-av i.st-dot{position:absolute;right:0;bottom:0;width:10px;height:10px;border-radius:50%;border:2px solid var(--panel);background:var(--ok)}
+.wa-proj-av i.st-dot.soon{background:var(--warn)}
+.wa-proj-av i.st-dot.over{background:var(--bad)}
+.wa-proj-av i.st-dot.rev{background:var(--accent)}
+.wa-item-body{flex:1;min-width:0;display:grid;gap:3px}
+.wa-item-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.wa-item-name{font-size:13.5px;font-weight:500;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wa-item-time{font:11px 'JetBrains Mono',monospace;color:var(--mute);flex:none}
+.wa-item-sub{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.wa-item-prev{font-size:12px;color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wa-main{display:flex;flex-direction:column;min-width:0;min-height:0;background:var(--bg);overflow:hidden}
+.wa-main .chat{flex:1;height:100%;margin:0;border:0;border-radius:0}
+.wa-main .msgs{flex:1;height:auto;min-height:0}
+.wa-empty-pane{flex:1;display:grid;place-items:center;padding:32px;text-align:center;color:var(--mute)}
+.wa-back{display:none}
+
+/* chat & multi-line auto-expanding composer + image preview bar */
 .chat{display:flex;flex-direction:column;overflow:hidden;margin-bottom:14px}
-.chat-head{padding:11px 14px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:center}
+.chat-head{padding:11px 14px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:center;background:var(--panel)}
 .ch-title{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ch-main{min-width:0}
-.msgs{height:350px;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:var(--bg);scroll-behavior:smooth}
-.chat.full{position:fixed;inset:16px;z-index:9500;margin:0;box-shadow:var(--shadow);animation:pop .32s var(--spring)}.chat.full .msgs{flex:1;height:auto}
-.chat-ph{padding:14px;margin-bottom:14px;border-style:dashed}
-.m{display:flex;flex-direction:column;gap:3px;max-width:80%}.m.me{align-self:flex-end;align-items:flex-end}
-.bubble{padding:8px 12px;border-radius:10px 10px 10px 3px;background:var(--panel);border:1px solid var(--line);font-size:13px}
+.msgs{height:350px;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:var(--bg);scroll-behavior:smooth}
+.chat.full{position:fixed;inset:16px;z-index:9500;margin:0;box-shadow:var(--shadow);border:1px solid var(--line2);border-radius:10px;animation:pop .32s var(--spring)}.chat.full .msgs{flex:1;height:auto}
+.chat-ph{flex:1;display:grid;place-items:center;padding:24px;text-align:center}
+.m{display:flex;flex-direction:column;gap:3px;max-width:78%}.m.me{align-self:flex-end;align-items:flex-end}
+.bubble{padding:9px 13px;border-radius:10px 10px 10px 3px;background:var(--panel);border:1px solid var(--line);font-size:13px;line-height:1.5;word-break:break-word}
 .m.me .bubble{background:var(--accent-deep);border-color:var(--accent-mid);color:var(--accent-soft);border-radius:10px 10px 3px 10px}
 html:not(.dark) .m.me .bubble{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-deep)}
 .bubble a{color:inherit;text-decoration:underline;word-break:break-all}
-.bubble .who{font-size:11.5px;opacity:.8;display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:2px}.bubble .who .i{width:12px;height:12px}
-.bubble img{max-height:200px;max-width:100%;border-radius:6px;margin-top:8px;cursor:zoom-in;display:block}
+.bubble .who{font-size:11.5px;opacity:.85;display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:4px}.bubble .who .i{width:12px;height:12px}
+.bubble img{max-height:220px;max-width:100%;border-radius:6px;margin-top:8px;cursor:zoom-in;display:block}
 .seen{font-size:11px;color:var(--mute);padding:0 4px}
-.composer{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line);align-items:center;background:var(--panel)}
-.filechip{max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.composer-wrap{border-top:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column}
+.img-prev-bar{display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--bg)}
+.img-prev-thumb{position:relative;display:inline-flex;border-radius:8px;overflow:hidden;border:1px solid var(--accent-mid);box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.img-prev-thumb img{max-height:88px;max-width:160px;object-fit:cover;display:block}
+.img-prev-x{position:absolute;top:4px;right:4px;width:22px;height:22px;border-radius:50%;background:rgba(13,13,13,.82);color:#fff;display:grid;place-items:center;border:1px solid rgba(255,255,255,.2);transition:transform .15s,background .15s}
+.img-prev-x:hover{background:var(--bad);transform:scale(1.08)}
+.composer{display:flex;gap:8px;padding:10px 12px;align-items:flex-end;background:var(--panel)}
+.composer textarea{min-height:36px;max-height:132px;padding:8px 11px;line-height:1.45;resize:none;overflow-y:auto;font-family:inherit;white-space:pre-wrap}
 #float-layer{position:fixed;inset:0;pointer-events:none;z-index:9000}
 .fwin{position:fixed;pointer-events:auto;width:392px;height:480px;min-width:300px;min-height:232px;max-width:calc(100vw - 16px);max-height:calc(100vh - 16px);resize:both;overflow:hidden;margin:0;box-shadow:var(--shadow);border-color:var(--line2)}
 .fwin .msgs{flex:1;height:auto;min-height:0}.fwin .chat-head{cursor:grab;touch-action:none;user-select:none}.fwin.dragging{transition:none;opacity:.94}.fwin.dragging .chat-head{cursor:grabbing}
-.fwin .tc{display:none}.fwin.min{height:auto!important;min-height:0;resize:none}.fwin.min .msgs,.fwin.min .composer{display:none}.fwin.min .chat-head{border:0}
+.fwin .tc{display:none}.fwin.min{height:auto!important;min-height:0;resize:none}.fwin.min .msgs,.fwin.min .composer-wrap{display:none}.fwin.min .chat-head{border:0}
 /* cashflow */
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;align-items:start}
 .toolbar{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;margin-bottom:12px}
@@ -342,6 +377,10 @@ footer.site-footer{border-top:1px solid var(--line);background:var(--panel);padd
 .brand span,.tab span.t,.tab kbd,.nav-sec{display:none}.tabs{grid-auto-flow:column}
 .nav-foot{margin:0 0 0 auto;display:flex;align-items:center;border:0;padding:0}.nav-foot .btn{margin:0}#user-name{display:none}
 main{padding:16px}.layout{grid-template-columns:1fr}.stat{padding:12px}.stat b{font-size:20px}.tcv{font-size:22px}.m{max-width:92%}
+.wa-shell{grid-template-columns:1fr;height:calc(100vh - 140px)}
+.wa-shell.chat-open .wa-side{display:none}
+.wa-shell:not(.chat-open) .wa-main{display:none}
+.wa-back{display:inline-grid}
 footer.site-footer{padding:24px 16px 20px}.footer-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.footer-grid{grid-template-columns:1fr}.g2{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -398,6 +437,7 @@ footer.site-footer{padding:24px 16px 20px}.footer-grid{grid-template-columns:1fr
 <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
 <symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></symbol>
 <symbol id="i-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></symbol>
 </defs></svg>
 
 <aside class="side-nav">
@@ -439,13 +479,22 @@ footer.site-footer{padding:24px 16px 20px}.footer-grid{grid-template-columns:1fr
 <div id="rev-sec" class="hidden"><div class="sec-h"><h2>Revision</h2><span class="mono mute" id="rev-count">0</span></div><div id="rev-grid" class="grid3"></div></div>
 </section>
 
+<!-- WhatsApp PC Style Work Details Split View -->
 <section id="view-work" class="hidden">
-<div class="page-head">
-<div><h2>Work details</h2><p class="mute">One chat per project. Pop a chat out and it follows you on every page.</p></div>
-<input id="work-search" placeholder="Search project" oninput="renderWork()" style="width:220px">
+<div class="page-head" style="margin-bottom:14px">
+<div><h2>Work details</h2><p class="mute">Select any project on the left to open its chat. Paste screenshots with Ctrl+V or attach photos.</p></div>
 </div>
-<div id="work-list"></div>
 <div id="work-empty" class="card empty hidden">No projects yet. Add a project timer to open its chat.</div>
+<div class="wa-shell" id="wa-shell">
+  <aside class="wa-side">
+    <div class="wa-side-head">
+      <div class="row between"><span class="small" style="font-weight:600;color:var(--text)">Projects</span><span class="mono small mute" id="wa-proj-count">0</span></div>
+      <input id="work-search" placeholder="Search project or editor..." oninput="renderWorkList()">
+    </div>
+    <div class="wa-list" id="wa-list"></div>
+  </aside>
+  <div class="wa-main" id="wa-main"></div>
+</div>
 </section>
 
 <section id="view-cash" class="hidden">
@@ -548,7 +597,7 @@ footer.site-footer{padding:24px 16px 20px}.footer-grid{grid-template-columns:1fr
   </div>
   <div class="footer-bottom">
     <span>© <span id="yr">2026</span> Tosrec Studios. All rights reserved.</span>
-    <span class="mono">v6.9 · <kbd>Ctrl</kbd> <kbd>K</kbd> quick actions</span>
+    <span class="mono">v7.0 · <kbd>Ctrl</kbd> <kbd>K</kbd> quick actions</span>
   </div>
 </div>
 </footer>
@@ -743,13 +792,14 @@ const getManagerName=()=>{
 const num=n=>Number(n).toLocaleString(undefined,{maximumFractionDigits:2});
 const parse=s=>{try{return JSON.parse(s)||[]}catch{return[]}};
 const ic=n=>`<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
-const ib=(i,t,fn,c='')=>`<button class="ib sm ${c}" title="${t}" aria-label="${t}" onclick="${fn}">${ic(i)}</button>`;
+const ib=(i,t,fn,c='')=>`<button type="button" class="ib sm ${c}" title="${t}" aria-label="${t}" onclick="${fn}">${ic(i)}</button>`;
 
 $('yr').textContent=new Date().getFullYear();
 
 let user=null;try{user=JSON.parse(sessionStorage.getItem('tosrec_user'))}catch{}
-let editors=[...DEFAULTS],timers=[],tasks=[],comments=[],tab='uncomplete',hf='all',rate=120,view='home',sig='',fullId=null,z=9000;
-const drafts={};let floats={},revealedPasses={};
+let editors=[...DEFAULTS],timers=[],tasks=[],comments=[],tab='uncomplete',hf='all',rate=120,view='home',sig='',fullId=null,z=9000,activeWorkId=null,waMobileOpen=false;
+const drafts={},pendingImgs={};
+let floats={},revealedPasses={};
 try{if(user)floats=JSON.parse(sessionStorage.getItem('tosrec_floats'))||{}}catch{}
 const saveFloats=()=>sessionStorage.setItem('tosrec_floats',JSON.stringify(floats));
 
@@ -863,7 +913,7 @@ function handleLogin(e){e.preventDefault();
   authUI();switchView('home',true);
   resetIdleTimer();
 }
-function logout(){clearTimeout(idleTimer);user=null;floats={};revealedPasses={};sessionStorage.removeItem('tosrec_user');sessionStorage.removeItem('tosrec_floats');if(tab==='mgmt')tab='uncomplete';authUI();switchView('home',true)}
+function logout(){clearTimeout(idleTimer);user=null;floats={};revealedPasses={};activeWorkId=null;waMobileOpen=false;sessionStorage.removeItem('tosrec_user');sessionStorage.removeItem('tosrec_floats');if(tab==='mgmt')tab='uncomplete';authUI();switchView('home',true)}
 function authUI(){const li=!!user,adm=user?.role==='admin',mg=canManage();
   $('login-btn').classList.toggle('hidden',li);$('user-badge').classList.toggle('hidden',!li);
   document.querySelector('[data-view=work]').classList.toggle('hidden',!li);
@@ -908,7 +958,7 @@ function switchView(v,instant){
   out.finished.then(()=>{if(tok!==swTok)return;
     show();out.cancel();
     next.animate([{opacity:0,transform:`translateX(${48*dir}px) scale(.985)`,filter:'blur(10px)'},{opacity:1,transform:'none',filter:'blur(0)'}],{duration:520,easing:'cubic-bezier(.2,.9,.25,1)'});
-    const kids=[...next.querySelectorAll('.page-head,.stats,#home-filter,.timer,.ed-card,.chat,.chat-ph,.toolbar,.layout .card')];
+    const kids=[...next.querySelectorAll('.page-head,.stats,#home-filter,.timer,.ed-card,.wa-shell,.toolbar,.layout .card')];
     kids.forEach((k,i)=>k.animate([{opacity:0,transform:'translateY(22px)'},{opacity:1,transform:'none'}],{duration:560,delay:Math.min(i*45,380),easing:'cubic-bezier(.2,.9,.25,1)',fill:'backwards'}));
   }).catch(()=>{show()});
 }
@@ -984,66 +1034,233 @@ async function completeTimer(id){if(!confirm('Mark this project done? Matching c
   await db.from('active_timers').delete().eq('id',id);delete floats[id];saveFloats();toast('Project marked done');fetchAll();
 }
 
-/* chat — shared by inline cards and global floating windows */
+/* chat — WhatsApp PC split pane + floating windows + Ctrl+V screenshot paste + image preview + formatted multi-line text */
 const me=()=>user.name.trim().toLowerCase();
 const unread=id=>comments.filter(c=>c.timer_id===id&&c.author_name.trim().toLowerCase()!==me()&&!parse(c.read_by).includes(user.name)).length;
-const meta=t=>`${comments.filter(c=>c.timer_id===t.id).length} messages · ${t.revision_at?'in revision':'due '+new Date(t.deadline).toLocaleString([],{dateStyle:'medium',timeStyle:'short'})}`;
+const meta=t=>`${esc(t.editor_name)} · ${comments.filter(c=>c.timer_id===t.id).length} messages · ${t.revision_at?'in revision':'due '+new Date(t.deadline).toLocaleString([],{dateStyle:'medium',timeStyle:'short'})}`;
+
 function msgsHTML(t){const cs=comments.filter(c=>c.timer_id===t.id);
   return cs.map(c=>{const rd=parse(c.read_by),self=c.author_name.trim().toLowerCase()===me();
     const txt=esc(c.message).replace(/(https?:\/\/[^\s]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>');
     return `<div class="m ${self?'me':''}"><div class="bubble">
-      <div class="who"><span class="row" style="gap:6px">${renderAvatar(c.author_name,'av')}<span>${esc(c.author_name)}</span></span><span class="row mono" style="gap:8px">${new Date(c.created_at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}${(self||canManage())?`<button onclick="deleteComment('${c.id}')" title="Delete message" aria-label="Delete message">${ic('x')}</button>`:''}</span></div>
+      <div class="who"><span class="row" style="gap:6px">${renderAvatar(c.author_name,'av')}<span>${esc(c.author_name)}</span></span><span class="row mono" style="gap:8px">${new Date(c.created_at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}${(self||canManage())?`<button type="button" onclick="deleteComment('${c.id}')" title="Delete message" aria-label="Delete message">${ic('x')}</button>`:''}</span></div>
       ${c.message?`<div style="white-space:pre-wrap">${txt}</div>`:''}
       ${c.image_url?`<img src="${c.image_url}" alt="Shared photo" onclick="showImg(this.src)">`:''}</div>
       <div class="seen">${rd.length?'Seen by '+esc(rd.join(', ')):'Sent'}</div></div>`}).join('')
-    ||'<div class="empty" style="margin:auto">No messages yet. Start the conversation below.</div>';
+    ||'<div class="empty" style="margin:auto">No messages yet. Start the conversation below or paste a screenshot with Ctrl+V.</div>';
 }
-function chatInner(t,fl){const id=t.id,u=unread(id),f=floats[id];
-  return `<div class="chat-head"><div class="ch-main"><div class="row"><h3 class="ch-title">${esc(t.project_name)}</h3><span class="badge ${u?'':'hidden'}" id="ub-${id}">${u}</span></div>
-    <p class="small mute" id="meta-${id}">${meta(t)}</p></div>
-    <div class="row" style="gap:4px"><div class="tc sm" ${t.revision_at?`data-since="${t.revision_at}"`:`data-deadline="${t.deadline}"`}></div>
+
+function chatInner(t,fl){const id=t.id,u=unread(id),f=floats[id],prevImg=pendingImgs[id]||'';
+  return `<div class="chat-head">
+    <div class="row" style="gap:8px;min-width:0;flex:1">
+      ${!fl?`<button type="button" class="ib sm wa-back" onclick="closeMobileChat()" title="Back to projects" aria-label="Back to projects">${ic('back')}</button>`:''}
+      <div class="ch-main"><div class="row"><h3 class="ch-title">${esc(t.project_name)}</h3><span class="badge ${u?'':'hidden'}" id="ub-${id}">${u}</span></div>
+      <p class="small mute" id="meta-${id}" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${meta(t)}</p></div>
+    </div>
+    <div class="row" style="gap:4px;flex:none"><div class="tc sm" ${t.revision_at?`data-since="${t.revision_at}"`:`data-deadline="${t.deadline}"`}></div>
     ${ib('checks','Mark all as read',`markAll('${id}')`)}
-    ${fl?`<button class="ib sm minbtn" title="${f?.min?'Restore':'Minimize'}" aria-label="Minimize" onclick="toggleMin('${id}')">${ic(f?.min?'expand':'minus')}</button>`+ib('dock','Dock back into page',`dock('${id}')`):ib('popout','Pop out',`popOut('${id}')`)+ib(fullId===id?'shrink':'expand',fullId===id?'Exit full screen':'Full screen',`toggleFull('${id}')`)}
+    ${fl?`<button type="button" class="ib sm minbtn" title="${f?.min?'Restore':'Minimize'}" aria-label="Minimize" onclick="toggleMin('${id}')">${ic(f?.min?'expand':'minus')}</button>`+ib('dock','Dock back into page',`dock('${id}')`):ib('popout','Pop out',`popOut('${id}')`)+ib(fullId===id?'shrink':'expand',fullId===id?'Exit full screen':'Full screen',`toggleFull('${id}')`)}
     </div></div>
     <div class="msgs" id="msgs-${id}">${msgsHTML(t)}</div>
-    <form class="composer" onsubmit="postComment(event,'${id}')">
-    <input type="file" id="file-${id}" accept="image/*" class="hidden" onchange="fileChosen('${id}',this)">
-    <label class="ib" for="file-${id}" title="Attach photo" style="cursor:pointer">${ic('image')}</label>
-    <input id="in-${id}" value="${esc(drafts[id]||'')}" oninput="drafts['${id}']=this.value" placeholder="Write a message or paste a link" autocomplete="off">
-    <span class="chip filechip hidden" id="fl-${id}"></span>
-    <button class="ib send" title="Send" aria-label="Send">${ic('send')}</button></form>`;
+    <div class="composer-wrap">
+      <div class="img-prev-bar ${prevImg?'':'hidden'}" id="prev-bar-${id}">
+        <div class="img-prev-thumb">
+          <img id="prev-img-${id}" src="${prevImg}" alt="Attachment preview">
+          <button type="button" class="img-prev-x" onclick="clearPendingImg('${id}')" title="Remove image" aria-label="Remove image">${ic('x')}</button>
+        </div>
+        <div style="min-width:0;flex:1">
+          <div class="small" style="font-weight:500">Image ready to send</div>
+          <div class="small mute" id="prev-name-${id}">Click send or press Enter</div>
+        </div>
+      </div>
+      <form class="composer" onsubmit="postComment(event,'${id}')">
+        <input type="file" id="file-${id}" accept="image/*" class="hidden" onchange="fileChosen('${id}',this)">
+        <label class="ib" for="file-${id}" title="Attach photo" style="cursor:pointer">${ic('image')}</label>
+        <textarea id="in-${id}" rows="1" oninput="onDraftInput('${id}',this)" onkeydown="onChatKey(event,'${id}')" onpaste="onChatPaste(event,'${id}')" placeholder="Type a message or paste screenshot (Ctrl+V)..." autocomplete="off">${esc(drafts[id]||'')}</textarea>
+        <button type="submit" class="ib send" title="Send (Enter)" aria-label="Send">${ic('send')}</button>
+      </form>
+    </div>`;
 }
-function renderWork(){if(!user){$('work-list').innerHTML='';return}
-  const q=$('work-search').value.toLowerCase();
+
+function selectWorkProject(id){
+  activeWorkId=id;
+  waMobileOpen=true;
+  renderWorkList();
+  renderWorkMain();
+}
+function closeMobileChat(){
+  waMobileOpen=false;
+  $('wa-shell')?.classList.remove('chat-open');
+}
+
+function renderWorkList(){if(!user)return;
+  const q=($('work-search')?.value||'').toLowerCase().trim();
   const list=timers.filter(t=>!q||t.project_name.toLowerCase().includes(q)||t.editor_name.toLowerCase().includes(q));
-  $('work-empty').classList.toggle('hidden',list.length>0);
-  $('work-list').innerHTML=list.map(t=>floats[t.id]
-    ?`<div class="card chat-ph"><div class="row between"><div><h3 style="font-size:14px">${esc(t.project_name)}</h3><p class="small mute">This chat is open in a floating window. Drag it anywhere.</p></div>${ib('dock','Dock back into page',`dock('${t.id}')`)}</div></div>`
-    :`<section class="card chat ${fullId===t.id?'full':''}" id="chat-${t.id}">${chatInner(t,false)}</section>`).join('');
-  document.querySelectorAll('#work-list .msgs').forEach(m=>{m.style.scrollBehavior='auto';m.scrollTop=m.scrollHeight;m.style.scrollBehavior=''});tick();
+  $('wa-proj-count').textContent=list.length;
+  if(!list.length){
+    $('wa-list').innerHTML='<div class="empty" style="padding:24px">No matching project</div>';
+    return;
+  }
+  if(!activeWorkId||!timers.some(t=>t.id===activeWorkId)){
+    activeWorkId=list[0].id;
+  }
+  $('wa-list').innerHTML=list.map(t=>{
+    const isOn=String(t.id)===String(activeWorkId);
+    const u=unread(t.id);
+    const st=t.revision_at?'rev':stateOf(t.deadline);
+    const tComments=comments.filter(c=>c.timer_id===t.id);
+    const last=tComments[tComments.length-1];
+    const lastTime=last?new Date(last.created_at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):'';
+    const preview=last
+      ?(last.message?`${last.author_name}: ${last.message.replace(/\s+/g,' ')}`:`${last.author_name}: 📷 Photo`)
+      :t.editor_name;
+    const initial=esc(String(t.project_name||'?').trim().charAt(0).toUpperCase()||'?');
+    return `<button type="button" class="wa-item ${isOn?'on':''}" onclick="selectWorkProject('${t.id}')">
+      <div class="wa-proj-av">${initial}<i class="st-dot ${st}"></i></div>
+      <div class="wa-item-body">
+        <div class="wa-item-top">
+          <span class="wa-item-name">${esc(t.project_name)}</span>
+          <span class="wa-item-time">${lastTime}</span>
+        </div>
+        <div class="wa-item-sub">
+          <span class="wa-item-prev">${esc(preview)}</span>
+          ${u?`<span class="badge">${u}</span>`:''}
+        </div>
+      </div>
+    </button>`;
+  }).join('');
 }
+
+function renderWorkMain(){if(!user)return;
+  const shell=$('wa-shell'),main=$('wa-main');
+  if(!timers.length){main.innerHTML='';return}
+  shell.classList.toggle('chat-open',waMobileOpen);
+  const t=timers.find(x=>String(x.id)===String(activeWorkId))||timers[0];
+  if(!t){
+    main.innerHTML='<div class="wa-empty-pane">Select a project from the left list to view details &amp; messages</div>';
+    return;
+  }
+  activeWorkId=t.id;
+  if(floats[t.id]){
+    main.innerHTML=`<div class="chat-ph"><div><h3 style="font-size:15px;margin-bottom:6px">${esc(t.project_name)}</h3><p class="small mute" style="margin-bottom:14px">This chat is currently popped out in a floating window.</p><button type="button" class="btn primary" onclick="dock('${t.id}')">${ic('dock')} Dock chat back here</button></div></div>`;
+    return;
+  }
+  main.innerHTML=`<section class="card chat ${fullId===t.id?'full':''}" id="chat-${t.id}">${chatInner(t,false)}</section>`;
+  const box=$('msgs-'+t.id);
+  if(box){box.style.scrollBehavior='auto';box.scrollTop=box.scrollHeight;box.style.scrollBehavior=''}
+  const ta=$('in-'+t.id);
+  if(ta)autoSizeTa(ta);
+  tick();
+}
+
+function renderWork(){if(!user){if($('wa-list'))$('wa-list').innerHTML='';if($('wa-main'))$('wa-main').innerHTML='';return}
+  const hasTimers=timers.length>0;
+  $('work-empty').classList.toggle('hidden',hasTimers);
+  $('wa-shell').classList.toggle('hidden',!hasTimers);
+  if(!hasTimers)return;
+  renderWorkList();
+  renderWorkMain();
+}
+
 function updateChat(id){const t=timers.find(x=>x.id===id),box=$('msgs-'+id);if(!t||!box||!user)return;
   const near=box.scrollHeight-box.scrollTop-box.clientHeight<80;
   box.innerHTML=msgsHTML(t);if(near)box.scrollTop=box.scrollHeight;
-  $('meta-'+id).textContent=meta(t);const u=unread(id),b=$('ub-'+id);b.textContent=u;b.classList.toggle('hidden',!u);
+  const metaEl=$('meta-'+id);if(metaEl)metaEl.textContent=meta(t);
+  const u=unread(id),b=$('ub-'+id);if(b){b.textContent=u;b.classList.toggle('hidden',!u)}
 }
-function refreshChats(){if(user)timers.forEach(t=>updateChat(t.id))}
+function refreshChats(){if(user){timers.forEach(t=>updateChat(t.id));renderWorkList()}}
 function updateBadges(){if(!user){document.title='Tosrec Studios — Workspace';return}
   const n=timers.reduce((a,t)=>a+unread(t.id),0),b=$('badge-work');
   b.textContent=n;b.classList.toggle('hidden',!n);document.title=(n?`(${n}) `:'')+'Tosrec Studios — Workspace';
 }
-function toggleFull(id){fullId=fullId===id?null:id;renderWork();if(fullId)delete floats[id]}
-function fileChosen(id,i){const l=$('fl-'+id);if(i.files[0]){l.textContent=i.files[0].name;l.classList.remove('hidden')}}
+function toggleFull(id){fullId=fullId===id?null:id;renderWorkMain();if(fullId)delete floats[id]}
+
+/* Auto-resize textarea so pasted multi-line paragraphs preserve exact line breaks */
+function autoSizeTa(el){
+  el.style.height='auto';
+  el.style.height=Math.min(132,Math.max(36,el.scrollHeight))+'px';
+}
+function onDraftInput(id,el){
+  drafts[id]=el.value;
+  autoSizeTa(el);
+}
+function onChatKey(e,id){
+  if(e.key==='Enter'&&!e.shiftKey){
+    e.preventDefault();
+    e.target.closest('form')?.requestSubmit();
+  }
+}
+
+/* Set & show image preview before sending (works for both file picker and Ctrl+V paste) */
+function setPendingImg(id,dataUrl,label='Screenshot pasted'){
+  pendingImgs[id]=dataUrl;
+  const bar=$('prev-bar-'+id),img=$('prev-img-'+id),nm=$('prev-name-'+id);
+  if(bar&&img){
+    img.src=dataUrl;
+    if(nm)nm.textContent=label;
+    bar.classList.remove('hidden');
+  }
+}
+function clearPendingImg(id){
+  delete pendingImgs[id];
+  const f=$('file-'+id);if(f)f.value='';
+  const bar=$('prev-bar-'+id),img=$('prev-img-'+id);
+  if(bar)bar.classList.add('hidden');
+  if(img)img.src='';
+}
+async function fileChosen(id,i){
+  const f=i.files?.[0];
+  if(!f)return;
+  const dataUrl=await compress(f);
+  setPendingImg(id,dataUrl,f.name||'Photo attached');
+}
+
+/* Ctrl+V Screenshot & Formatted Text Paste Handler */
+async function onChatPaste(e,id){
+  const cd=e.clipboardData||window.clipboardData;
+  if(!cd)return;
+  const items=[...(cd.items||[])];
+  const imgItem=items.find(it=>it.type&&it.type.startsWith('image/'));
+  if(imgItem){
+    e.preventDefault();
+    const blob=imgItem.getAsFile();
+    if(blob){
+      const dataUrl=await compress(blob);
+      setPendingImg(id,dataUrl,'Pasted screenshot · Ready to send');
+      toast('Screenshot attached');
+    }
+    return;
+  }
+  /* Preserve formatted multi-line plain text cleanly with line breaks */
+  const plain=cd.getData('text/plain');
+  if(plain&&plain.includes('\n')){
+    e.preventDefault();
+    const ta=e.target;
+    const normalized=plain.replace(/\r\n/g,'\n');
+    const start=ta.selectionStart??ta.value.length;
+    const end=ta.selectionEnd??ta.value.length;
+    ta.value=ta.value.slice(0,start)+normalized+ta.value.slice(end);
+    ta.selectionStart=ta.selectionEnd=start+normalized.length;
+    drafts[id]=ta.value;
+    autoSizeTa(ta);
+  }
+}
+
 function showImg(src){$('lightbox-img').src=src;openModal('lightbox')}
 function compress(file,maxDim=1000,quality=.75){return new Promise(res=>{const r=new FileReader();r.onload=ev=>{const im=new Image();im.onload=()=>{const s=Math.min(1,maxDim/Math.max(im.width,im.height)),c=document.createElement('canvas');
   c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',quality))};im.src=ev.target.result};r.readAsDataURL(file)})}
 async function postComment(e,id){e.preventDefault();if(!user)return;
-  const msg=$('in-'+id).value.trim(),f=$('file-'+id).files[0];
-  const img=f?await compress(f):'';
-  if(!msg&&!img)return toast('Write a message or attach a photo first','bad');
+  const ta=$('in-'+id);
+  const rawMsg=ta?ta.value:'';
+  const msg=rawMsg.trim()?rawMsg.replace(/^\n+|\n+$/g,''):'';
+  const f=$('file-'+id)?.files?.[0];
+  const img=pendingImgs[id]||(f?await compress(f):'');
+  if(!msg&&!img)return toast('Write a message or paste/attach a photo first','bad');
   const {error}=await db.from('work_comments').insert([{timer_id:id,author_name:user.name,message:msg,image_url:img,read_by:JSON.stringify([user.name])}]);
   if(error)return toast(error.message,'bad');
-  drafts[id]='';$('in-'+id).value='';$('file-'+id).value='';$('fl-'+id).classList.add('hidden');
+  drafts[id]='';
+  if(ta){ta.value='';autoSizeTa(ta)}
+  clearPendingImg(id);
   await fetchAll();$('in-'+id)?.focus();
 }
 async function deleteComment(id){if(!confirm('Delete this message?'))return;const {error}=await db.from('work_comments').delete().eq('id',id);if(error)return toast(error.message,'bad');fetchAll()}
@@ -1083,7 +1300,7 @@ function renderFloats(){const layer=$('float-layer');
 }
 function dragInit(el,id){const h=el.querySelector('.chat-head');let sx,sy,ox,oy,on=false;
   el.addEventListener('pointerdown',()=>front(el));
-  h.addEventListener('pointerdown',e=>{if(e.target.closest('button,input,label'))return;
+  h.addEventListener('pointerdown',e=>{if(e.target.closest('button,input,textarea,label'))return;
     on=true;sx=e.clientX;sy=e.clientY;const r=el.getBoundingClientRect();ox=r.left;oy=r.top;h.setPointerCapture(e.pointerId);el.classList.add('dragging');
   });
   h.addEventListener('pointermove',e=>{if(!on)return;
