@@ -52,8 +52,10 @@ html:not(.dark){
   --shadow:0 10px 28px rgba(13,13,13,.08)
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{color-scheme:dark}html:not(.dark){color-scheme:light}
-body{font:13.5px/1.5 'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:grid;grid-template-columns:236px minmax(0,1fr);-webkit-font-smoothing:antialiased;transition:background .3s,color .3s;overflow-x:hidden;letter-spacing:-.006em}
+html{color-scheme:dark;scrollbar-width:none;-ms-overflow-style:none}
+html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
+html:not(.dark){color-scheme:light}
+body{font:13.5px/1.5 'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:grid;grid-template-columns:236px minmax(0,1fr);-webkit-font-smoothing:antialiased;transition:background .3s,color .3s;overflow-x:hidden;letter-spacing:-.006em;scrollbar-width:none;-ms-overflow-style:none}
 h1,h2,h3{font-weight:500;letter-spacing:-.02em}
 .mono,kbd{font-family:'JetBrains Mono',monospace;font-variant-numeric:tabular-nums}
 .hidden{display:none!important}.mute{color:var(--mute)}.small{font-size:12px}.row{display:flex;align-items:center;gap:8px}.between{justify-content:space-between}.wrap{flex-wrap:wrap}
@@ -285,11 +287,14 @@ html:not(.dark) .wa-proj-av{background:var(--accent-soft);color:var(--accent-dee
 .wa-main .msgs{flex:1;height:auto;min-height:0}
 .wa-empty-pane{flex:1;display:grid;place-items:center;padding:32px;text-align:center;color:var(--mute)}
 .wa-back{display:none}
+.assigned-seen-line{font-size:11.5px;color:var(--text2);display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:2px}
+.assigned-seen-line .ls-pill{display:inline-flex;align-items:center;gap:4px;padding:1px 7px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);font:11px 'JetBrains Mono',monospace;color:var(--accent)}
+.assigned-seen-line .ls-pill.unseen{color:var(--mute)}
 
 /* chat & multi-line auto-expanding composer + image preview bar */
 .chat{display:flex;flex-direction:column;overflow:hidden;margin-bottom:14px}
 .chat-head{padding:11px 14px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:center;background:var(--panel)}
-.ch-title{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ch-main{min-width:0}
+.ch-title{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ch-main{min-width:0}
 .msgs{height:350px;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:var(--bg);scroll-behavior:smooth}
 .chat.full{position:fixed;inset:16px;z-index:9500;margin:0;box-shadow:var(--shadow);border:1px solid var(--line2);border-radius:10px;animation:pop .32s var(--spring)}.chat.full .msgs{flex:1;height:auto}
 .chat-ph{flex:1;display:grid;place-items:center;padding:24px;text-align:center}
@@ -482,7 +487,7 @@ footer.site-footer{padding:24px 16px 20px}.footer-grid{grid-template-columns:1fr
 <!-- WhatsApp PC Style Work Details Split View -->
 <section id="view-work" class="hidden">
 <div class="page-head" style="margin-bottom:14px">
-<div><h2>Work details</h2><p class="mute">Select any project on the left to open its chat. Paste screenshots with Ctrl+V or attach photos.</p></div>
+<div><h2>Work details</h2><p class="mute">Click any project on the left to open its chat and mark messages seen automatically.</p></div>
 </div>
 <div id="work-empty" class="card empty hidden">No projects yet. Add a project timer to open its chat.</div>
 <div class="wa-shell" id="wa-shell">
@@ -597,7 +602,7 @@ footer.site-footer{padding:24px 16px 20px}.footer-grid{grid-template-columns:1fr
   </div>
   <div class="footer-bottom">
     <span>© <span id="yr">2026</span> Tosrec Studios. All rights reserved.</span>
-    <span class="mono">v7.0 · <kbd>Ctrl</kbd> <kbd>K</kbd> quick actions</span>
+    <span class="mono">v7.1 · <kbd>Ctrl</kbd> <kbd>K</kbd> quick actions</span>
   </div>
 </div>
 </footer>
@@ -798,15 +803,29 @@ $('yr').textContent=new Date().getFullYear();
 
 let user=null;try{user=JSON.parse(sessionStorage.getItem('tosrec_user'))}catch{}
 let editors=[...DEFAULTS],timers=[],tasks=[],comments=[],tab='uncomplete',hf='all',rate=120,view='home',sig='',fullId=null,z=9000,activeWorkId=null,waMobileOpen=false;
-const drafts={},pendingImgs={};
+const drafts={},pendingImgs={},markingReadIds=new Set();
 let floats={},revealedPasses={};
 try{if(user)floats=JSON.parse(sessionStorage.getItem('tosrec_floats'))||{}}catch{}
 const saveFloats=()=>sessionStorage.setItem('tosrec_floats',JSON.stringify(floats));
 
-/* local profile metadata & avatar cache so profile pics/details persist reliably */
+/* local profile metadata, avatar & last-seen cache */
 let edMetaCache={};
 try{edMetaCache=JSON.parse(localStorage.getItem('tosrec_ed_meta'))||{}}catch{}
 const saveEdMetaCache=()=>localStorage.setItem('tosrec_ed_meta',JSON.stringify(edMetaCache));
+
+let lastSeenCache={};
+try{lastSeenCache=JSON.parse(localStorage.getItem('tosrec_last_seen'))||{}}catch{}
+const saveLastSeenCache=()=>localStorage.setItem('tosrec_last_seen',JSON.stringify(lastSeenCache));
+function recordLocalLastSeen(timerId,userName,isoTime){
+  if(!timerId||!userName)return;
+  const k=`${timerId}::${userName.trim().toLowerCase()}`;
+  const ts=isoTime||new Date().toISOString();
+  if(!lastSeenCache[k]||new Date(ts)>new Date(lastSeenCache[k])){
+    lastSeenCache[k]=ts;
+    saveLastSeenCache();
+  }
+}
+
 function enrichEditor(ed){
   const key=String(ed.id||ed.name).toLowerCase();
   const nameKey=String(ed.name).toLowerCase();
@@ -880,6 +899,7 @@ async function fetchAll(silent){let changed=true;
     if(s.data){rate=Number(s.data.usd_rate)||120;$('rate').value=rate}
   }catch(err){console.warn(err);if(!silent)toast('Could not load data. Showing defaults.','bad')}
   if(silent){if(!changed)return;
+    if(view==='work'&&activeWorkId&&user)autoMarkSeen(activeWorkId,true);
     refreshChats();updateBadges();
     if(!['INPUT','SELECT','TEXTAREA'].includes(document.activeElement?.tagName))renderAll();
     return;
@@ -949,6 +969,9 @@ function switchView(v,instant){
   const prev=view;view=v;
   document.querySelectorAll('.tab[data-view]').forEach(b=>b.classList.toggle('on',b.dataset.view===v));moveInd();
   renderAll();
+  if(v==='work'&&user&&activeWorkId){
+    autoMarkSeen(activeWorkId,true);
+  }
   const secs=['home','work','cash','editors'].map(x=>$('view-'+x)),next=$('view-'+v),old=$('view-'+prev),tok=++swTok;
   const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
   const show=()=>{secs.forEach(s=>s.classList.toggle('hidden',s!==next));window.scrollTo({top:0})};
@@ -1034,10 +1057,64 @@ async function completeTimer(id){if(!confirm('Mark this project done? Matching c
   await db.from('active_timers').delete().eq('id',id);delete floats[id];saveFloats();toast('Project marked done');fetchAll();
 }
 
-/* chat — WhatsApp PC split pane + floating windows + Ctrl+V screenshot paste + image preview + formatted multi-line text */
+/* chat — WhatsApp PC split pane + auto-seen on click + assigned editor last seen time */
 const me=()=>user.name.trim().toLowerCase();
-const unread=id=>comments.filter(c=>c.timer_id===id&&c.author_name.trim().toLowerCase()!==me()&&!parse(c.read_by).includes(user.name)).length;
-const meta=t=>`${esc(t.editor_name)} · ${comments.filter(c=>c.timer_id===t.id).length} messages · ${t.revision_at?'in revision':'due '+new Date(t.deadline).toLocaleString([],{dateStyle:'medium',timeStyle:'short'})}`;
+const unread=id=>comments.filter(c=>c.timer_id===id&&c.author_name.trim().toLowerCase()!==me()&&!parse(c.read_by).some(r=>String(r).trim().toLowerCase()===me())).length;
+
+function formatLastSeenTime(isoStr){
+  if(!isoStr)return '';
+  const d=new Date(isoStr);
+  if(isNaN(d.getTime()))return '';
+  const now=new Date();
+  const isToday=d.toDateString()===now.toDateString();
+  const yest=new Date(now);yest.setDate(now.getDate()-1);
+  const isYest=d.toDateString()===yest.toDateString();
+  const tm=d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+  if(isToday)return `Today ${tm}`;
+  if(isYest)return `Yesterday ${tm}`;
+  return d.toLocaleDateString([],{day:'numeric',month:'short'})+` ${tm}`;
+}
+
+function getAssignedLastSeenHTML(t){
+  const rawNames=String(t.editor_name||'').split(',').map(s=>s.trim()).filter(Boolean);
+  if(!rawNames.length)return '';
+  const tComments=comments.filter(c=>c.timer_id===t.id);
+  const seenMap=parse(t.seen_meta&&typeof t.seen_meta==='string'?t.seen_meta:'{}');
+
+  const items=rawNames.map(edName=>{
+    const low=edName.toLowerCase();
+    let latestIso=null;
+
+    /* 1. Check persisted seen_meta on timer if available */
+    if(seenMap&&typeof seenMap==='object'&&!Array.isArray(seenMap)){
+      for(const [k,v] of Object.entries(seenMap)){
+        if(k.trim().toLowerCase()===low&&v&&(!latestIso||new Date(v)>new Date(latestIso)))latestIso=v;
+      }
+    }
+    /* 2. Check local device cache */
+    const localTs=lastSeenCache[`${t.id}::${low}`];
+    if(localTs&&(!latestIso||new Date(localTs)>new Date(latestIso)))latestIso=localTs;
+
+    /* 3. Check comments authored or marked read_by this assigned editor */
+    for(const c of tComments){
+      const isAuthor=String(c.author_name||'').trim().toLowerCase()===low;
+      const rdList=parse(c.read_by).map(x=>String(x).trim().toLowerCase());
+      if(isAuthor||rdList.includes(low)){
+        const ts=c.updated_at||c.created_at;
+        if(ts&&(!latestIso||new Date(ts)>new Date(latestIso)))latestIso=ts;
+      }
+    }
+
+    const formatted=latestIso?formatLastSeenTime(latestIso):'';
+    return formatted
+      ?`<span class="ls-pill" title="Last seen by ${esc(edName)}">${esc(edName)} · Last seen ${esc(formatted)}</span>`
+      :`<span class="ls-pill unseen">${esc(edName)} · Not seen yet</span>`;
+  });
+
+  return `<div class="assigned-seen-line"><span class="mute">Assigned:</span>${items.join('')}</div>`;
+}
+
+const meta=t=>`${comments.filter(c=>c.timer_id===t.id).length} messages · ${t.revision_at?'in revision':'due '+new Date(t.deadline).toLocaleString([],{dateStyle:'medium',timeStyle:'short'})}`;
 
 function msgsHTML(t){const cs=comments.filter(c=>c.timer_id===t.id);
   return cs.map(c=>{const rd=parse(c.read_by),self=c.author_name.trim().toLowerCase()===me();
@@ -1052,13 +1129,15 @@ function msgsHTML(t){const cs=comments.filter(c=>c.timer_id===t.id);
 
 function chatInner(t,fl){const id=t.id,u=unread(id),f=floats[id],prevImg=pendingImgs[id]||'';
   return `<div class="chat-head">
-    <div class="row" style="gap:8px;min-width:0;flex:1">
-      ${!fl?`<button type="button" class="ib sm wa-back" onclick="closeMobileChat()" title="Back to projects" aria-label="Back to projects">${ic('back')}</button>`:''}
-      <div class="ch-main"><div class="row"><h3 class="ch-title">${esc(t.project_name)}</h3><span class="badge ${u?'':'hidden'}" id="ub-${id}">${u}</span></div>
-      <p class="small mute" id="meta-${id}" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${meta(t)}</p></div>
+    <div class="row" style="gap:8px;min-width:0;flex:1;align-items:flex-start">
+      ${!fl?`<button type="button" class="ib sm wa-back" onclick="closeMobileChat()" title="Back to projects" aria-label="Back to projects" style="margin-top:2px">${ic('back')}</button>`:''}
+      <div class="ch-main" style="flex:1">
+        <div class="row"><h3 class="ch-title">${esc(t.project_name)}</h3><span class="badge ${u?'':'hidden'}" id="ub-${id}">${u}</span></div>
+        <div id="assigned-seen-${id}">${getAssignedLastSeenHTML(t)}</div>
+        <p class="small mute" id="meta-${id}" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px">${meta(t)}</p>
+      </div>
     </div>
     <div class="row" style="gap:4px;flex:none"><div class="tc sm" ${t.revision_at?`data-since="${t.revision_at}"`:`data-deadline="${t.deadline}"`}></div>
-    ${ib('checks','Mark all as read',`markAll('${id}')`)}
     ${fl?`<button type="button" class="ib sm minbtn" title="${f?.min?'Restore':'Minimize'}" aria-label="Minimize" onclick="toggleMin('${id}')">${ic(f?.min?'expand':'minus')}</button>`+ib('dock','Dock back into page',`dock('${id}')`):ib('popout','Pop out',`popOut('${id}')`)+ib(fullId===id?'shrink':'expand',fullId===id?'Exit full screen':'Full screen',`toggleFull('${id}')`)}
     </div></div>
     <div class="msgs" id="msgs-${id}">${msgsHTML(t)}</div>
@@ -1082,11 +1161,57 @@ function chatInner(t,fl){const id=t.id,u=unread(id),f=floats[id],prevImg=pending
     </div>`;
 }
 
+/* Automatically mark project chat as seen by current user when project card is clicked/opened */
+async function autoMarkSeen(id,silent=true){
+  if(!user||!id||markingReadIds.has(id))return;
+  const nowIso=new Date().toISOString();
+  recordLocalLastSeen(id,user.name,nowIso);
+
+  const mine=comments.filter(c=>c.timer_id===id&&!parse(c.read_by).some(r=>String(r).trim().toLowerCase()===me()));
+  const t=timers.find(x=>String(x.id)===String(id));
+
+  /* Optimistically update local state immediately so badge disappears & last seen updates right away */
+  mine.forEach(c=>{
+    const r=parse(c.read_by);
+    r.push(user.name);
+    c.read_by=JSON.stringify(r);
+  });
+
+  if(t){
+    const prevMeta=(t.seen_meta&&typeof t.seen_meta==='string')?parse(t.seen_meta):(t.seen_meta||{});
+    const nextMeta=(prevMeta&&typeof prevMeta==='object'&&!Array.isArray(prevMeta))?{...prevMeta}:{};
+    nextMeta[user.name]=nowIso;
+    t.seen_meta=JSON.stringify(nextMeta);
+  }
+
+  updateChat(id);
+  renderWorkList();
+  updateBadges();
+
+  if(!mine.length&&!t)return;
+  markingReadIds.add(id);
+  try{
+    if(mine.length){
+      await Promise.all(mine.map(c=>db.from('work_comments').update({read_by:c.read_by}).eq('id',c.id)));
+    }
+    if(t){
+      /* Best-effort persist seen_meta on active_timers if column exists */
+      await db.from('active_timers').update({seen_meta:t.seen_meta}).eq('id',id);
+    }
+    if(!silent)toast('Marked as seen');
+  }catch(err){
+    console.warn(err);
+  }finally{
+    markingReadIds.delete(id);
+  }
+}
+
 function selectWorkProject(id){
   activeWorkId=id;
   waMobileOpen=true;
   renderWorkList();
   renderWorkMain();
+  autoMarkSeen(id,true);
 }
 function closeMobileChat(){
   waMobileOpen=false;
@@ -1166,6 +1291,7 @@ function updateChat(id){const t=timers.find(x=>x.id===id),box=$('msgs-'+id);if(!
   const near=box.scrollHeight-box.scrollTop-box.clientHeight<80;
   box.innerHTML=msgsHTML(t);if(near)box.scrollTop=box.scrollHeight;
   const metaEl=$('meta-'+id);if(metaEl)metaEl.textContent=meta(t);
+  const asEl=$('assigned-seen-'+id);if(asEl)asEl.innerHTML=getAssignedLastSeenHTML(t);
   const u=unread(id),b=$('ub-'+id);if(b){b.textContent=u;b.classList.toggle('hidden',!u)}
 }
 function refreshChats(){if(user){timers.forEach(t=>updateChat(t.id));renderWorkList()}}
@@ -1258,22 +1384,19 @@ async function postComment(e,id){e.preventDefault();if(!user)return;
   if(!msg&&!img)return toast('Write a message or paste/attach a photo first','bad');
   const {error}=await db.from('work_comments').insert([{timer_id:id,author_name:user.name,message:msg,image_url:img,read_by:JSON.stringify([user.name])}]);
   if(error)return toast(error.message,'bad');
+  recordLocalLastSeen(id,user.name,new Date().toISOString());
   drafts[id]='';
   if(ta){ta.value='';autoSizeTa(ta)}
   clearPendingImg(id);
   await fetchAll();$('in-'+id)?.focus();
 }
 async function deleteComment(id){if(!confirm('Delete this message?'))return;const {error}=await db.from('work_comments').delete().eq('id',id);if(error)return toast(error.message,'bad');fetchAll()}
-async function markAll(id){const mine=comments.filter(c=>c.timer_id===id&&!parse(c.read_by).includes(user.name));
-  if(!mine.length)return toast('Everything is already read');
-  await Promise.all(mine.map(c=>{const r=parse(c.read_by);r.push(user.name);return db.from('work_comments').update({read_by:JSON.stringify(r)}).eq('id',c.id)}));
-  toast('Marked as read');fetchAll(true).then(()=>fetchAll());
-}
 
 /* floating windows: global, draggable, resizable — spring pop entrance */
 function popOut(id){if(!user)return;if(fullId===id)fullId=null;
   if(!floats[id]){const n=Object.keys(floats).length;floats[id]={x:Math.max(12,innerWidth-408-n*24),y:Math.max(16,innerHeight-496-n*24),min:false}}
   renderWork();renderFloats();const el=document.querySelector(`.fwin[data-id="${id}"]`);if(el)front(el);
+  autoMarkSeen(id,true);
 }
 function dock(id){delete floats[id];saveFloats();renderFloats();renderWork()}
 function toggleMin(id){const f=floats[id],el=document.querySelector(`.fwin[data-id="${id}"]`);if(!f||!el)return;
@@ -1299,7 +1422,7 @@ function renderFloats(){const layer=$('float-layer');
   saveFloats();tick();
 }
 function dragInit(el,id){const h=el.querySelector('.chat-head');let sx,sy,ox,oy,on=false;
-  el.addEventListener('pointerdown',()=>front(el));
+  el.addEventListener('pointerdown',()=>{front(el);autoMarkSeen(id,true)});
   h.addEventListener('pointerdown',e=>{if(e.target.closest('button,input,textarea,label'))return;
     on=true;sx=e.clientX;sy=e.clientY;const r=el.getBoundingClientRect();ox=r.left;oy=r.top;h.setPointerCapture(e.pointerId);el.classList.add('dragging');
   });
@@ -1330,7 +1453,7 @@ function renderDashboard(){if(!user)return;
   const mg=canManage(),q=$('task-search').value.toLowerCase().trim(),ef=$('ed-filter').value,sf=$('st-filter').value;
   let acc=mg?tasks:tasks.filter(t=>!isMgmtTask(t)&&t.assignee.toLowerCase().includes(user.name.toLowerCase()));
   if(mg&&ef&&ef!=='ALL')acc=acc.filter(t=>t.assignee.toLowerCase().includes(ef.toLowerCase()));
-  if(sf!=='ALL')acc=acc.filter(t=>t.tk_status===sf);
+  if(sf!=='ALL')acc=acc.filter(t.tk_status===sf);
   const df=$('d-from').value,dt=$('d-to').value;
   if(df)acc=acc.filter(t=>tdate(t)>=df);
   if(dt)acc=acc.filter(t=>tdate(t)<=dt);
