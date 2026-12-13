@@ -249,6 +249,14 @@ html:not(.dark) .ed-av-lg{background:var(--accent-soft);color:var(--accent-deep)
 .avatar-preview-lg{width:56px;height:56px;border-radius:50%;background:var(--accent-deep);border:1.5px solid var(--accent-mid);color:var(--accent-soft);display:grid;place-items:center;font-weight:600;font-size:20px;flex:none;overflow:hidden}
 html:not(.dark) .avatar-preview-lg{background:var(--accent-soft);color:var(--accent-deep)}
 .avatar-preview-lg img{width:100%;height:100%;object-fit:cover;display:block}
+/* Y & N Management Fee Toggle Buttons */
+.yn-box{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;background:var(--bg);border:1px solid var(--line);border-radius:8px}
+.yn-grp{display:inline-flex;gap:4px;padding:3px;background:var(--panel2);border:1px solid var(--line);border-radius:7px}
+.yn-btn{min-width:36px;height:28px;padding:0 10px;border-radius:5px;font:600 12px 'JetBrains Mono',monospace;color:var(--text2);border:1px solid transparent;transition:all .15s}
+.yn-btn:hover{color:var(--text);background:var(--panel)}
+.yn-btn.on[data-val="Y"]{background:var(--accent-deep);border-color:var(--accent-mid);color:var(--accent-soft)}
+html:not(.dark) .yn-btn.on[data-val="Y"]{background:var(--accent-mid);border-color:var(--accent-deep);color:#FFFFFF}
+.yn-btn.on[data-val="N"]{background:var(--panel);border-color:var(--line2);color:var(--text)}
 /* chat */
 .chat{display:flex;flex-direction:column;overflow:hidden;margin-bottom:14px}
 .chat-head{padding:11px 14px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:center}
@@ -273,7 +281,7 @@ html:not(.dark) .m.me .bubble{background:var(--accent-soft);border-color:var(--a
 /* cashflow */
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;align-items:start}
 .toolbar{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;margin-bottom:12px}
-.seg-tabs{display:flex;gap:2px;padding:2px;background:var(--panel);border:1px solid var(--line);border-radius:8px}
+.seg-tabs{display:flex;gap:2px;padding:2px;background:var(--panel);border:1px solid var(--line);border-radius:8px;flex-wrap:wrap}
 .seg-tabs button{height:26px;padding:0 10px;border-radius:6px;font-size:12px;color:var(--text2);transition:background-color .2s,color .2s}
 .seg-tabs button.on{background:var(--panel2);color:var(--text);border:1px solid var(--line)}.seg-tabs .mono{color:var(--mute);margin-left:4px}
 .rate{display:flex;align-items:center;gap:8px;height:32px;padding:0 4px 0 10px;border:1px solid var(--line);border-radius:6px;background:var(--panel)}
@@ -454,8 +462,9 @@ footer.site-footer{padding:24px 16px 20px}.footer-grid{grid-template-columns:1fr
 <div class="toolbar">
 <div class="seg-tabs" id="task-tabs">
 <button data-t="uncomplete" class="on" onclick="setTab('uncomplete')">Open<span class="mono" id="c-uncomplete">0</span></button>
-<button data-t="completed" class="on" onclick="setTab('completed')">Completed<span class="mono" id="c-completed">0</span></button>
+<button data-t="completed" onclick="setTab('completed')">Completed<span class="mono" id="c-completed">0</span></button>
 <button data-t="all" onclick="setTab('all')">All<span class="mono" id="c-all">0</span></button>
+<button data-t="mgmt" class="hidden" id="tab-mgmt" onclick="setTab('mgmt')">Management Fee<span class="mono" id="c-mgmt">0</span></button>
 </div>
 <div class="row wrap">
 <select id="ed-filter" class="hidden" onchange="renderDashboard()" style="width:152px"></select>
@@ -475,7 +484,7 @@ footer.site-footer{padding:24px 16px 20px}.footer-grid{grid-template-columns:1fr
 <div class="bigsum" id="s-grand">৳0</div>
 <div class="pbar"><i id="s-bar" style="width:0"></i></div><p class="small mute" id="s-pct" style="margin-bottom:8px">0% paid</p>
 <div class="kv"><span>16% share</span><b id="s-16">$0.00</b></div>
-<div class="kv"><span>Tips</span><b id="s-tips">$0.00</b></div>
+<div class="kv"><span>Tips / Mgmt fee</span><b id="s-tips">$0.00</b></div>
 <div class="kv"><span class="chip bad">Due</span><b id="s-due">৳0</b></div>
 <div class="kv"><span class="chip ok">Paid</span><b id="s-paid">৳0</b></div>
 <div class="est hidden" id="est">
@@ -539,7 +548,7 @@ footer.site-footer{padding:24px 16px 20px}.footer-grid{grid-template-columns:1fr
   </div>
   <div class="footer-bottom">
     <span>© <span id="yr">2026</span> Tosrec Studios. All rights reserved.</span>
-    <span class="mono">v6.8 · <kbd>Ctrl</kbd> <kbd>K</kbd> quick actions</span>
+    <span class="mono">v6.9 · <kbd>Ctrl</kbd> <kbd>K</kbd> quick actions</span>
   </div>
 </div>
 </footer>
@@ -582,7 +591,21 @@ footer.site-footer{padding:24px 16px 20px}.footer-grid{grid-template-columns:1fr
 <div><label class="l">Project amount ($)</label><input type="number" step="any" id="task-amt" value="0" class="mono"></div>
 <div><label class="l">Tips ($)</label><input type="number" step="any" id="task-tips" value="0" class="mono"></div>
 </div>
-<p class="small mute">The editor’s 16% share is calculated from the project amount.</p>
+<p class="small mute" id="task-share-hint">The editor’s 16% share is calculated from the project amount.</p>
+
+<!-- Admin & Manager Only: Management Fee Y & N Toggle -->
+<div class="yn-box hidden" id="mgmt-fee-wrap">
+  <div style="min-width:0">
+    <div style="font-size:12.5px;font-weight:500">Management fee</div>
+    <div class="small mute">Add <span class="mono">$1.67</span> to Manager under same task</div>
+  </div>
+  <input type="hidden" id="task-mgmt-yn" value="N">
+  <div class="yn-grp" role="group" aria-label="Management fee">
+    <button type="button" class="yn-btn" data-val="Y" onclick="setMgmtYN('Y')">Y</button>
+    <button type="button" class="yn-btn on" data-val="N" onclick="setMgmtYN('N')">N</button>
+  </div>
+</div>
+
 <div id="pay-wrap" class="hidden"><label class="l">Paid by</label><select id="task-pay"><option>Bkash</option><option>Bank</option></select></div>
 <button class="btn primary"><svg class="i"><use href="#i-check"/></svg>Save entry</button>
 </form></div></div>
@@ -708,6 +731,15 @@ const DEFAULTS=[
   {id:'def-ed2',name:'MD Muntasir Rahman',password:'muntasir123',role:'editor',phone:'+880 1800-222222',email:'muntasir@tosrec.com',address:'Chattogram, Bangladesh',description:'Senior Editor · Motion Graphics & Sound Design',avatar_url:''},
   {id:'def-ed3',name:'md biplob',password:'biplob123',role:'editor',phone:'+880 1800-333333',email:'biplob@tosrec.com',address:'Sylhet, Bangladesh',description:'Video Editor · Color Grading & Short-Form Cuts',avatar_url:''}
 ];
+const MGMT_FEE_USD=1.67;
+const MGMT_TAG='[Management Fee]';
+const isMgmtTask=t=>String(t?.task_name||'').endsWith(MGMT_TAG);
+const baseTaskName=n=>String(n||'').replace(/\s*\[Management Fee\]$/,'').trim();
+const getManagerName=()=>{
+  const mgr=editors.find(e=>e.role==='manager');
+  return mgr?mgr.name:'manager';
+};
+
 const num=n=>Number(n).toLocaleString(undefined,{maximumFractionDigits:2});
 const parse=s=>{try{return JSON.parse(s)||[]}catch{return[]}};
 const ic=n=>`<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
@@ -831,7 +863,7 @@ function handleLogin(e){e.preventDefault();
   authUI();switchView('home',true);
   resetIdleTimer();
 }
-function logout(){clearTimeout(idleTimer);user=null;floats={};revealedPasses={};sessionStorage.removeItem('tosrec_user');sessionStorage.removeItem('tosrec_floats');authUI();switchView('home',true)}
+function logout(){clearTimeout(idleTimer);user=null;floats={};revealedPasses={};sessionStorage.removeItem('tosrec_user');sessionStorage.removeItem('tosrec_floats');if(tab==='mgmt')tab='uncomplete';authUI();switchView('home',true)}
 function authUI(){const li=!!user,adm=user?.role==='admin',mg=canManage();
   $('login-btn').classList.toggle('hidden',li);$('user-badge').classList.toggle('hidden',!li);
   document.querySelector('[data-view=work]').classList.toggle('hidden',!li);
@@ -839,6 +871,9 @@ function authUI(){const li=!!user,adm=user?.role==='admin',mg=canManage();
   document.querySelector('[data-view=editors]').classList.toggle('hidden',!li);
   $('foot-editors-btn').classList.toggle('hidden',!li);
   $('add-editor-btn').classList.toggle('hidden',!mg);
+  $('tab-mgmt').classList.toggle('hidden',!mg);
+  $('mgmt-fee-wrap').classList.toggle('hidden',!mg);
+  if(!mg&&tab==='mgmt')setTab('uncomplete');
   ['add-timer-btn','add-task-btn','ed-filter','th-act'].forEach(i=>$(i).classList.toggle('hidden',!mg));
   $('rate').disabled=!adm;$('est').classList.toggle('hidden',!adm);
   if(li){
@@ -945,7 +980,7 @@ async function saveTimer(e){e.preventDefault();
 }
 async function completeTimer(id){if(!confirm('Mark this project done? Matching cashflow entries will be marked completed too.'))return;
   const t=timers.find(x=>x.id===id);
-  if(t)for(const k of tasks.filter(k=>k.task_name.toLowerCase()===t.project_name.toLowerCase()))await db.from('cashflow_tasks').update({is_completed:true}).eq('id',k.id);
+  if(t)for(const k of tasks.filter(k=>baseTaskName(k.task_name).toLowerCase()===t.project_name.toLowerCase()))await db.from('cashflow_tasks').update({is_completed:true}).eq('id',k.id);
   await db.from('active_timers').delete().eq('id',id);delete floats[id];saveFloats();toast('Project marked done');fetchAll();
 }
 
@@ -1067,32 +1102,51 @@ const isoD=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
 const tdate=t=>t.task_date||(t.created_at?isoD(new Date(t.created_at)):'');
 const fmtD=s=>s?new Date(s+'T00:00:00').toLocaleDateString([],{day:'numeric',month:'short',year:'numeric'}):'—';
 const usd=n=>'$'+Number(n).toFixed(2),bdt=n=>'৳'+num(n);
-const TABN={uncomplete:'open',completed:'completed',all:'all'};
+const TABN={uncomplete:'open',completed:'completed',all:'all',mgmt:'management fee'};
 function clearDates(){$('d-from').value='';$('d-to').value='';renderDashboard()}
 function setTab(t){tab=t;document.querySelectorAll('#task-tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));renderDashboard()}
+function setMgmtYN(val){
+  $('task-mgmt-yn').value=val;
+  document.querySelectorAll('#mgmt-fee-wrap .yn-btn').forEach(b=>b.classList.toggle('on',b.dataset.val===val));
+}
 function renderDashboard(){if(!user)return;
   const mg=canManage(),q=$('task-search').value.toLowerCase().trim(),ef=$('ed-filter').value,sf=$('st-filter').value;
-  let acc=mg?tasks:tasks.filter(t=>t.assignee.toLowerCase().includes(user.name.toLowerCase()));
+  let acc=mg?tasks:tasks.filter(t=>!isMgmtTask(t)&&t.assignee.toLowerCase().includes(user.name.toLowerCase()));
   if(mg&&ef&&ef!=='ALL')acc=acc.filter(t=>t.assignee.toLowerCase().includes(ef.toLowerCase()));
   if(sf!=='ALL')acc=acc.filter(t=>t.tk_status===sf);
   const df=$('d-from').value,dt=$('d-to').value;
   if(df)acc=acc.filter(t=>tdate(t)>=df);
   if(dt)acc=acc.filter(t=>tdate(t)<=dt);
-  $('c-uncomplete').textContent=acc.filter(t=>!t.is_completed).length;
-  $('c-completed').textContent=acc.filter(t=>t.is_completed).length;$('c-all').textContent=acc.length;
-  const byTab=acc.filter(t=>tab==='all'||(tab==='completed')===!!t.is_completed);
+
+  const regularAcc=acc.filter(t=>!isMgmtTask(t));
+  const mgmtAcc=acc.filter(t=>isMgmtTask(t));
+
+  $('c-uncomplete').textContent=regularAcc.filter(t=>!t.is_completed).length;
+  $('c-completed').textContent=regularAcc.filter(t=>t.is_completed).length;
+  $('c-all').textContent=regularAcc.length;
+  $('c-mgmt').textContent=mgmtAcc.length;
+
+  let byTab;
+  if(tab==='mgmt'){
+    byTab=mg?mgmtAcc:[];
+  }else{
+    byTab=regularAcc.filter(t=>tab==='all'||(tab==='completed')===!!t.is_completed);
+  }
   const vis=byTab.filter(t=>!q||(t.task_name+' '+t.assignee+' '+tdate(t)+' '+fmtD(tdate(t))).toLowerCase().includes(q));
   window._vis=vis;
   $('tasks-empty').classList.toggle('hidden',vis.length>0);
   $('tbody').innerHTML=vis.map(t=>{const cls=t.tk_status==='Paid'?'ok':t.tk_status==='Partial'?'warn':t.tk_status==='Cancel'?'mute':'bad';
+    const mgmt=isMgmtTask(t);
     const s16=(Number(t.amount_bdt)||0)*.16,tip=Number(t.amount_usd)||0;
     const isCancel=t.tk_status==='Cancel';
+    const displayTitle=mgmt?`${esc(baseTaskName(t.task_name))} <span class="chip" style="margin-left:6px;font-size:10.5px;padding:1px 7px">Management Fee</span>`:esc(t.task_name);
+    const amtDisplay=mgmt?`${usd(tip)} <span class="mute">mgmt fee</span>`:`${usd(s16)}${tip>0?` <span class="mute">+ ${usd(tip)} tips</span>`:''}`;
     return `<tr><td><input type="checkbox" ${t.is_completed?'checked':''} onchange="toggleDone('${t.id}',this.checked)" aria-label="Completed"></td>
-      <td class="wr ${t.is_completed||isCancel?'done':''}" style="font-weight:500">${esc(t.task_name)}</td>
+      <td class="wr ${t.is_completed||isCancel?'done':''}" style="font-weight:500">${displayTitle}</td>
       <td class="wr"><div class="edc">${renderAvatar(t.assignee,'av')}<span>${esc(t.assignee)}</span></div></td>
       <td class="mono">${fmtD(tdate(t))}</td>
       <td><span class="chip ${cls}">${esc(t.tk_status)}</span></td>
-      <td class="mono ${isCancel?'mute':''}">${usd(s16)}${tip>0?` <span class="mute">+ ${usd(tip)} tips</span>`:''}</td>
+      <td class="mono ${isCancel?'mute':''}">${amtDisplay}</td>
       <td>${t.tk_status==='Paid'&&t.delivery_tag?`<span class="chip">${esc(t.delivery_tag)}</span>`:'<span class="mute">—</span>'}</td>
       ${mg?`<td><div class="row" style="gap:4px;justify-content:flex-end">${t.tk_status!=='Paid'&&!isCancel?ib('check','Mark as paid',`markPaid('${t.id}')`,'ok'):''}${ib('edit','Edit entry',`editTask('${t.id}')`)}${ib('trash','Delete entry',`deleteTask('${t.id}')`,'bad')}</div></td>`:''}</tr>`}).join('');
   summary(byTab);
@@ -1113,31 +1167,86 @@ function summary(list){let u16=0,tips=0,due=0,paid=0,raw=0;const per={};
   $('breakdown').innerHTML=n.length?n.map(k=>{const d=per[k],pp=d.tot?Math.round((d.tot-d.d)/d.tot*100):0;
     return `<div class="ed"><div class="row between"><div class="row" style="gap:7px;min-width:0">${renderAvatar(k,'av')}<span>${esc(k)}</span></div><b class="mono" style="font-weight:500">${bdt(d.tot)}</b></div>
     <div class="eb"><i style="width:${pp}%"></i></div>
-    <div class="row between small mute mono"><span>16% ${usd(d.s)} + tips ${usd(d.t)}</span><span>due ${bdt(d.d)}</span></div></div>`}).join(''):'<p class="small mute">Nothing to total in this view</p>';
+    <div class="row between small mute mono"><span>${tab==='mgmt'?`mgmt fee ${usd(d.t)}`:`16% ${usd(d.s)} + tips ${usd(d.t)}`}</span><span>due ${bdt(d.d)}</span></div></div>`}).join(''):'<p class="small mute">Nothing to total in this view</p>';
 }
 async function toggleDone(id,v){await db.from('cashflow_tasks').update({is_completed:v}).eq('id',id);fetchAll()}
 function payToggle(){$('pay-wrap').classList.toggle('hidden',$('task-status').value!=='Paid')}
 function openTaskModal(){$('task-title').textContent='New entry';['task-id','task-name','task-assignee'].forEach(i=>$(i).value='');
   $('task-date').value=isoD(new Date());
-  $('task-amt').value=0;$('task-tips').value=0;$('task-status').value='Due';$('task-pay').value='Bkash';payToggle();openModal('task-modal');
+  $('task-amt').value=0;$('task-tips').value=0;$('task-status').value='Due';$('task-pay').value='Bkash';
+  setMgmtYN('N');
+  $('mgmt-fee-wrap').classList.toggle('hidden',!canManage());
+  $('task-share-hint').textContent='The editor’s 16% share is calculated from the project amount.';
+  payToggle();openModal('task-modal');
 }
 function editTask(id){const t=tasks.find(x=>x.id===id);if(!t)return;openTaskModal();
-  $('task-title').textContent='Edit entry';$('task-id').value=t.id;$('task-name').value=t.task_name;$('task-date').value=tdate(t);$('task-assignee').value=t.assignee;
-  $('task-status').value=t.tk_status;$('task-amt').value=t.amount_bdt;$('task-tips').value=t.amount_usd;$('task-pay').value=t.delivery_tag||'Bkash';payToggle();
+  const mgmt=isMgmtTask(t);
+  $('task-title').textContent=mgmt?'Edit management fee':'Edit entry';
+  $('task-id').value=t.id;
+  $('task-name').value=baseTaskName(t.task_name);
+  $('task-date').value=tdate(t);
+  $('task-assignee').value=t.assignee;
+  $('task-status').value=t.tk_status;
+  $('task-amt').value=t.amount_bdt;
+  $('task-tips').value=t.amount_usd;
+  $('task-pay').value=t.delivery_tag||'Bkash';
+  if(mgmt){
+    $('mgmt-fee-wrap').classList.add('hidden');
+    $('task-share-hint').textContent='Management fee entry ($1.67) assigned to Manager.';
+  }else{
+    $('mgmt-fee-wrap').classList.toggle('hidden',!canManage());
+    const hasLinkedMgmt=tasks.some(x=>isMgmtTask(x)&&baseTaskName(x.task_name).toLowerCase()===baseTaskName(t.task_name).toLowerCase());
+    setMgmtYN(hasLinkedMgmt?'Y':'N');
+  }
+  payToggle();
 }
 function markPaid(id){editTask(id);$('task-status').value='Paid';payToggle()}
 async function saveTask(e){e.preventDefault();const id=$('task-id').value,st=$('task-status').value;
-  const row={task_name:$('task-name').value.trim(),task_date:$('task-date').value||null,assignee:$('task-assignee').value.trim(),tk_status:st,
+  const existing=id?tasks.find(x=>x.id===id):null;
+  const editingMgmt=existing&&isMgmtTask(existing);
+  const rawName=baseTaskName($('task-name').value);
+  const finalName=editingMgmt?`${rawName} ${MGMT_TAG}`:rawName;
+  const dt=$('task-date').value||null;
+  const row={task_name:finalName,task_date:dt,assignee:$('task-assignee').value.trim(),tk_status:st,
     amount_bdt:Number($('task-amt').value)||0,amount_usd:Number($('task-tips').value)||0,delivery_tag:st==='Paid'?$('task-pay').value:''};
   const r=id?await db.from('cashflow_tasks').update(row).eq('id',id):await db.from('cashflow_tasks').insert([row]);
   if(r.error)return toast(r.error.message,'bad');
-  closeModal('task-modal');toast('Entry saved');fetchAll();
+
+  /* Admin & Manager Only: Sync $1.67 Management Fee entry to Manager's account */
+  if(canManage()&&!editingMgmt){
+    const yn=$('task-mgmt-yn').value;
+    const prevBase=existing?baseTaskName(existing.task_name).toLowerCase():rawName.toLowerCase();
+    const linkedMgmt=tasks.find(x=>isMgmtTask(x)&&(baseTaskName(x.task_name).toLowerCase()===prevBase||baseTaskName(x.task_name).toLowerCase()===rawName.toLowerCase()));
+    const mgrName=getManagerName();
+    if(yn==='Y'){
+      const mgmtRow={
+        task_name:`${rawName} ${MGMT_TAG}`,
+        task_date:dt,
+        assignee:mgrName,
+        tk_status:st,
+        amount_bdt:0,
+        amount_usd:MGMT_FEE_USD,
+        delivery_tag:st==='Paid'?$('task-pay').value:''
+      };
+      if(linkedMgmt){
+        await db.from('cashflow_tasks').update(mgmtRow).eq('id',linkedMgmt.id);
+      }else{
+        await db.from('cashflow_tasks').insert([mgmtRow]);
+      }
+    }else if(yn==='N'&&linkedMgmt){
+      await db.from('cashflow_tasks').delete().eq('id',linkedMgmt.id);
+    }
+  }
+
+  closeModal('task-modal');
+  toast(canManage()&&!editingMgmt&&$('task-mgmt-yn').value==='Y'?'Entry saved + $1.67 Management Fee added':'Entry saved');
+  fetchAll();
 }
 async function deleteTask(id){if(!confirm('Delete this entry?'))return;await db.from('cashflow_tasks').delete().eq('id',id);toast('Entry deleted');fetchAll()}
 async function updateRate(){if(user?.role!=='admin')return toast('Only admin can change the rate','bad');
   rate=Number($('rate').value)||120;await db.from('app_settings').update({usd_rate:rate}).eq('id',1);renderDashboard();toast('Rate updated');
 }
-function exportCsv(){const rows=[['Task','Editor','Date','Status','Project $','16% $','Tips $','Paid by']];
+function exportCsv(){const rows=[['Task','Editor','Date','Status','Project $','16% $','Tips / Mgmt $','Paid by']];
   (window._vis||[]).forEach(t=>rows.push([t.task_name,t.assignee,tdate(t),t.tk_status,t.amount_bdt,((Number(t.amount_bdt)||0)*.16).toFixed(2),t.amount_usd,t.delivery_tag||'']));
   if(rows.length===1)return toast('Nothing to export in this view','bad');
   const csv=rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n');
@@ -1271,7 +1380,6 @@ async function saveEditor(e){e.preventDefault();if(!user)return;
   if(!name||!password)return;
 
   if(isDef){
-    /* Built-in fallback account: update locally & upsert into DB if available */
     const idx=DEFAULTS.findIndex(d=>d.id===id);
     if(idx>-1)Object.assign(DEFAULTS[idx],{name,password,phone,email,address,description,avatar_url});
   }else{
@@ -1283,7 +1391,6 @@ async function saveEditor(e){e.preventDefault();if(!user)return;
       :await db.from('editors').insert([fullPayload]);
 
     if(res.error){
-      /* Fallback if optional columns (avatar_url/phone/etc.) are not in Supabase schema yet */
       const corePayload={name,password};
       if(!id)corePayload.role='editor';
       res=id
@@ -1323,6 +1430,7 @@ async function removeEditor(id){if(!canManage())return;
 let cpSel=0,cpItems=[];
 function cpAll(){const a=[{t:'Go to Live timers',i:'clock',f:()=>switchView('home')}];
   if(user){a.push({t:'Go to Work details',i:'chat',f:()=>switchView('work')},{t:'Go to Cashflow',i:'wallet',f:()=>switchView('cash')},{t:'Go to Editors & profiles',i:'users',f:()=>switchView('editors')});
+    if(canManage())a.push({t:'View Management Fee ledger',i:'wallet',f:()=>{switchView('cash');setTab('mgmt')}});
     const myEd=editors.find(e=>e.name.trim().toLowerCase()===user.name.trim().toLowerCase());
     if(myEd)a.push({t:'Edit my profile & photo',i:'camera',f:()=>{switchView('editors');editEditorModal(myEd.id)}});
     if(canManage())a.push({t:'Add new editor',i:'plus',f:()=>{switchView('editors');openEditorModal()}});
