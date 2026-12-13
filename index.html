@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/dseg@0.46.0/css/dseg.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<style>
+<style id="main-styles">
 :root{
   --bg:#0D0D0D;
   --panel:#1D1D1D;
@@ -317,6 +317,14 @@ html:not(.dark) .m.me .bubble{background:var(--accent-soft);border-color:var(--a
 .fwin .msgs{flex:1;height:auto;min-height:0}.fwin .chat-head{cursor:grab;touch-action:none;user-select:none}.fwin.dragging{transition:none;opacity:.94}.fwin.dragging .chat-head{cursor:grabbing}
 .fwin .tc{display:none}.fwin.min{height:auto!important;min-height:0;resize:none}.fwin.min .msgs,.fwin.min .composer-wrap{display:none}.fwin.min .chat-head{border:0}
 
+/* PiP Document Window Body */
+body.pip-mode{margin:0!important;padding:0!important;overflow:hidden!important;height:100vh;width:100vw;display:flex;flex-direction:column;background:var(--bg);color:var(--text)}
+body.pip-mode .chat{flex:1;height:100vh;margin:0;border:0;border-radius:0}
+body.pip-mode .msgs{flex:1;height:auto;min-height:0}
+body.pip-mode .tc{display:none}
+.pip-live-badge{display:inline-flex;align-items:center;gap:5px;font:600 10px 'JetBrains Mono',monospace;padding:2px 7px;border-radius:999px;background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent);border:1px solid var(--accent-mid);text-transform:uppercase;letter-spacing:.04em}
+.pip-live-badge::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 6px var(--accent)}
+
 /* cashflow - horizontal slider preserved */
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;align-items:start}
 .toolbar{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;margin-bottom:12px}
@@ -407,7 +415,7 @@ footer.site-footer{padding:24px 16px 20px}.footer-grid{grid-template-columns:1fr
   </div>
 </div>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<svg id="svg-sprite" width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></symbol>
 <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
 <symbol id="i-popout" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></symbol>
@@ -488,7 +496,7 @@ footer.site-footer{padding:24px 16px 20px}.footer-grid{grid-template-columns:1fr
 <!-- WhatsApp PC Style Work Details Split View -->
 <section id="view-work" class="hidden">
 <div class="page-head" style="margin-bottom:14px">
-<div><h2>Work details</h2><p class="mute">Click any project on the left to open its chat and mark messages seen automatically.</p></div>
+<div><h2>Work details</h2><p class="mute">Click any project on the left to open its chat. Pop out any chat to keep it floating across all browser tabs.</p></div>
 </div>
 <div id="work-empty" class="card empty hidden">No projects yet. Add a project timer to open its chat.</div>
 <div class="wa-shell" id="wa-shell">
@@ -601,7 +609,7 @@ footer.site-footer{padding:24px 16px 20px}.footer-grid{grid-template-columns:1fr
   </div>
   <div class="footer-bottom">
     <span>© <span id="yr">2026</span> Tosrec Studios. All rights reserved.</span>
-    <span class="mono">v7.8 · <kbd>Ctrl</kbd> <kbd>K</kbd> quick actions</span>
+    <span class="mono">v8.0 · <kbd>Ctrl</kbd> <kbd>K</kbd> quick actions</span>
   </div>
 </div>
 </footer>
@@ -793,7 +801,7 @@ const parse=s=>{try{return JSON.parse(s)||[]}catch{return[]}};
 const ic=n=>`<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 const ib=(i,t,fn,c='')=>`<button type="button" class="ib sm ${c}" title="${t}" aria-label="${t}" onclick="${fn}">${ic(i)}</button>`;
 
-/* Parse read_by entries: only entries with "@ISO_TIMESTAMP" carry an explicit seen timestamp */
+/* Parse read_by entries */
 function parseReadEntries(raw){
   const arr=parse(raw);
   if(!Array.isArray(arr))return [];
@@ -813,6 +821,7 @@ let user=null;try{user=JSON.parse(sessionStorage.getItem('tosrec_user'))}catch{}
 let editors=[...DEFAULTS],timers=[],tasks=[],comments=[],tab='uncomplete',hf='all',rate=120,view='home',sig='',fullId=null,z=9000,activeWorkId=null,waMobileOpen=false;
 const drafts={},pendingImgs={},markingReadIds=new Set();
 let floats={},revealedPasses={};
+let pipWins={}; /* Active cross-tab Document PiP or popup windows keyed by project id */
 try{if(user)floats=JSON.parse(sessionStorage.getItem('tosrec_floats'))||{}}catch{}
 const saveFloats=()=>sessionStorage.setItem('tosrec_floats',JSON.stringify(floats));
 
@@ -872,8 +881,14 @@ function sendSupport(e){e.preventDefault();
   toast('Opening mail client for support@tosrec.com');
 }
 
-/* theme */
-function setTheme(t){$('root').classList.toggle('dark',t==='dark');localStorage.setItem('tosrec_theme',t)}
+/* theme - syncs across main page AND any open cross-tab PiP windows */
+function setTheme(t){
+  $('root').classList.toggle('dark',t==='dark');
+  localStorage.setItem('tosrec_theme',t);
+  Object.values(pipWins).forEach(pw=>{
+    try{if(pw&&!pw.closed)pw.document.documentElement.classList.toggle('dark',t==='dark')}catch{}
+  });
+}
 function toggleTheme(){setTheme($('root').classList.contains('dark')?'light':'dark')}
 setTheme(localStorage.getItem('tosrec_theme')||'dark');
 
@@ -893,6 +908,10 @@ async function fetchAll(silent){let changed=true;
   }catch(err){console.warn(err);if(!silent)toast('Could not load data. Showing defaults.','bad')}
   if(silent){if(!changed)return;
     if(view==='work'&&activeWorkId&&user)autoMarkSeen(activeWorkId);
+    Object.keys(pipWins).forEach(pid=>{
+      const pw=pipWins[pid];
+      if(pw&&!pw.closed&&pw.document.hasFocus())autoMarkSeen(pid);
+    });
     refreshChats();updateBadges();
     if(!['INPUT','SELECT','TEXTAREA'].includes(document.activeElement?.tagName)){
       suggestions();renderTimers();renderDashboard();renderEditorsPage();renderFloats();updateUserBadge();
@@ -929,7 +948,13 @@ function handleLogin(e){e.preventDefault();
   authUI();switchView('home',true);
   resetIdleTimer();
 }
-function logout(){clearTimeout(idleTimer);user=null;floats={};revealedPasses={};activeWorkId=null;waMobileOpen=false;sessionStorage.removeItem('tosrec_user');sessionStorage.removeItem('tosrec_floats');if(tab==='mgmt')tab='uncomplete';authUI();switchView('home',true)}
+function closeAllPipWins(){
+  Object.keys(pipWins).forEach(id=>{
+    try{if(pipWins[id]&&!pipWins[id].closed)pipWins[id].close()}catch{}
+  });
+  pipWins={};
+}
+function logout(){clearTimeout(idleTimer);closeAllPipWins();user=null;floats={};revealedPasses={};activeWorkId=null;waMobileOpen=false;sessionStorage.removeItem('tosrec_user');sessionStorage.removeItem('tosrec_floats');if(tab==='mgmt')tab='uncomplete';authUI();switchView('home',true)}
 function authUI(){const li=!!user,adm=user?.role==='admin',mg=canManage();
   $('login-btn').classList.toggle('hidden',li);$('user-badge').classList.toggle('hidden',!li);
   document.querySelector('[data-view=work]').classList.toggle('hidden',!li);
@@ -986,7 +1011,7 @@ function switchView(v,instant){
 function stateOf(d){const diff=new Date(d)-Date.now();return diff<=0?'over':diff<864e5?'soon':'ok'}
 function setHF(f){hf=f;document.querySelectorAll('#home-filter button').forEach(b=>b.classList.toggle('on',b.dataset.f===f));renderTimers()}
 function card(t,rev){const st=rev?'rev':stateOf(t.deadline);
-  const acts=(user?ib('popout','Open chat in a floating window',`popOut('${t.id}')`):'')
+  const acts=(user?ib('popout','Pop out floating chat (stays on top across all tabs)',`popOut('${t.id}')`):'')
     +(canManage()?ib('edit','Edit project',`editTimer('${t.id}')`)
       +(rev?ib('clock','Back to running',`setRev('${t.id}',false)`):ib('rev','Move to revision',`setRev('${t.id}',true)`))
       +ib('check','Mark done',`completeTimer('${t.id}')`,'ok'):'');
@@ -1050,12 +1075,16 @@ async function saveTimer(e){e.preventDefault();
 async function completeTimer(id){if(!confirm('Mark this project done? Matching cashflow entries will be marked completed too.'))return;
   const t=timers.find(x=>x.id===id);
   if(t)for(const k of tasks.filter(k=>baseTaskName(k.task_name).toLowerCase()===t.project_name.toLowerCase()))await db.from('cashflow_tasks').update({is_completed:true}).eq('id',k.id);
-  await db.from('active_timers').delete().eq('id',id);delete floats[id];saveFloats();toast('Project marked done');fetchAll();
+  await db.from('active_timers').delete().eq('id',id);
+  dock(id);
+  toast('Project marked done');fetchAll();
 }
 
-/* chat — auto-seen on project click + accurate assigned editor last seen time + sorted by latest activity */
+/* chat — auto-seen + cross-tab Always-on-Top PiP floating window */
 const me=()=>user.name.trim().toLowerCase();
 const unread=id=>comments.filter(c=>String(c.timer_id)===String(id)&&c.author_name.trim().toLowerCase()!==me()&&!parseReadEntries(c.read_by).some(r=>r.name.toLowerCase()===me())).length;
+const isPipOpen=id=>!!(pipWins[id]&&!pipWins[id].closed);
+const isFloated=id=>isPipOpen(id)||!!floats[id];
 
 function formatLastSeenTime(isoStr){
   if(!isoStr)return '';
@@ -1125,18 +1154,22 @@ function msgsHTML(t){const cs=comments.filter(c=>String(c.timer_id)===String(t.i
     ||'<div class="empty" style="margin:auto">No messages yet. Start the conversation below or paste a screenshot with Ctrl+V.</div>';
 }
 
-function chatInner(t,fl){const id=t.id,u=unread(id),f=floats[id],prevImg=pendingImgs[id]||'';
+function chatInner(t,fl,isPip=false){const id=t.id,u=unread(id),f=floats[id],prevImg=pendingImgs[id]||'';
   return `<div class="chat-head">
     <div class="row" style="gap:8px;min-width:0;flex:1;align-items:flex-start">
-      ${!fl?`<button type="button" class="ib sm wa-back" onclick="closeMobileChat()" title="Back to projects" aria-label="Back to projects" style="margin-top:2px">${ic('back')}</button>`:''}
+      ${!fl&&!isPip?`<button type="button" class="ib sm wa-back" onclick="closeMobileChat()" title="Back to projects" aria-label="Back to projects" style="margin-top:2px">${ic('back')}</button>`:''}
       <div class="ch-main" style="flex:1">
-        <div class="row"><h3 class="ch-title">${esc(t.project_name)}</h3><span class="badge ${u?'':'hidden'}" id="ub-${id}">${u}</span></div>
+        <div class="row"><h3 class="ch-title">${esc(t.project_name)}</h3>${isPip?'<span class="pip-live-badge" title="Stays on top across all tabs">Pinned</span>':''}<span class="badge ${u?'':'hidden'}" id="ub-${id}">${u}</span></div>
         <div id="assigned-seen-${id}">${getAssignedLastSeenHTML(t)}</div>
         <p class="small mute" id="meta-${id}" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px">${meta(t)}</p>
       </div>
     </div>
     <div class="row" style="gap:4px;flex:none"><div class="tc sm" ${t.revision_at?`data-since="${t.revision_at}"`:`data-deadline="${t.deadline}"`}></div>
-    ${fl?`<button type="button" class="ib sm minbtn" title="${f?.min?'Restore':'Minimize'}" aria-label="Minimize" onclick="toggleMin('${id}')">${ic(f?.min?'expand':'minus')}</button>`+ib('dock','Dock back into page',`dock('${id}')`):ib('popout','Pop out',`popOut('${id}')`)+ib(fullId===id?'shrink':'expand',fullId===id?'Exit full screen':'Full screen',`toggleFull('${id}')`)}
+    ${isPip
+      ? `<button type="button" class="btn" style="height:26px;padding:0 9px;font-size:11.5px" onclick="dock('${id}')" title="Dock back into main window">${ic('dock')}<span>Dock back</span></button>`
+      : (fl
+        ? `<button type="button" class="ib sm minbtn" title="${f?.min?'Restore':'Minimize'}" aria-label="Minimize" onclick="toggleMin('${id}')">${ic(f?.min?'expand':'minus')}</button>`+ib('dock','Dock back into page',`dock('${id}')`)
+        : ib('popout','Pop out floating chat (stays on top across all tabs)',`popOut('${id}')`)+ib(fullId===id?'shrink':'expand',fullId===id?'Exit full screen':'Full screen',`toggleFull('${id}')`))}
     </div></div>
     <div class="msgs" id="msgs-${id}">${msgsHTML(t)}</div>
     <div class="composer-wrap">
@@ -1157,6 +1190,16 @@ function chatInner(t,fl){const id=t.id,u=unread(id),f=floats[id],prevImg=pending
         <button type="submit" class="ib send" title="Send (Enter)" aria-label="Send">${ic('send')}</button>
       </form>
     </div>`;
+}
+
+/* Helper to query element in either main document OR open PiP document for project id */
+function getChatEl(id,elId){
+  const pw=pipWins[id];
+  if(pw&&!pw.closed){
+    const found=pw.document.getElementById(elId);
+    if(found)return found;
+  }
+  return document.getElementById(elId);
 }
 
 /* Automatically marks project chat seen for everyone & syncs exact seen timestamp to DB via read_by */
@@ -1289,11 +1332,11 @@ function renderWorkMain(){if(!user)return;
     return;
   }
   activeWorkId=t.id;
-  if(floats[t.id]){
-    main.innerHTML=`<div class="chat-ph"><div><h3 style="font-size:15px;margin-bottom:6px">${esc(t.project_name)}</h3><p class="small mute" style="margin-bottom:14px">This chat is currently popped out in a floating window.</p><button type="button" class="btn primary" onclick="dock('${t.id}')">${ic('dock')} Dock chat back here</button></div></div>`;
+  if(isFloated(t.id)){
+    main.innerHTML=`<div class="chat-ph"><div><h3 style="font-size:15px;margin-bottom:6px">${esc(t.project_name)}</h3><p class="small mute" style="margin-bottom:14px">This chat is currently popped out in an Always-on-Top floating window across browser tabs.</p><button type="button" class="btn primary" onclick="dock('${t.id}')">${ic('dock')} Dock chat back here</button></div></div>`;
     return;
   }
-  main.innerHTML=`<section class="card chat ${fullId===t.id?'full':''}" id="chat-${t.id}">${chatInner(t,false)}</section>`;
+  main.innerHTML=`<section class="card chat ${fullId===t.id?'full':''}" id="chat-${t.id}">${chatInner(t,false,false)}</section>`;
   const box=$('msgs-'+t.id);
   if(box){box.style.scrollBehavior='auto';box.scrollTop=box.scrollHeight;box.style.scrollBehavior=''}
   const ta=$('in-'+t.id);
@@ -1310,19 +1353,32 @@ function renderWork(){if(!user){if($('wa-list'))$('wa-list').innerHTML='';if($('
   renderWorkMain();
 }
 
-function updateChat(id){const t=timers.find(x=>String(x.id)===String(id)),box=$('msgs-'+id);if(!t||!box||!user)return;
-  const near=box.scrollHeight-box.scrollTop-box.clientHeight<80;
-  box.innerHTML=msgsHTML(t);if(near)box.scrollTop=box.scrollHeight;
-  const metaEl=$('meta-'+id);if(metaEl)metaEl.textContent=meta(t);
-  const asEl=$('assigned-seen-'+id);if(asEl)asEl.innerHTML=getAssignedLastSeenHTML(t);
-  const u=unread(id),b=$('ub-'+id);if(b){b.textContent=u;b.classList.toggle('hidden',!u)}
+function updateChat(id){
+  const t=timers.find(x=>String(x.id)===String(id));
+  if(!t||!user)return;
+
+  /* Update both main document and PiP window if open */
+  const targets=[document];
+  const pw=pipWins[id];
+  if(pw&&!pw.closed)targets.push(pw.document);
+
+  targets.forEach(doc=>{
+    const box=doc.getElementById('msgs-'+id);
+    if(!box)return;
+    const near=box.scrollHeight-box.scrollTop-box.clientHeight<90;
+    box.innerHTML=msgsHTML(t);
+    if(near)box.scrollTop=box.scrollHeight;
+    const metaEl=doc.getElementById('meta-'+id);if(metaEl)metaEl.textContent=meta(t);
+    const asEl=doc.getElementById('assigned-seen-'+id);if(asEl)asEl.innerHTML=getAssignedLastSeenHTML(t);
+    const u=unread(id),b=doc.getElementById('ub-'+id);if(b){b.textContent=u;b.classList.toggle('hidden',!u)}
+  });
 }
 function refreshChats(){if(user){timers.forEach(t=>updateChat(t.id));renderWorkList()}}
 function updateBadges(){if(!user){document.title='Tosrec Studios — Workspace';return}
   const n=timers.reduce((a,t)=>a+unread(t.id),0),b=$('badge-work');
   b.textContent=n;b.classList.toggle('hidden',!n);document.title=(n?`(${n}) `:'')+'Tosrec Studios — Workspace';
 }
-function toggleFull(id){fullId=fullId===id?null:id;renderWorkMain();if(fullId)delete floats[id]}
+function toggleFull(id){fullId=fullId===id?null:id;renderWorkMain();if(fullId)dock(id)}
 
 function autoSizeTa(el){
   el.style.height='auto';
@@ -1341,7 +1397,7 @@ function onChatKey(e,id){
 
 function setPendingImg(id,dataUrl,label='Screenshot pasted'){
   pendingImgs[id]=dataUrl;
-  const bar=$('prev-bar-'+id),img=$('prev-img-'+id),nm=$('prev-name-'+id);
+  const bar=getChatEl(id,'prev-bar-'+id),img=getChatEl(id,'prev-img-'+id),nm=getChatEl(id,'prev-name-'+id);
   if(bar&&img){
     img.src=dataUrl;
     if(nm)nm.textContent=label;
@@ -1350,8 +1406,8 @@ function setPendingImg(id,dataUrl,label='Screenshot pasted'){
 }
 function clearPendingImg(id){
   delete pendingImgs[id];
-  const f=$('file-'+id);if(f)f.value='';
-  const bar=$('prev-bar-'+id),img=$('prev-img-'+id);
+  const f=getChatEl(id,'file-'+id);if(f)f.value='';
+  const bar=getChatEl(id,'prev-bar-'+id),img=getChatEl(id,'prev-img-'+id);
   if(bar)bar.classList.add('hidden');
   if(img)img.src='';
 }
@@ -1395,10 +1451,10 @@ function showImg(src){$('lightbox-img').src=src;openModal('lightbox')}
 function compress(file,maxDim=1000,quality=.75){return new Promise(res=>{const r=new FileReader();r.onload=ev=>{const im=new Image();im.onload=()=>{const s=Math.min(1,maxDim/Math.max(im.width,im.height)),c=document.createElement('canvas');
   c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',quality))};im.src=ev.target.result};r.readAsDataURL(file)})}
 async function postComment(e,id){e.preventDefault();if(!user)return;
-  const ta=$('in-'+id);
+  const ta=getChatEl(id,'in-'+id);
   const rawMsg=ta?ta.value:'';
   const msg=rawMsg.trim()?rawMsg.replace(/^\n+|\n+$/g,''):'';
-  const f=$('file-'+id)?.files?.[0];
+  const f=getChatEl(id,'file-'+id)?.files?.[0];
   const img=pendingImgs[id]||(f?await compress(f):'');
   if(!msg&&!img)return toast('Write a message or paste/attach a photo first','bad');
   const nowIso=new Date().toISOString();
@@ -1422,17 +1478,161 @@ async function postComment(e,id){e.preventDefault();if(!user)return;
     return toast(error.message,'bad');
   }
   await fetchAll();
-  $('in-'+id)?.focus();
+  getChatEl(id,'in-'+id)?.focus();
 }
 async function deleteComment(id){if(!confirm('Delete this message?'))return;const {error}=await db.from('work_comments').delete().eq('id',id);if(error)return toast(error.message,'bad');fetchAll()}
 
-/* floating windows */
-function popOut(id){if(!user)return;if(fullId===id)fullId=null;
+/* Cross-Tab Always-on-Top Floating Chat (Document Picture-in-Picture + Smart Fallback) */
+function mountChatIntoExternalWin(win,t){
+  const doc=win.document;
+  const isDark=$('root').classList.contains('dark');
+  doc.documentElement.className=isDark?'dark':'';
+  doc.title=`${t.project_name} — Tosrec Floating Chat`;
+
+  /* Copy stylesheets & fonts from main page */
+  doc.head.innerHTML='';
+  document.querySelectorAll('link[rel="stylesheet"], style#main-styles').forEach(node=>{
+    doc.head.appendChild(node.cloneNode(true));
+  });
+
+  doc.body.className='pip-mode';
+  doc.body.innerHTML='';
+
+  /* Clone SVG icon definitions so all icons render crisply inside PiP window */
+  const sprite=$('svg-sprite');
+  if(sprite)doc.body.appendChild(sprite.cloneNode(true));
+
+  const section=doc.createElement('section');
+  section.className='card chat';
+  section.id='chat-'+t.id;
+  section.innerHTML=chatInner(t,false,true);
+  doc.body.appendChild(section);
+
+  /* Wire up all interactions inside the PiP document to call parent window handlers directly */
+  const form=doc.querySelector('form.composer');
+  if(form)form.onsubmit=ev=>postComment(ev,t.id);
+
+  const ta=doc.getElementById('in-'+t.id);
+  if(ta){
+    ta.oninput=()=>onDraftInput(t.id,ta);
+    ta.onkeydown=ev=>onChatKey(ev,t.id);
+    ta.onpaste=ev=>onChatPaste(ev,t.id);
+    autoSizeTa(ta);
+  }
+
+  const fileIn=doc.getElementById('file-'+t.id);
+  if(fileIn)fileIn.onchange=()=>fileChosen(t.id,fileIn);
+
+  const clearBtn=doc.querySelector('.img-prev-x');
+  if(clearBtn)clearBtn.onclick=()=>clearPendingImg(t.id);
+
+  const dockBtn=doc.querySelector('.chat-head .btn');
+  if(dockBtn)dockBtn.onclick=()=>dock(t.id);
+
+  /* Delegate delete & image zoom clicks inside PiP window */
+  doc.body.addEventListener('click',ev=>{
+    const delBtn=ev.target.closest('button[onclick^="deleteComment"]');
+    if(delBtn){
+      const m=delBtn.getAttribute('onclick').match(/deleteComment\('([^']+)'\)/);
+      if(m)deleteComment(m[1]);
+    }
+    const imgEl=ev.target.closest('.bubble img');
+    if(imgEl){
+      win.open(imgEl.src,'_blank');
+    }
+  });
+
+  win.addEventListener('focus',()=>autoMarkSeen(t.id));
+
+  const box=doc.getElementById('msgs-'+t.id);
+  if(box){box.style.scrollBehavior='auto';box.scrollTop=box.scrollHeight;box.style.scrollBehavior=''}
+}
+
+async function popOut(id){
+  if(!user)return;
+  if(fullId===id)fullId=null;
+  const t=timers.find(x=>String(x.id)===String(id));
+  if(!t)return;
+
+  /* If already open in a cross-tab PiP/popup window, just focus it */
+  if(isPipOpen(id)){
+    pipWins[id].focus();
+    autoMarkSeen(id);
+    return;
+  }
+
+  /* 1. Try Document Picture-in-Picture API (Always-on-Top across all browser tabs & apps, never closes on outside click) */
+  if('documentPictureInPicture' in window){
+    try{
+      const pipWin=await window.documentPictureInPicture.requestWindow({
+        width:410,
+        height:520,
+        disallowReturnToOpener:false
+      });
+      pipWins[id]=pipWin;
+      delete floats[id];
+      saveFloats();
+      mountChatIntoExternalWin(pipWin,t);
+      pipWin.addEventListener('pagehide',()=>{
+        delete pipWins[id];
+        renderWork();
+        renderFloats();
+      });
+      renderWork();
+      renderFloats();
+      autoMarkSeen(id);
+      toast('Chat pinned on top — stays visible across all tabs until you Dock back');
+      return;
+    }catch(err){
+      console.warn('Document PiP unavailable, falling back to popup/in-page float:',err);
+    }
+  }
+
+  /* 2. Fallback: Detached Popup Window (persists when switching browser tabs) */
+  try{
+    const left=Math.max(20,window.screenX+window.outerWidth-440);
+    const top=Math.max(40,window.screenY+window.outerHeight-560);
+    const popWin=window.open('','tosrec_chat_'+id,`popup=yes,width=410,height=520,left=${left},top=${top},resizable=yes,scrollbars=no`);
+    if(popWin){
+      pipWins[id]=popWin;
+      delete floats[id];
+      saveFloats();
+      mountChatIntoExternalWin(popWin,t);
+      const pollClosed=setInterval(()=>{
+        if(popWin.closed){
+          clearInterval(pollClosed);
+          delete pipWins[id];
+          renderWork();
+          renderFloats();
+        }
+      },500);
+      renderWork();
+      renderFloats();
+      autoMarkSeen(id);
+      toast('Floating chat window opened — click Dock back to return');
+      return;
+    }
+  }catch(err){
+    console.warn('Popup blocked, using in-page float:',err);
+  }
+
+  /* 3. In-page persistent floating window fallback */
   if(!floats[id]){const n=Object.keys(floats).length;floats[id]={x:Math.max(12,innerWidth-408-n*24),y:Math.max(16,innerHeight-496-n*24),min:false}}
   renderWork();renderFloats();const el=document.querySelector(`.fwin[data-id="${id}"]`);if(el)front(el);
   autoMarkSeen(id);
 }
-function dock(id){delete floats[id];saveFloats();renderFloats();renderWork()}
+
+function dock(id){
+  if(pipWins[id]){
+    const pw=pipWins[id];
+    delete pipWins[id];
+    try{if(!pw.closed)pw.close()}catch{}
+  }
+  delete floats[id];
+  saveFloats();
+  renderFloats();
+  renderWork();
+}
 function toggleMin(id){const f=floats[id],el=document.querySelector(`.fwin[data-id="${id}"]`);if(!f||!el)return;
   f.min=!f.min;el.classList.toggle('min',f.min);
   const b=el.querySelector('.minbtn');b.innerHTML=ic(f.min?'expand':'minus');b.title=f.min?'Restore':'Minimize';saveFloats();
@@ -1442,12 +1642,14 @@ function clampPos(el){const r=el.getBoundingClientRect();
   el.style.left=Math.max(8,Math.min(innerWidth-r.width-8,r.left))+'px';el.style.top=Math.max(8,Math.min(innerHeight-Math.min(r.height,80)-8,r.top))+'px';
 }
 function renderFloats(){const layer=$('float-layer');
-  [...layer.children].forEach(el=>{if(!user||!floats[el.dataset.id]||!timers.find(t=>String(t.id)===String(el.dataset.id)))el.remove()});
+  [...layer.children].forEach(el=>{if(!user||!floats[el.dataset.id]||isPipOpen(el.dataset.id)||!timers.find(t=>String(t.id)===String(el.dataset.id)))el.remove()});
   if(!user)return;
-  for(const id of Object.keys(floats)){const t=timers.find(x=>String(x.id)===String(id));if(!t){delete floats[id];continue}
+  for(const id of Object.keys(floats)){
+    if(isPipOpen(id))continue;
+    const t=timers.find(x=>String(x.id)===String(id));if(!t){delete floats[id];continue}
     if(layer.querySelector(`[data-id="${id}"]`))continue;
     const f=floats[id],el=document.createElement('section');
-    el.className='card chat fwin'+(f.min?' min':'');el.dataset.id=id;el.innerHTML=chatInner(t,true);
+    el.className='card chat fwin'+(f.min?' min':'');el.dataset.id=id;el.innerHTML=chatInner(t,true,false);
     el.style.left=f.x+'px';el.style.top=f.y+'px';layer.appendChild(el);clampPos(el);front(el);
     const box=el.querySelector('.msgs');box.scrollTop=box.scrollHeight;
     dragInit(el,id);
@@ -1469,6 +1671,7 @@ function dragInit(el,id){const h=el.querySelector('.chat-head');let sx,sy,ox,oy,
   h.addEventListener('pointerup',end);h.addEventListener('pointercancel',end);
 }
 addEventListener('resize',()=>document.querySelectorAll('.fwin').forEach(clampPos));
+window.addEventListener('beforeunload',closeAllPipWins);
 
 /* cashflow */
 const p2=n=>String(n).padStart(2,'0');
@@ -1806,7 +2009,7 @@ function cpAll(){const a=[{t:'Go to Live timers',i:'clock',f:()=>switchView('hom
     const myEd=editors.find(e=>e.name.trim().toLowerCase()===user.name.trim().toLowerCase());
     if(myEd)a.push({t:'Edit my profile & photo',i:'camera',f:()=>{switchView('editors');editEditorModal(myEd.id)}});
     if(canManage())a.push({t:'Add new editor',i:'plus',f:()=>{switchView('editors');openEditorModal()}});
-    timers.forEach(t=>a.push({t:'Pop out chat: '+t.project_name,i:'popout',f:()=>popOut(t.id)}));
+    timers.forEach(t=>a.push({t:'Pop out floating chat: '+t.project_name,i:'popout',f:()=>popOut(t.id)}));
     if(canManage())a.push({t:'Add project',i:'plus',f:openTimerModal},{t:'New cashflow entry',i:'plus',f:()=>{switchView('cash');openTaskModal()}});
     a.push({t:'Export cashflow CSV',i:'download',f:()=>{switchView('cash');setTimeout(exportCsv,300)}},{t:'Log out',i:'logout',f:logout});
   }else a.push({t:'Log in',i:'login',f:()=>openModal('login-modal')});
