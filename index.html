@@ -51,11 +51,11 @@ html:not(.dark){
   --bad:#DC2626;
   --shadow:0 10px 28px rgba(13,13,13,.08)
 }
-*{box-sizing:border-box;margin:0;padding:0}
-html{color-scheme:dark;scrollbar-width:none;-ms-overflow-style:none}
-html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
+*{box-sizing:border-box;margin:0;padding:0;scrollbar-width:none;-ms-overflow-style:none}
+*::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+html{color-scheme:dark;overflow-y:scroll}
 html:not(.dark){color-scheme:light}
-body{font:13.5px/1.5 'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:grid;grid-template-columns:236px minmax(0,1fr);-webkit-font-smoothing:antialiased;transition:background .3s,color .3s;overflow-x:hidden;letter-spacing:-.006em;scrollbar-width:none;-ms-overflow-style:none}
+body{font:13.5px/1.5 'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:grid;grid-template-columns:236px minmax(0,1fr);-webkit-font-smoothing:antialiased;transition:background .3s,color .3s;overflow-x:hidden;letter-spacing:-.006em}
 h1,h2,h3{font-weight:500;letter-spacing:-.02em}
 .mono,kbd{font-family:'JetBrains Mono',monospace;font-variant-numeric:tabular-nums}
 .hidden{display:none!important}.mute{color:var(--mute)}.small{font-size:12px}.row{display:flex;align-items:center;gap:8px}.between{justify-content:space-between}.wrap{flex-wrap:wrap}
@@ -63,7 +63,7 @@ button{font:inherit;cursor:pointer;color:inherit;border:0;background:none}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none;pointer-events:none}
 
-/* Splash Intro (Initial Load & 2-Second Login Welcome) */
+/* Splash Intro */
 #intro-splash{
   position:fixed;
   inset:0;
@@ -143,7 +143,6 @@ html:not(.dark) .btn.primary:hover{background:var(--accent-deep)}
 .ib:hover{background:var(--panel2);border-color:var(--line);color:var(--text)}.ib:active{transform:scale(.92)}
 .ib.ok:hover{color:var(--ok)}.ib.bad:hover{color:var(--bad)}.ib.sm{width:26px;height:26px}
 .ib.send{background:var(--accent-deep);border-color:var(--accent-mid);color:var(--accent-soft)}.ib.send:hover{background:var(--accent-mid);color:#FFFFFF}
-/* theme icon rotation */
 .theme .ic-wrap{position:relative;width:16px;height:16px;display:inline-grid;place-items:center}
 .theme .i{position:absolute;transition:transform .5s var(--ease),opacity .3s}
 .dark .theme .i-sun{opacity:0;transform:rotate(-100deg) scale(.4)}.dark .theme .i-moon{opacity:1;transform:rotate(0) scale(1)}
@@ -160,7 +159,8 @@ html:not(.dark) .chip{background:var(--accent-soft);color:var(--accent-deep);bor
 .chip.bad{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad);border-color:color-mix(in srgb,var(--bad) 35%,transparent)}
 .chip.mute{background:color-mix(in srgb,var(--mute) 14%,transparent);color:var(--text2);border-color:var(--line2)}
 .badge{min-width:18px;height:18px;padding:0 6px;border-radius:9px;background:var(--accent-deep);color:var(--accent-soft);border:1px solid var(--accent-mid);font:500 10.5px/16px 'JetBrains Mono',monospace;text-align:center}
-/* sidebar + sliding active indicator */
+
+/* sidebar */
 .side-nav{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:20px;padding:14px 10px;border-right:1px solid var(--line);background:var(--bg);transition:background .3s,border-color .3s}
 .brand{display:flex;align-items:center;gap:9px;padding:4px 8px;font-weight:500;font-size:14px;cursor:pointer}
 .brand img,.brand-svg{width:26px;height:26px;border-radius:6px;object-fit:cover;border:1px solid var(--line);flex:none}
@@ -178,7 +178,8 @@ main{flex:1;width:100%;max-width:1440px;padding:28px 32px}
 .page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
 .page-head h1,.page-head h2{font-size:22px;font-weight:500;letter-spacing:-.02em}
 .page-head p{margin-top:3px;font-size:13px}
-/* home & 7-Segment LCD Digital Timer Font */
+
+/* timers */
 .stats{display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:20px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
 .stat{padding:14px 18px;border-right:1px solid var(--line)}.stat:last-child{border:0}
 .stat span{font-size:12px;color:var(--text2)}
@@ -206,17 +207,8 @@ main{flex:1;width:100%;max-width:1440px;padding:28px 32px}
   width:max-content;
   max-width:100%
 }
-.tcv u{
-  text-decoration:none;
-  color:var(--mute);
-  margin:0 3px;
-  font-style:normal
-}
-.tcv .sec-part{
-  font-size:.76em;
-  margin-left:3px;
-  opacity:.92
-}
+.tcv u{text-decoration:none;color:var(--mute);margin:0 3px;font-style:normal}
+.tcv .sec-part{font-size:.76em;margin-left:3px;opacity:.92}
 .tc[data-state=soon] .tcv{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 40%,var(--line))}
 .tc[data-state=over] .tcv{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 40%,var(--line))}
 .tc[data-state=rev] .tcv{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
@@ -225,16 +217,10 @@ main{flex:1;width:100%;max-width:1440px;padding:28px 32px}
 .strip b{position:absolute;top:-4px;width:2px;height:12px;border-radius:1px;background:var(--accent);transform:translateX(-1px);transition:left .6s var(--ease)}
 .tclab{display:flex;justify-content:space-between;font:11.5px 'JetBrains Mono',monospace;color:var(--mute)}
 .tc.sm{flex-direction:row}
-.tc.sm .tcv{
-  font-family:'DSEG7-Classic','JetBrains Mono',monospace;
-  font-size:12px;
-  padding:3px 7px;
-  border-radius:5px;
-  color:var(--text2);
-  background:var(--panel2)
-}
+.tc.sm .tcv{font-family:'DSEG7-Classic','JetBrains Mono',monospace;font-size:12px;padding:3px 7px;border-radius:5px;color:var(--text2);background:var(--panel2)}
 .sec-h{margin:28px 0 14px;display:flex;align-items:baseline;gap:8px}.sec-h h2{font-size:16px}
-/* editors directory page & profile avatars */
+
+/* editors directory */
 .ed-card{padding:18px;display:flex;flex-direction:column;gap:12px}
 .ed-card:hover{border-color:var(--line2)}
 .ed-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
@@ -251,7 +237,8 @@ html:not(.dark) .ed-av-lg{background:var(--accent-soft);color:var(--accent-deep)
 .avatar-preview-lg{width:56px;height:56px;border-radius:50%;background:var(--accent-deep);border:1.5px solid var(--accent-mid);color:var(--accent-soft);display:grid;place-items:center;font-weight:600;font-size:20px;flex:none;overflow:hidden}
 html:not(.dark) .avatar-preview-lg{background:var(--accent-soft);color:var(--accent-deep)}
 .avatar-preview-lg img{width:100%;height:100%;object-fit:cover;display:block}
-/* Y & N Management Fee Toggle Buttons */
+
+/* Management fee toggle */
 .yn-box{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;background:var(--bg);border:1px solid var(--line);border-radius:8px}
 .yn-grp{display:inline-flex;gap:4px;padding:3px;background:var(--panel2);border:1px solid var(--line);border-radius:7px}
 .yn-btn{min-width:36px;height:28px;padding:0 10px;border-radius:5px;font:600 12px 'JetBrains Mono',monospace;color:var(--text2);border:1px solid transparent;transition:all .15s}
@@ -265,7 +252,8 @@ html:not(.dark) .yn-btn.on[data-val="Y"]{background:var(--accent-mid);border-col
 .wa-side{display:flex;flex-direction:column;border-right:1px solid var(--line);background:var(--panel);min-width:0;overflow:hidden}
 .wa-side-head{padding:12px;border-bottom:1px solid var(--line);display:grid;gap:8px;background:var(--panel)}
 .wa-list{flex:1;overflow-y:auto;display:flex;flex-direction:column}
-.wa-item{display:flex;align-items:center;gap:11px;padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;width:100%;transition:background-color .15s;position:relative}
+.wa-item{display:flex;align-items:center;gap:11px;padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;width:100%;transition:background-color .15s;position:relative;cursor:pointer}
+.wa-item *{pointer-events:none}
 .wa-item:last-child{border-bottom:0}
 .wa-item:hover{background:color-mix(in srgb,var(--panel2) 70%,transparent)}
 .wa-item.on{background:var(--panel2)}
@@ -287,11 +275,11 @@ html:not(.dark) .wa-proj-av{background:var(--accent-soft);color:var(--accent-dee
 .wa-main .msgs{flex:1;height:auto;min-height:0}
 .wa-empty-pane{flex:1;display:grid;place-items:center;padding:32px;text-align:center;color:var(--mute)}
 .wa-back{display:none}
-.assigned-seen-line{font-size:11.5px;color:var(--text2);display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:2px}
-.assigned-seen-line .ls-pill{display:inline-flex;align-items:center;gap:4px;padding:1px 7px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);font:11px 'JetBrains Mono',monospace;color:var(--accent)}
-.assigned-seen-line .ls-pill.unseen{color:var(--mute)}
+.assigned-seen-line{font-size:11.5px;color:var(--text2);display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:3px}
+.assigned-seen-line .ls-pill{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--accent) 14%,var(--panel2));border:1px solid var(--accent-mid);font:500 11px 'JetBrains Mono',monospace;color:var(--accent)}
+.assigned-seen-line .ls-pill.unseen{background:var(--panel2);border-color:var(--line);color:var(--mute);font-weight:400}
 
-/* chat & multi-line auto-expanding composer + image preview bar */
+/* chat */
 .chat{display:flex;flex-direction:column;overflow:hidden;margin-bottom:14px}
 .chat-head{padding:11px 14px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:center;background:var(--panel)}
 .ch-title{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ch-main{min-width:0}
@@ -318,6 +306,7 @@ html:not(.dark) .m.me .bubble{background:var(--accent-soft);border-color:var(--a
 .fwin{position:fixed;pointer-events:auto;width:392px;height:480px;min-width:300px;min-height:232px;max-width:calc(100vw - 16px);max-height:calc(100vh - 16px);resize:both;overflow:hidden;margin:0;box-shadow:var(--shadow);border-color:var(--line2)}
 .fwin .msgs{flex:1;height:auto;min-height:0}.fwin .chat-head{cursor:grab;touch-action:none;user-select:none}.fwin.dragging{transition:none;opacity:.94}.fwin.dragging .chat-head{cursor:grabbing}
 .fwin .tc{display:none}.fwin.min{height:auto!important;min-height:0;resize:none}.fwin.min .msgs,.fwin.min .composer-wrap{display:none}.fwin.min .chat-head{border:0}
+
 /* cashflow */
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;align-items:start}
 .toolbar{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;margin-bottom:12px}
@@ -342,6 +331,7 @@ input[type=checkbox]{width:15px;height:15px;accent-color:var(--accent);padding:0
 .est{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
 .ed{display:grid;gap:4px}.eb{height:4px;border-radius:2px;background:var(--panel2);overflow:hidden}.eb i{display:block;height:100%;background:var(--accent);transition:width .6s var(--ease)}
 .empty{padding:36px;text-align:center;color:var(--mute);font-size:13px}
+
 /* modal, palette, toast */
 .modal{position:fixed;inset:0;z-index:9800;background:rgba(13,13,13,.68);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px;animation:fade .2s}
 .sheet{width:100%;max-width:440px;padding:22px;display:grid;gap:14px;max-height:92vh;overflow-y:auto;box-shadow:var(--shadow);animation:pop .32s var(--spring)}
@@ -362,7 +352,8 @@ kbd{font-size:10.5px;padding:1px 5px;border:1px solid var(--line2);border-radius
 #toasts{position:fixed;bottom:16px;right:16px;z-index:10000;display:grid;gap:8px}
 .toast{display:flex;gap:8px;align-items:center;min-height:38px;padding:8px 14px;border-radius:8px;font-size:12.5px;background:var(--panel);border:1px solid var(--line2);box-shadow:var(--shadow);animation:slide .35s var(--spring)}.toast .i{color:var(--ok)}.toast.bad .i{color:var(--bad)}
 @keyframes fade{from{opacity:0}}@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.96)}}@keyframes slide{from{opacity:0;transform:translateX(30px)}}
-/* Proper Multi-Column Footer */
+
+/* Footer */
 footer.site-footer{border-top:1px solid var(--line);background:var(--panel);padding:36px 32px 24px;margin-top:48px}
 .footer-wrap{max-width:1440px;margin:0 auto;display:grid;gap:28px}
 .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.2fr;gap:28px}
@@ -377,6 +368,7 @@ footer.site-footer{border-top:1px solid var(--line);background:var(--panel);padd
 .footer-bottom{border-top:1px solid var(--line);padding-top:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mute)}
 .status-dot{display:inline-flex;align-items:center;gap:6px;color:var(--text2);font-size:12px}
 .status-dot::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 20%,transparent)}
+
 @media(max-width:900px){body{grid-template-columns:1fr}
 .side-nav{height:auto;z-index:40;flex-direction:row;align-items:center;gap:8px;padding:8px 16px;border-right:0;border-bottom:1px solid var(--line);background:var(--bg)}
 .brand span,.tab span.t,.tab kbd,.nav-sec{display:none}.tabs{grid-auto-flow:column}
@@ -393,7 +385,6 @@ footer.site-footer{padding:24px 16px 20px}.footer-grid{grid-template-columns:1fr
 </head>
 <body>
 
-<!-- Splash Intro Overlay (Initial Page Load + 2-Second Login Welcome) -->
 <div id="intro-splash" aria-hidden="true">
   <div class="intro-inner" id="intro-inner">
     <svg class="intro-logo" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tosrec Studios Logo">
@@ -405,7 +396,6 @@ footer.site-footer{padding:24px 16px 20px}.footer-grid{grid-template-columns:1fr
   </div>
 </div>
 
-<!-- Supabase-style crisp outline icons -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></symbol>
 <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
@@ -552,7 +542,6 @@ footer.site-footer{padding:24px 16px 20px}.footer-grid{grid-template-columns:1fr
 </div>
 </section>
 
-<!-- Editors Directory & Profile Page (All Logged-in Users) -->
 <section id="view-editors" class="hidden">
 <div class="page-head">
 <div><h2>Editors &amp; Team</h2><p class="mute" id="editors-sub">View team profiles and customize your own profile picture &amp; details</p></div>
@@ -571,7 +560,6 @@ footer.site-footer{padding:24px 16px 20px}.footer-grid{grid-template-columns:1fr
 </section>
 </main>
 
-<!-- Proper Multi-Column Footer -->
 <footer class="site-footer">
 <div class="footer-wrap">
   <div class="footer-grid">
@@ -602,7 +590,7 @@ footer.site-footer{padding:24px 16px 20px}.footer-grid{grid-template-columns:1fr
   </div>
   <div class="footer-bottom">
     <span>© <span id="yr">2026</span> Tosrec Studios. All rights reserved.</span>
-    <span class="mono">v7.1 · <kbd>Ctrl</kbd> <kbd>K</kbd> quick actions</span>
+    <span class="mono">v7.2 · <kbd>Ctrl</kbd> <kbd>K</kbd> quick actions</span>
   </div>
 </div>
 </footer>
@@ -647,7 +635,6 @@ footer.site-footer{padding:24px 16px 20px}.footer-grid{grid-template-columns:1fr
 </div>
 <p class="small mute" id="task-share-hint">The editor’s 16% share is calculated from the project amount.</p>
 
-<!-- Admin & Manager Only: Management Fee Y & N Toggle -->
 <div class="yn-box hidden" id="mgmt-fee-wrap">
   <div style="min-width:0">
     <div style="font-size:12.5px;font-weight:500">Management fee</div>
@@ -664,7 +651,6 @@ footer.site-footer{padding:24px 16px 20px}.footer-grid{grid-template-columns:1fr
 <button class="btn primary"><svg class="i"><use href="#i-check"/></svg>Save entry</button>
 </form></div></div>
 
-<!-- Add / Edit Editor Profile Modal -->
 <div class="modal hidden" id="editor-modal" onclick="if(event.target===this)closeModal('editor-modal')"><div class="card sheet wide">
 <div class="row between"><h3 id="ed-modal-title">Edit profile</h3><button class="ib" onclick="closeModal('editor-modal')" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
 <form onsubmit="saveEditor(event)">
@@ -698,7 +684,6 @@ footer.site-footer{padding:24px 16px 20px}.footer-grid{grid-template-columns:1fr
 </form>
 </div></div>
 
-<!-- Company Policy Modal -->
 <div class="modal hidden" id="policy-modal" onclick="if(event.target===this)closeModal('policy-modal')"><div class="card sheet wide">
 <div class="row between"><div class="row"><svg class="i" style="color:var(--accent)"><use href="#i-shield"/></svg><h3>Company Policy</h3></div><button class="ib" onclick="closeModal('policy-modal')" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
 <div class="doc-body">
@@ -710,7 +695,6 @@ footer.site-footer{padding:24px 16px 20px}.footer-grid{grid-template-columns:1fr
 <div class="row between" style="border-top:1px solid var(--line);padding-top:12px"><span class="small mute">Effective: 2026 · Tosrec Studios</span><button class="btn primary" onclick="closeModal('policy-modal')">Acknowledge</button></div>
 </div></div>
 
-<!-- Terms of Service Modal -->
 <div class="modal hidden" id="terms-modal" onclick="if(event.target===this)closeModal('terms-modal')"><div class="card sheet wide">
 <div class="row between"><div class="row"><svg class="i" style="color:var(--accent)"><use href="#i-file"/></svg><h3>Terms of Service</h3></div><button class="ib" onclick="closeModal('terms-modal')" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
 <div class="doc-body">
@@ -722,7 +706,6 @@ footer.site-footer{padding:24px 16px 20px}.footer-grid{grid-template-columns:1fr
 <div class="row between" style="border-top:1px solid var(--line);padding-top:12px"><span class="small mute">Last updated: December 2026</span><button class="btn primary" onclick="closeModal('terms-modal')">Close</button></div>
 </div></div>
 
-<!-- Support Modal -->
 <div class="modal hidden" id="support-modal" onclick="if(event.target===this)closeModal('support-modal')"><div class="card sheet">
 <div class="row between"><div class="row"><svg class="i" style="color:var(--accent)"><use href="#i-help"/></svg><h3>Workspace Support</h3></div><button class="ib" onclick="closeModal('support-modal')" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
 <div class="doc-body">
@@ -748,7 +731,7 @@ footer.site-footer{padding:24px 16px 20px}.footer-grid{grid-template-columns:1fr
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-/* Reusable Splash Intro Controller (Initial Load + 2-Second Login Welcome) */
+/* Splash Intro */
 let splashTimer=null,splashHideTimer=null;
 function playSplash(welcomeName='',duration=950){
   const sp=$('intro-splash'),inner=$('intro-inner'),wel=$('intro-welcome'),bar=$('intro-progress');
@@ -799,6 +782,20 @@ const parse=s=>{try{return JSON.parse(s)||[]}catch{return[]}};
 const ic=n=>`<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 const ib=(i,t,fn,c='')=>`<button type="button" class="ib sm ${c}" title="${t}" aria-label="${t}" onclick="${fn}">${ic(i)}</button>`;
 
+/* Parse read_by entries supporting both "Name" and "Name@ISO_TIMESTAMP" so seen times sync across all devices without needing schema changes */
+function parseReadEntries(raw){
+  const arr=parse(raw);
+  if(!Array.isArray(arr))return [];
+  return arr.map(item=>{
+    const str=String(item||'').trim();
+    const atIdx=str.lastIndexOf('@20');
+    if(atIdx>0){
+      return {name:str.slice(0,atIdx).trim(),time:str.slice(atIdx+1).trim()};
+    }
+    return {name:str,time:null};
+  }).filter(x=>x.name);
+}
+
 $('yr').textContent=new Date().getFullYear();
 
 let user=null;try{user=JSON.parse(sessionStorage.getItem('tosrec_user'))}catch{}
@@ -808,7 +805,6 @@ let floats={},revealedPasses={};
 try{if(user)floats=JSON.parse(sessionStorage.getItem('tosrec_floats'))||{}}catch{}
 const saveFloats=()=>sessionStorage.setItem('tosrec_floats',JSON.stringify(floats));
 
-/* local profile metadata, avatar & last-seen cache */
 let edMetaCache={};
 try{edMetaCache=JSON.parse(localStorage.getItem('tosrec_ed_meta'))||{}}catch{}
 const saveEdMetaCache=()=>localStorage.setItem('tosrec_ed_meta',JSON.stringify(edMetaCache));
@@ -841,7 +837,6 @@ function enrichEditor(ed){
   };
 }
 
-/* Global helper: returns profile picture <img> if set, otherwise initial letter (B, R, F, etc.) */
 function getAvatarByName(name){
   const clean=String(name||'').trim();
   if(!clean)return '';
@@ -899,7 +894,7 @@ async function fetchAll(silent){let changed=true;
     if(s.data){rate=Number(s.data.usd_rate)||120;$('rate').value=rate}
   }catch(err){console.warn(err);if(!silent)toast('Could not load data. Showing defaults.','bad')}
   if(silent){if(!changed)return;
-    if(view==='work'&&activeWorkId&&user)autoMarkSeen(activeWorkId,true);
+    if(view==='work'&&activeWorkId&&user)autoMarkSeen(activeWorkId);
     refreshChats();updateBadges();
     if(!['INPUT','SELECT','TEXTAREA'].includes(document.activeElement?.tagName))renderAll();
     return;
@@ -956,7 +951,7 @@ function authUI(){const li=!!user,adm=user?.role==='admin',mg=canManage();
   renderAll();moveInd();
 }
 
-/* page switching — sliding indicator + blur-slide + staggered card entrance */
+/* page switching */
 const IDX={home:0,work:1,cash:2,editors:3};let swTok=0;
 function moveInd(){const b=document.querySelector('.tab.on[data-view]'),i=$('ind');
   if(!b||b.classList.contains('hidden'))return;
@@ -970,7 +965,7 @@ function switchView(v,instant){
   document.querySelectorAll('.tab[data-view]').forEach(b=>b.classList.toggle('on',b.dataset.view===v));moveInd();
   renderAll();
   if(v==='work'&&user&&activeWorkId){
-    autoMarkSeen(activeWorkId,true);
+    autoMarkSeen(activeWorkId);
   }
   const secs=['home','work','cash','editors'].map(x=>$('view-'+x)),next=$('view-'+v),old=$('view-'+prev),tok=++swTok;
   const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -1057,9 +1052,9 @@ async function completeTimer(id){if(!confirm('Mark this project done? Matching c
   await db.from('active_timers').delete().eq('id',id);delete floats[id];saveFloats();toast('Project marked done');fetchAll();
 }
 
-/* chat — WhatsApp PC split pane + auto-seen on click + assigned editor last seen time */
+/* chat — auto-seen on project click + universal assigned editor last seen time */
 const me=()=>user.name.trim().toLowerCase();
-const unread=id=>comments.filter(c=>c.timer_id===id&&c.author_name.trim().toLowerCase()!==me()&&!parse(c.read_by).some(r=>String(r).trim().toLowerCase()===me())).length;
+const unread=id=>comments.filter(c=>String(c.timer_id)===String(id)&&c.author_name.trim().toLowerCase()!==me()&&!parseReadEntries(c.read_by).some(r=>r.name.toLowerCase()===me())).length;
 
 function formatLastSeenTime(isoStr){
   if(!isoStr)return '';
@@ -1078,52 +1073,51 @@ function formatLastSeenTime(isoStr){
 function getAssignedLastSeenHTML(t){
   const rawNames=String(t.editor_name||'').split(',').map(s=>s.trim()).filter(Boolean);
   if(!rawNames.length)return '';
-  const tComments=comments.filter(c=>c.timer_id===t.id);
-  const seenMap=parse(t.seen_meta&&typeof t.seen_meta==='string'?t.seen_meta:'{}');
+  const tComments=comments.filter(c=>String(c.timer_id)===String(t.id));
 
   const items=rawNames.map(edName=>{
     const low=edName.toLowerCase();
     let latestIso=null;
 
-    /* 1. Check persisted seen_meta on timer if available */
-    if(seenMap&&typeof seenMap==='object'&&!Array.isArray(seenMap)){
-      for(const [k,v] of Object.entries(seenMap)){
-        if(k.trim().toLowerCase()===low&&v&&(!latestIso||new Date(v)>new Date(latestIso)))latestIso=v;
-      }
-    }
-    /* 2. Check local device cache */
+    /* 1. Local cache */
     const localTs=lastSeenCache[`${t.id}::${low}`];
     if(localTs&&(!latestIso||new Date(localTs)>new Date(latestIso)))latestIso=localTs;
 
-    /* 3. Check comments authored or marked read_by this assigned editor */
+    /* 2. Check all comments in this project (both author timestamp and Name@ISO_TIME in read_by) */
     for(const c of tComments){
-      const isAuthor=String(c.author_name||'').trim().toLowerCase()===low;
-      const rdList=parse(c.read_by).map(x=>String(x).trim().toLowerCase());
-      if(isAuthor||rdList.includes(low)){
-        const ts=c.updated_at||c.created_at;
-        if(ts&&(!latestIso||new Date(ts)>new Date(latestIso)))latestIso=ts;
+      if(String(c.author_name||'').trim().toLowerCase()===low){
+        if(c.created_at&&(!latestIso||new Date(c.created_at)>new Date(latestIso)))latestIso=c.created_at;
+      }
+      const entries=parseReadEntries(c.read_by);
+      for(const ent of entries){
+        if(ent.name.toLowerCase()===low){
+          const ts=ent.time||c.created_at;
+          if(ts&&(!latestIso||new Date(ts)>new Date(latestIso)))latestIso=ts;
+        }
       }
     }
 
     const formatted=latestIso?formatLastSeenTime(latestIso):'';
     return formatted
-      ?`<span class="ls-pill" title="Last seen by ${esc(edName)}">${esc(edName)} · Last seen ${esc(formatted)}</span>`
+      ?`<span class="ls-pill" title="Last seen by ${esc(edName)}">✓ ${esc(edName)} · Last seen ${esc(formatted)}</span>`
       :`<span class="ls-pill unseen">${esc(edName)} · Not seen yet</span>`;
   });
 
   return `<div class="assigned-seen-line"><span class="mute">Assigned:</span>${items.join('')}</div>`;
 }
 
-const meta=t=>`${comments.filter(c=>c.timer_id===t.id).length} messages · ${t.revision_at?'in revision':'due '+new Date(t.deadline).toLocaleString([],{dateStyle:'medium',timeStyle:'short'})}`;
+const meta=t=>`${comments.filter(c=>String(c.timer_id)===String(t.id)).length} messages · ${t.revision_at?'in revision':'due '+new Date(t.deadline).toLocaleString([],{dateStyle:'medium',timeStyle:'short'})}`;
 
-function msgsHTML(t){const cs=comments.filter(c=>c.timer_id===t.id);
-  return cs.map(c=>{const rd=parse(c.read_by),self=c.author_name.trim().toLowerCase()===me();
+function msgsHTML(t){const cs=comments.filter(c=>String(c.timer_id)===String(t.id));
+  return cs.map(c=>{
+    const rdNames=[...new Set(parseReadEntries(c.read_by).map(r=>r.name))];
+    const self=c.author_name.trim().toLowerCase()===me();
     const txt=esc(c.message).replace(/(https?:\/\/[^\s]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>');
     return `<div class="m ${self?'me':''}"><div class="bubble">
       <div class="who"><span class="row" style="gap:6px">${renderAvatar(c.author_name,'av')}<span>${esc(c.author_name)}</span></span><span class="row mono" style="gap:8px">${new Date(c.created_at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}${(self||canManage())?`<button type="button" onclick="deleteComment('${c.id}')" title="Delete message" aria-label="Delete message">${ic('x')}</button>`:''}</span></div>
       ${c.message?`<div style="white-space:pre-wrap">${txt}</div>`:''}
       ${c.image_url?`<img src="${c.image_url}" alt="Shared photo" onclick="showImg(this.src)">`:''}</div>
-      <div class="seen">${rd.length?'Seen by '+esc(rd.join(', ')):'Sent'}</div></div>`}).join('')
+      <div class="seen">${rdNames.length?'Seen by '+esc(rdNames.join(', ')):'Sent'}</div></div>`}).join('')
     ||'<div class="empty" style="margin:auto">No messages yet. Start the conversation below or paste a screenshot with Ctrl+V.</div>';
 }
 
@@ -1161,48 +1155,50 @@ function chatInner(t,fl){const id=t.id,u=unread(id),f=floats[id],prevImg=pending
     </div>`;
 }
 
-/* Automatically mark project chat as seen by current user when project card is clicked/opened */
-async function autoMarkSeen(id,silent=true){
-  if(!user||!id||markingReadIds.has(id))return;
+/* Automatically marks project chat seen for everyone & syncs last-seen timestamp to DB via read_by */
+async function autoMarkSeen(id){
+  if(!user||!id||markingReadIds.has(String(id)))return;
   const nowIso=new Date().toISOString();
   recordLocalLastSeen(id,user.name,nowIso);
 
-  const mine=comments.filter(c=>c.timer_id===id&&!parse(c.read_by).some(r=>String(r).trim().toLowerCase()===me()));
-  const t=timers.find(x=>String(x.id)===String(id));
+  const tComments=comments.filter(c=>String(c.timer_id)===String(id));
+  const toUpdate=[];
 
-  /* Optimistically update local state immediately so badge disappears & last seen updates right away */
-  mine.forEach(c=>{
-    const r=parse(c.read_by);
-    r.push(user.name);
-    c.read_by=JSON.stringify(r);
+  tComments.forEach((c,idx)=>{
+    const rawArr=parse(c.read_by);
+    const entries=parseReadEntries(c.read_by);
+    const hasMe=entries.some(r=>r.name.toLowerCase()===me());
+    const isLastMsg=idx===tComments.length-1;
+
+    /* Update unread messages OR update timestamp on the latest message so Last Seen refreshes on every open */
+    if(!hasMe||isLastMsg){
+      const filtered=rawArr.filter(item=>{
+        const str=String(item||'').trim();
+        const atIdx=str.lastIndexOf('@20');
+        const nm=(atIdx>0?str.slice(0,atIdx):str).trim().toLowerCase();
+        return nm!==me();
+      });
+      filtered.push(`${user.name}@${nowIso}`);
+      const nextJson=JSON.stringify(filtered);
+      if(c.read_by!==nextJson){
+        c.read_by=nextJson;
+        toUpdate.push(c);
+      }
+    }
   });
-
-  if(t){
-    const prevMeta=(t.seen_meta&&typeof t.seen_meta==='string')?parse(t.seen_meta):(t.seen_meta||{});
-    const nextMeta=(prevMeta&&typeof prevMeta==='object'&&!Array.isArray(prevMeta))?{...prevMeta}:{};
-    nextMeta[user.name]=nowIso;
-    t.seen_meta=JSON.stringify(nextMeta);
-  }
 
   updateChat(id);
   renderWorkList();
   updateBadges();
 
-  if(!mine.length&&!t)return;
-  markingReadIds.add(id);
+  if(!toUpdate.length)return;
+  markingReadIds.add(String(id));
   try{
-    if(mine.length){
-      await Promise.all(mine.map(c=>db.from('work_comments').update({read_by:c.read_by}).eq('id',c.id)));
-    }
-    if(t){
-      /* Best-effort persist seen_meta on active_timers if column exists */
-      await db.from('active_timers').update({seen_meta:t.seen_meta}).eq('id',id);
-    }
-    if(!silent)toast('Marked as seen');
+    await Promise.all(toUpdate.map(c=>db.from('work_comments').update({read_by:c.read_by}).eq('id',c.id)));
   }catch(err){
     console.warn(err);
   }finally{
-    markingReadIds.delete(id);
+    markingReadIds.delete(String(id));
   }
 }
 
@@ -1211,7 +1207,7 @@ function selectWorkProject(id){
   waMobileOpen=true;
   renderWorkList();
   renderWorkMain();
-  autoMarkSeen(id,true);
+  autoMarkSeen(id);
 }
 function closeMobileChat(){
   waMobileOpen=false;
@@ -1226,14 +1222,14 @@ function renderWorkList(){if(!user)return;
     $('wa-list').innerHTML='<div class="empty" style="padding:24px">No matching project</div>';
     return;
   }
-  if(!activeWorkId||!timers.some(t=>t.id===activeWorkId)){
+  if(!activeWorkId||!timers.some(t=>String(t.id)===String(activeWorkId))){
     activeWorkId=list[0].id;
   }
   $('wa-list').innerHTML=list.map(t=>{
     const isOn=String(t.id)===String(activeWorkId);
     const u=unread(t.id);
     const st=t.revision_at?'rev':stateOf(t.deadline);
-    const tComments=comments.filter(c=>c.timer_id===t.id);
+    const tComments=comments.filter(c=>String(c.timer_id)===String(t.id));
     const last=tComments[tComments.length-1];
     const lastTime=last?new Date(last.created_at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):'';
     const preview=last
@@ -1287,7 +1283,7 @@ function renderWork(){if(!user){if($('wa-list'))$('wa-list').innerHTML='';if($('
   renderWorkMain();
 }
 
-function updateChat(id){const t=timers.find(x=>x.id===id),box=$('msgs-'+id);if(!t||!box||!user)return;
+function updateChat(id){const t=timers.find(x=>String(x.id)===String(id)),box=$('msgs-'+id);if(!t||!box||!user)return;
   const near=box.scrollHeight-box.scrollTop-box.clientHeight<80;
   box.innerHTML=msgsHTML(t);if(near)box.scrollTop=box.scrollHeight;
   const metaEl=$('meta-'+id);if(metaEl)metaEl.textContent=meta(t);
@@ -1301,7 +1297,6 @@ function updateBadges(){if(!user){document.title='Tosrec Studios — Workspace';
 }
 function toggleFull(id){fullId=fullId===id?null:id;renderWorkMain();if(fullId)delete floats[id]}
 
-/* Auto-resize textarea so pasted multi-line paragraphs preserve exact line breaks */
 function autoSizeTa(el){
   el.style.height='auto';
   el.style.height=Math.min(132,Math.max(36,el.scrollHeight))+'px';
@@ -1317,7 +1312,6 @@ function onChatKey(e,id){
   }
 }
 
-/* Set & show image preview before sending (works for both file picker and Ctrl+V paste) */
 function setPendingImg(id,dataUrl,label='Screenshot pasted'){
   pendingImgs[id]=dataUrl;
   const bar=$('prev-bar-'+id),img=$('prev-img-'+id),nm=$('prev-name-'+id);
@@ -1341,7 +1335,6 @@ async function fileChosen(id,i){
   setPendingImg(id,dataUrl,f.name||'Photo attached');
 }
 
-/* Ctrl+V Screenshot & Formatted Text Paste Handler */
 async function onChatPaste(e,id){
   const cd=e.clipboardData||window.clipboardData;
   if(!cd)return;
@@ -1357,7 +1350,6 @@ async function onChatPaste(e,id){
     }
     return;
   }
-  /* Preserve formatted multi-line plain text cleanly with line breaks */
   const plain=cd.getData('text/plain');
   if(plain&&plain.includes('\n')){
     e.preventDefault();
@@ -1382,9 +1374,10 @@ async function postComment(e,id){e.preventDefault();if(!user)return;
   const f=$('file-'+id)?.files?.[0];
   const img=pendingImgs[id]||(f?await compress(f):'');
   if(!msg&&!img)return toast('Write a message or paste/attach a photo first','bad');
-  const {error}=await db.from('work_comments').insert([{timer_id:id,author_name:user.name,message:msg,image_url:img,read_by:JSON.stringify([user.name])}]);
+  const nowIso=new Date().toISOString();
+  const {error}=await db.from('work_comments').insert([{timer_id:id,author_name:user.name,message:msg,image_url:img,read_by:JSON.stringify([`${user.name}@${nowIso}`])}]);
   if(error)return toast(error.message,'bad');
-  recordLocalLastSeen(id,user.name,new Date().toISOString());
+  recordLocalLastSeen(id,user.name,nowIso);
   drafts[id]='';
   if(ta){ta.value='';autoSizeTa(ta)}
   clearPendingImg(id);
@@ -1392,11 +1385,11 @@ async function postComment(e,id){e.preventDefault();if(!user)return;
 }
 async function deleteComment(id){if(!confirm('Delete this message?'))return;const {error}=await db.from('work_comments').delete().eq('id',id);if(error)return toast(error.message,'bad');fetchAll()}
 
-/* floating windows: global, draggable, resizable — spring pop entrance */
+/* floating windows */
 function popOut(id){if(!user)return;if(fullId===id)fullId=null;
   if(!floats[id]){const n=Object.keys(floats).length;floats[id]={x:Math.max(12,innerWidth-408-n*24),y:Math.max(16,innerHeight-496-n*24),min:false}}
   renderWork();renderFloats();const el=document.querySelector(`.fwin[data-id="${id}"]`);if(el)front(el);
-  autoMarkSeen(id,true);
+  autoMarkSeen(id);
 }
 function dock(id){delete floats[id];saveFloats();renderFloats();renderWork()}
 function toggleMin(id){const f=floats[id],el=document.querySelector(`.fwin[data-id="${id}"]`);if(!f||!el)return;
@@ -1408,9 +1401,9 @@ function clampPos(el){const r=el.getBoundingClientRect();
   el.style.left=Math.max(8,Math.min(innerWidth-r.width-8,r.left))+'px';el.style.top=Math.max(8,Math.min(innerHeight-Math.min(r.height,80)-8,r.top))+'px';
 }
 function renderFloats(){const layer=$('float-layer');
-  [...layer.children].forEach(el=>{if(!user||!floats[el.dataset.id]||!timers.find(t=>t.id===el.dataset.id))el.remove()});
+  [...layer.children].forEach(el=>{if(!user||!floats[el.dataset.id]||!timers.find(t=>String(t.id)===String(el.dataset.id)))el.remove()});
   if(!user)return;
-  for(const id of Object.keys(floats)){const t=timers.find(x=>x.id===id);if(!t){delete floats[id];continue}
+  for(const id of Object.keys(floats)){const t=timers.find(x=>String(x.id)===String(id));if(!t){delete floats[id];continue}
     if(layer.querySelector(`[data-id="${id}"]`))continue;
     const f=floats[id],el=document.createElement('section');
     el.className='card chat fwin'+(f.min?' min':'');el.dataset.id=id;el.innerHTML=chatInner(t,true);
@@ -1422,7 +1415,7 @@ function renderFloats(){const layer=$('float-layer');
   saveFloats();tick();
 }
 function dragInit(el,id){const h=el.querySelector('.chat-head');let sx,sy,ox,oy,on=false;
-  el.addEventListener('pointerdown',()=>{front(el);autoMarkSeen(id,true)});
+  el.addEventListener('pointerdown',()=>{front(el);autoMarkSeen(id)});
   h.addEventListener('pointerdown',e=>{if(e.target.closest('button,input,textarea,label'))return;
     on=true;sx=e.clientX;sy=e.clientY;const r=el.getBoundingClientRect();ox=r.left;oy=r.top;h.setPointerCapture(e.pointerId);el.classList.add('dragging');
   });
@@ -1453,7 +1446,7 @@ function renderDashboard(){if(!user)return;
   const mg=canManage(),q=$('task-search').value.toLowerCase().trim(),ef=$('ed-filter').value,sf=$('st-filter').value;
   let acc=mg?tasks:tasks.filter(t=>!isMgmtTask(t)&&t.assignee.toLowerCase().includes(user.name.toLowerCase()));
   if(mg&&ef&&ef!=='ALL')acc=acc.filter(t=>t.assignee.toLowerCase().includes(ef.toLowerCase()));
-  if(sf!=='ALL')acc=acc.filter(t.tk_status===sf);
+  if(sf!=='ALL')acc=acc.filter(t=>t.tk_status===sf);
   const df=$('d-from').value,dt=$('d-to').value;
   if(df)acc=acc.filter(t=>tdate(t)>=df);
   if(dt)acc=acc.filter(t=>tdate(t)<=dt);
@@ -1552,7 +1545,6 @@ async function saveTask(e){e.preventDefault();const id=$('task-id').value,st=$('
   const r=id?await db.from('cashflow_tasks').update(row).eq('id',id):await db.from('cashflow_tasks').insert([row]);
   if(r.error)return toast(r.error.message,'bad');
 
-  /* Admin & Manager Only: Sync $1.67 Management Fee entry to Manager's account */
   if(canManage()&&!editingMgmt){
     const yn=$('task-mgmt-yn').value;
     const prevBase=existing?baseTaskName(existing.task_name).toLowerCase():rawName.toLowerCase();
@@ -1593,7 +1585,7 @@ function exportCsv(){const rows=[['Task','Editor','Date','Status','Project $','1
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download=`tosrec-cashflow-${tab}.csv`;a.click();
 }
 
-/* editors directory page (All logged-in users can view; editors can edit ONLY their own profile) */
+/* editors directory */
 function togglePassReveal(id){revealedPasses[id]=!revealedPasses[id];renderEditorsPage()}
 function setAvatarPreview(url,name){
   const prev=$('ed-avatar-preview'),rem=$('ed-avatar-remove');
@@ -1634,7 +1626,6 @@ function renderEditorsPage(){if(!user)return;
   $('editors-grid').innerHTML=list.map(ed=>{
     const self=ed.name.trim().toLowerCase()===user.name.trim().toLowerCase();
     const isDef=String(ed.id).startsWith('def-');
-    /* Editors can edit ONLY their own profile; Admin & Manager retain full privileges */
     const canEdit=self||(adm&&!isDef)||(user.role==='manager'&&ed.role==='editor'&&!isDef);
     const canDel=(adm||(user.role==='manager'&&ed.role==='editor'))&&!self&&!isDef;
     const canSeePass=self||adm||(user.role==='manager'&&ed.role!=='admin');
@@ -1766,7 +1757,7 @@ async function removeEditor(id){if(!canManage())return;
   toast('Editor removed');
 }
 
-/* command menu (Ctrl K) */
+/* command menu */
 let cpSel=0,cpItems=[];
 function cpAll(){const a=[{t:'Go to Live timers',i:'clock',f:()=>switchView('home')}];
   if(user){a.push({t:'Go to Work details',i:'chat',f:()=>switchView('work')},{t:'Go to Cashflow',i:'wallet',f:()=>switchView('cash')},{t:'Go to Editors & profiles',i:'users',f:()=>switchView('editors')});
@@ -1791,7 +1782,7 @@ function cpKey(e){if(e.key==='ArrowDown'){e.preventDefault();cpSel=Math.min(cpIt
   else if(e.key==='Enter'){e.preventDefault();cpRun(cpSel)}
 }
 
-/* auto logout after 10 minutes of inactivity */
+/* auto logout after 10 minutes */
 let idleTimer;
 function resetIdleTimer(){clearTimeout(idleTimer);
   if(user)idleTimer=setTimeout(()=>{logout();toast('Logged out after 10 minutes of inactivity','bad')},10*60*1000);
